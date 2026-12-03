@@ -76,6 +76,7 @@ jobs:
 
       - name: Generate SDK
         run: |
+          rm -rf src docs
           openapi-generator-cli generate \
             -i openapi.yaml \
             -g rust \
