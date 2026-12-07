@@ -74,14 +74,14 @@ jobs:
 
       - name: Fetch latest OpenAPI spec
         run: |
-          curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o openapi.yaml https://zernio.com/openapi.json
+          curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/openapi.json" https://zernio.com/openapi.json
           echo "Fetched OpenAPI spec"
 
       - name: Generate SDK
         run: |
           rm -rf src/apis src/models src/lib.rs docs
           openapi-generator-cli generate \
-            -i openapi.yaml \
+            -i "$RUNNER_TEMP/openapi.json" \
             -g rust \
             -o . \
             --skip-validate-spec \
@@ -233,12 +233,17 @@ jobs:
           # back-to-back pushes to main. -X theirs: the replayed commit is a
           # full regeneration from a fresher spec fetch, so on conflicting
           # hunks the regenerated content wins instead of aborting the run.
+          pushed=false
           for attempt in 1 2 3; do
-            if git push; then break; fi
+            if git push; then pushed=true; break; fi
             echo "Push attempt $attempt failed; rebasing and retrying..."
             git pull --rebase -X theirs origin main
             sleep $((attempt * 5))
           done
+          if [ "$pushed" != true ]; then
+            echo "::error::Could not push the regenerated code, nothing is published"
+            exit 1
+          fi
 
       - name: Build
         if: steps.version.outputs.release == 'true' && github.ref == 'refs/heads/main'
