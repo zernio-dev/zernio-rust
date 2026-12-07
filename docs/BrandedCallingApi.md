@@ -404,7 +404,7 @@ Name | Type | Description  | Required | Notes
 
 ## preflight_branded_calling_identity
 
-> models::PreflightBrandedCallingIdentity200Response preflight_branded_calling_identity(preflight_branded_calling_identity_request)
+> models::PreflightBrandedCallingIdentity200Response preflight_branded_calling_identity(create_branded_calling_identity_request)
 Dry-run a caller identity before creating it
 
 Validates the exact body `POST /v1/branded-calling/identities` takes and runs the same deterministic lints the review runs on it, without creating anything. Findings carry the same codes and fields as the queued identity's findings.  ### Finding levels  - `block`: what the review would bounce. Examples: two references sharing a phone, a reference inside the business, an invalid timezone. - `warn`: slows vetting. Examples: a display name that does not read as the business, a call reason outside the carrier catalogue, a public-mailbox authorizer, a logo that does not answer.  `ok` is true when there is no `block`. 
@@ -414,7 +414,7 @@ Validates the exact body `POST /v1/branded-calling/identities` takes and runs th
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**preflight_branded_calling_identity_request** | [**PreflightBrandedCallingIdentityRequest**](PreflightBrandedCallingIdentityRequest.md) |  | [required] |
+**create_branded_calling_identity_request** | [**CreateBrandedCallingIdentityRequest**](CreateBrandedCallingIdentityRequest.md) |  | [required] |
 
 ### Return type
 

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **name** | Option<**String**> | Shown to people the mailbox emails. | [optional]
 **password** | Option<**String**> | Shortcut for imap.password. | [optional]
 **imap** | Option<[**models::CreateImapAccountRequestImap**](CreateImapAccountRequestImap.md)> |  | [optional]
-**smtp** | Option<[**models::CreateImapAccountRequestSmtp**](CreateImapAccountRequestSmtp.md)> |  | [optional]
+**smtp** | Option<[**models::CreateImapAccountRequestImap**](CreateImapAccountRequestImap.md)> |  | [optional]
 **identities** | Option<[**Vec<models::CreateImapAccountRequestIdentitiesInner>**](CreateImapAccountRequestIdentitiesInner.md)> | Other addresses this mailbox sends as. | [optional]
 **dry_run** | Option<**bool**> | Run every check and store nothing, for live validation in your own form. | [optional]
 **allow_self_signed_certificate** | Option<**bool**> | On-premise servers only: accept a certificate that cannot be verified. The hosted page never offers it. | [optional]

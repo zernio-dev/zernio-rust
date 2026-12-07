@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**stage** | Option<**bool**> | Send true to stage this create instead of sending it. Nothing is created on the ad network; the response is `202` with the staged change. Create it with POST /v1/ads/changes/{changeId}/confirm. Google only: `platform: reddit` or `snapchat` returns 400 `staging_not_supported`. | [optional]
 **account_id** | **String** | Zernio SocialAccount id owning the Google Ads or Reddit Ads connection. | 
-**platform** | **Platform** | \"google\" and \"reddit\" are implemented; every other value returns 501. (enum: facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit) | 
+**platform** | **Platform** | \"google\", \"reddit\" and \"snapchat\" are implemented; every other value returns 501. (enum: facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit, snapchat) | 
 **campaign_id** | **String** | Platform campaign ID the ad group is created under (numeric on Google). | 
 **name** | **String** |  | 
 **status** | Option<**Status**> |  (enum: ACTIVE, PAUSED) | [optional][default to Paused]

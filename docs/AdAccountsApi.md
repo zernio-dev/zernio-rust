@@ -4,38 +4,61 @@ All URIs are relative to *https://zernio.com/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**add_account_call_assets**](AdAccountsApi.md#add_account_call_assets) | **POST** /v1/ads/accounts/call-assets | Add account call assets
 [**add_account_callouts**](AdAccountsApi.md#add_account_callouts) | **POST** /v1/ads/accounts/callouts | Add account callouts
 [**add_account_sitelinks**](AdAccountsApi.md#add_account_sitelinks) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks
 [**add_account_structured_snippets**](AdAccountsApi.md#add_account_structured_snippets) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets
+[**answer_managed_ads_info_request**](AdAccountsApi.md#answer_managed_ads_info_request) | **POST** /v1/ads/managed/enrollment/info-answer | Answer the review's request for a detail
+[**ask_managed_ads_owner**](AdAccountsApi.md#ask_managed_ads_owner) | **POST** /v1/ads/managed/enrollment/ask-owner | Ask an owner to finish the application
 [**assign_ad_account_user**](AdAccountsApi.md#assign_ad_account_user) | **POST** /v1/ads/accounts/users | Assign a user to an ad account
 [**assign_page_user**](AdAccountsApi.md#assign_page_user) | **POST** /v1/ads/page-users | Assign a user to a Page
 [**attach_ad_label**](AdAccountsApi.md#attach_ad_label) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label
+[**change_managed_ads_contact_email**](AdAccountsApi.md#change_managed_ads_contact_email) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application's contact email
+[**check_managed_ad_account_page**](AdAccountsApi.md#check_managed_ad_account_page) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now
+[**check_managed_merchant_center**](AdAccountsApi.md#check_managed_merchant_center) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now
+[**close_managed_ad_account**](AdAccountsApi.md#close_managed_ad_account) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio
+[**connect_managed_ad_account_conversions**](AdAccountsApi.md#connect_managed_ad_account_conversions) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/conversions | Connect conversion tracking to an ad account by Zernio
+[**connect_managed_ad_account_page**](AdAccountsApi.md#connect_managed_ad_account_page) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio
 [**create_ad_account**](AdAccountsApi.md#create_ad_account) | **POST** /v1/ads/accounts | Create ad account
 [**create_ad_label**](AdAccountsApi.md#create_ad_label) | **POST** /v1/ads/labels | Create a Google Ads label
 [**create_ad_negative_keyword_list**](AdAccountsApi.md#create_ad_negative_keyword_list) | **POST** /v1/ads/accounts/negative-keyword-lists | Create a negative keyword list
 [**create_custom_conversion**](AdAccountsApi.md#create_custom_conversion) | **POST** /v1/accounts/{accountId}/custom-conversions | Create custom conversion
 [**create_high_demand_period**](AdAccountsApi.md#create_high_demand_period) | **POST** /v1/ads/high-demand-periods | Schedule a budget increase
+[**create_managed_ad_account_page_portfolio**](AdAccountsApi.md#create_managed_ad_account_page_portfolio) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/portfolio | Create a business portfolio for the Page
+[**create_managed_ads_document_upload**](AdAccountsApi.md#create_managed_ads_document_upload) | **POST** /v1/ads/managed/enrollment/document | Get an upload link for a verification document
+[**create_managed_ads_enrollment**](AdAccountsApi.md#create_managed_ads_enrollment) | **POST** /v1/ads/managed/enrollment | Apply for ad accounts by Zernio
 [**create_value_rule_set**](AdAccountsApi.md#create_value_rule_set) | **POST** /v1/ads/value-rule-sets | Create a value rule set
+[**create_zernio_managed_ad_account**](AdAccountsApi.md#create_zernio_managed_ad_account) | **POST** /v1/connect/{platform}/zernio-managed | Open an ad account by Zernio
 [**delete_ad_comment**](AdAccountsApi.md#delete_ad_comment) | **DELETE** /v1/ads/{adId}/comments/{commentId} | Delete an ad comment
 [**delete_ad_negative_keyword_list**](AdAccountsApi.md#delete_ad_negative_keyword_list) | **DELETE** /v1/ads/accounts/negative-keyword-lists/{listId} | Delete a negative keyword list
 [**delete_value_rule_set**](AdAccountsApi.md#delete_value_rule_set) | **DELETE** /v1/ads/value-rule-sets/{valueRuleSetId} | Delete a value rule set
 [**detach_ad_label**](AdAccountsApi.md#detach_ad_label) | **DELETE** /v1/ads/labels/{labelId}/assignments | Detach a Google Ads label
+[**dispute_managed_ad_review**](AdAccountsApi.md#dispute_managed_ad_review) | **POST** /v1/ads/managed/reviews/{adId}/dispute | Ask a person to review an ad
 [**edit_ad_negative_keyword_list_keywords**](AdAccountsApi.md#edit_ad_negative_keyword_list_keywords) | **PATCH** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Add or remove negative list keywords
 [**get_ad_account_billing**](AdAccountsApi.md#get_ad_account_billing) | **GET** /v1/ads/accounts/billing | Get ad account billing
 [**get_ad_account_finance**](AdAccountsApi.md#get_ad_account_finance) | **GET** /v1/ads/accounts/finance | Ad account finances
 [**get_ad_account_health**](AdAccountsApi.md#get_ad_account_health) | **GET** /v1/ads/accounts/health | Check an ad account before creating ads
 [**get_ad_account_hierarchy**](AdAccountsApi.md#get_ad_account_hierarchy) | **GET** /v1/ads/accounts/hierarchy | Get manager account hierarchy
 [**get_ad_account_live_entities**](AdAccountsApi.md#get_ad_account_live_entities) | **GET** /v1/ads/accounts/live | Read an ad account's campaigns and ad sets live
+[**get_ad_budget**](AdAccountsApi.md#get_ad_budget) | **GET** /v1/ads/budget | Get the ad budget of ad accounts by Zernio
 [**get_ad_comments**](AdAccountsApi.md#get_ad_comments) | **GET** /v1/ads/{adId}/comments | List comments on an ad
 [**get_ad_negative_keyword_list**](AdAccountsApi.md#get_ad_negative_keyword_list) | **GET** /v1/ads/accounts/negative-keyword-lists/{listId} | Get a negative keyword list
+[**get_ad_spend_statement**](AdAccountsApi.md#get_ad_spend_statement) | **GET** /v1/ads/spend-statement | Get the ad spend statement
 [**get_ads_activity_log**](AdAccountsApi.md#get_ads_activity_log) | **GET** /v1/ads/activity | Ad account change / audit log
 [**get_dsa_defaults**](AdAccountsApi.md#get_dsa_defaults) | **GET** /v1/ads/dsa-defaults | Get ad account DSA defaults
 [**get_dsa_recommendations**](AdAccountsApi.md#get_dsa_recommendations) | **GET** /v1/ads/dsa-recommendations | Get DSA recommendations
 [**get_ios_fourteen_campaign_limits**](AdAccountsApi.md#get_ios_fourteen_campaign_limits) | **GET** /v1/ads/ios-fourteen-campaign-limits | Get iOS 14 campaign limits
+[**get_managed_ad_account_page**](AdAccountsApi.md#get_managed_ad_account_page) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Get the Page step of a Meta ad account by Zernio
+[**get_managed_ads_capabilities**](AdAccountsApi.md#get_managed_ads_capabilities) | **GET** /v1/ads/managed/capabilities | What ad accounts by Zernio cannot run
+[**get_managed_ads_enrollment**](AdAccountsApi.md#get_managed_ads_enrollment) | **GET** /v1/ads/managed/enrollment | Get the application for ad accounts by Zernio
+[**get_managed_app_authorization**](AdAccountsApi.md#get_managed_app_authorization) | **GET** /v1/ads/managed/app-authorization | Check a Meta app's authorization of an ad account by Zernio
+[**get_managed_merchant_center**](AdAccountsApi.md#get_managed_merchant_center) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Get the Merchant Center of a Google ad account by Zernio
 [**get_value_rule_set**](AdAccountsApi.md#get_value_rule_set) | **GET** /v1/ads/value-rule-sets/{valueRuleSetId} | Read a value rule set
 [**hide_ad_comment**](AdAccountsApi.md#hide_ad_comment) | **POST** /v1/ads/{adId}/comments/{commentId}/hide | Hide or unhide an ad comment
 [**invite_ad_account_to_manager**](AdAccountsApi.md#invite_ad_account_to_manager) | **POST** /v1/ads/accounts/manager-links | Invite a client account to a manager
 [**invite_ad_account_user**](AdAccountsApi.md#invite_ad_account_user) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email
+[**keep_managed_ad_account**](AdAccountsApi.md#keep_managed_ad_account) | **POST** /v1/ads/accounts/{accountId}/keep | Keep an unused ad account by Zernio
+[**list_account_call_assets**](AdAccountsApi.md#list_account_call_assets) | **GET** /v1/ads/accounts/call-assets | List account call assets
 [**list_account_callouts**](AdAccountsApi.md#list_account_callouts) | **GET** /v1/ads/accounts/callouts | List account callouts
 [**list_account_sitelinks**](AdAccountsApi.md#list_account_sitelinks) | **GET** /v1/ads/accounts/sitelinks | List account sitelinks
 [**list_account_structured_snippets**](AdAccountsApi.md#list_account_structured_snippets) | **GET** /v1/ads/accounts/structured-snippets | List account snippets
@@ -52,11 +75,16 @@ Method | HTTP request | Description
 [**list_advertisable_applications**](AdAccountsApi.md#list_advertisable_applications) | **GET** /v1/ads/advertisable-applications | List advertisable apps
 [**list_custom_conversions**](AdAccountsApi.md#list_custom_conversions) | **GET** /v1/accounts/{accountId}/custom-conversions | List custom conversions
 [**list_high_demand_periods**](AdAccountsApi.md#list_high_demand_periods) | **GET** /v1/ads/high-demand-periods | List high-demand periods
+[**list_managed_ad_reviews**](AdAccountsApi.md#list_managed_ad_reviews) | **GET** /v1/ads/managed/reviews | List the Zernio check of ads
 [**list_meta_business_users**](AdAccountsApi.md#list_meta_business_users) | **GET** /v1/ads/businesses/users | Business users
 [**list_meta_businesses**](AdAccountsApi.md#list_meta_businesses) | **GET** /v1/ads/businesses | Businesses list
 [**list_page_users**](AdAccountsApi.md#list_page_users) | **GET** /v1/ads/page-users | Page users of a business
 [**list_tik_tok_ad_pixels**](AdAccountsApi.md#list_tik_tok_ad_pixels) | **GET** /v1/ads/pixels | List TikTok ad pixels
 [**list_value_rule_sets**](AdAccountsApi.md#list_value_rule_sets) | **GET** /v1/ads/value-rule-sets | List value rule sets
+[**pause_managed_ad_account**](AdAccountsApi.md#pause_managed_ad_account) | **POST** /v1/ads/accounts/{accountId}/pause | Pause an ad account by Zernio
+[**prefill_managed_ads_enrollment**](AdAccountsApi.md#prefill_managed_ads_enrollment) | **POST** /v1/ads/managed/enrollment/prefill | Look up the business in a public registry
+[**recheck_managed_ad_review**](AdAccountsApi.md#recheck_managed_ad_review) | **POST** /v1/ads/managed/reviews/{adId}/recheck | Ask for a recheck of a paused ad
+[**remove_account_call_asset**](AdAccountsApi.md#remove_account_call_asset) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset
 [**remove_account_callout**](AdAccountsApi.md#remove_account_callout) | **DELETE** /v1/ads/accounts/callouts | Remove account callout
 [**remove_account_sitelink**](AdAccountsApi.md#remove_account_sitelink) | **DELETE** /v1/ads/accounts/sitelinks | Remove account sitelink
 [**remove_account_structured_snippet**](AdAccountsApi.md#remove_account_structured_snippet) | **DELETE** /v1/ads/accounts/structured-snippets | Remove account snippet
@@ -65,8 +93,14 @@ Method | HTTP request | Description
 [**remove_page_user**](AdAccountsApi.md#remove_page_user) | **DELETE** /v1/ads/page-users | Remove a user from a Page
 [**replace_ad_negative_keyword_list_keywords**](AdAccountsApi.md#replace_ad_negative_keyword_list_keywords) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Replace negative list keywords
 [**reply_to_ad_comment**](AdAccountsApi.md#reply_to_ad_comment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment
+[**resend_managed_ads_verification**](AdAccountsApi.md#resend_managed_ads_verification) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code
+[**resume_managed_ad_account**](AdAccountsApi.md#resume_managed_ad_account) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio
 [**revoke_ad_account_user_invitation**](AdAccountsApi.md#revoke_ad_account_user_invitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation
+[**set_managed_ad_account_monthly_cap**](AdAccountsApi.md#set_managed_ad_account_monthly_cap) | **PUT** /v1/ads/accounts/{accountId}/monthly-cap | Set the monthly cap of an ad account by Zernio
 [**set_up_ad_account_billing**](AdAccountsApi.md#set_up_ad_account_billing) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing)
+[**start_managed_merchant_center**](AdAccountsApi.md#start_managed_merchant_center) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Set up Merchant Center for a Google ad account by Zernio
+[**stop_managed_ad_account_spend**](AdAccountsApi.md#stop_managed_ad_account_spend) | **POST** /v1/ads/accounts/{accountId}/stop-spend | Stop all ad spend on an ad account by Zernio
+[**update_account_call_assets**](AdAccountsApi.md#update_account_call_assets) | **PUT** /v1/ads/accounts/call-assets | Update account call assets
 [**update_account_callouts**](AdAccountsApi.md#update_account_callouts) | **PUT** /v1/ads/accounts/callouts | Update account callouts
 [**update_account_sitelinks**](AdAccountsApi.md#update_account_sitelinks) | **PUT** /v1/ads/accounts/sitelinks | Update account sitelinks
 [**update_account_structured_snippets**](AdAccountsApi.md#update_account_structured_snippets) | **PUT** /v1/ads/accounts/structured-snippets | Update account snippets
@@ -74,9 +108,41 @@ Method | HTTP request | Description
 [**update_ad_account_manager_link**](AdAccountsApi.md#update_ad_account_manager_link) | **PATCH** /v1/ads/accounts/manager-links | Accept, decline, cancel or end a manager link
 [**update_ad_label**](AdAccountsApi.md#update_ad_label) | **PATCH** /v1/ads/labels/{labelId} | Update a Google Ads label
 [**update_ad_negative_keyword_list**](AdAccountsApi.md#update_ad_negative_keyword_list) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId} | Rename a negative keyword list
+[**update_managed_ads_enrollment**](AdAccountsApi.md#update_managed_ads_enrollment) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application
 [**update_value_rule_set**](AdAccountsApi.md#update_value_rule_set) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set
+[**verify_managed_ads_contact_email**](AdAccountsApi.md#verify_managed_ads_contact_email) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application's contact email
 [**withdraw_ad_account_user_invitation_approval**](AdAccountsApi.md#withdraw_ad_account_user_invitation_approval) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval
 
+
+
+## add_account_call_assets
+
+> models::AddAccountCallAssets201Response add_account_call_assets(add_account_call_assets_request)
+Add account call assets
+
+Creates call assets (phone numbers) and attaches them at account level in Google Ads so they can show on ads across all campaigns.  Creates assets and customer_asset links for this Google customer. Links apply at account level. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**add_account_call_assets_request** | [**AddAccountCallAssetsRequest**](AddAccountCallAssetsRequest.md) |  | [required] |
+
+### Return type
+
+[**models::AddAccountCallAssets201Response**](addAccountCallAssets_201_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## add_account_callouts
@@ -164,6 +230,63 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## answer_managed_ads_info_request
+
+> models::UpdateManagedAdsEnrollment200Response answer_managed_ads_info_request(answer_managed_ads_info_request_request)
+Answer the review's request for a detail
+
+Answers the detail Zernio's review asked for on a pending application (`enrollment.infoRequest`). The answer goes to the person deciding the application; answering again replaces it.  ### Errors  - 409 `invalid_resource_state`: the application is not waiting for a detail from you, or `requestId` is not the question asked now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**answer_managed_ads_info_request_request** | [**AnswerManagedAdsInfoRequestRequest**](AnswerManagedAdsInfoRequestRequest.md) |  | [required] |
+
+### Return type
+
+[**models::UpdateManagedAdsEnrollment200Response**](updateManagedAdsEnrollment_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ask_managed_ads_owner
+
+> models::AskManagedAdsOwner200Response ask_managed_ads_owner()
+Ask an owner to finish the application
+
+Emails the workspace's owner and billing admins a link to finish the application for ad accounts by Zernio, which needs someone who manages billing. Any member may ask (not with a profile-scoped key). `asked` is the number of emails sent; a person asked in the last day is skipped.  ### Errors  - 409 `invalid_resource_state`: the application is already submitted or approved, or nobody else could be asked (you manage billing, so finish it yourself). - 429 `rate_limited`: once an hour per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::AskManagedAdsOwner200Response**](askManagedAdsOwner_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -260,6 +383,191 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## change_managed_ads_contact_email
+
+> models::UpdateManagedAdsEnrollment200Response change_managed_ads_contact_email(change_managed_ads_contact_email_request)
+Change the application's contact email
+
+Changes the contact email of an application still waiting for its email to be confirmed, and sends a new code to it.  The new email must be on the website's domain, or be your own verified login (which confirms it at once). Shares the resend limit: once a minute, 5 emails per application.  ### Errors  - 400 `invalid_field_value` on `contactEmail`: not on the website's domain, or already the contact email (ask for a new code instead). - 409 `invalid_resource_state`: the application is not waiting for its email to be confirmed. - 429 `rate_limited`: wait a minute, or the 5 emails are used up.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**change_managed_ads_contact_email_request** | [**ChangeManagedAdsContactEmailRequest**](ChangeManagedAdsContactEmailRequest.md) |  | [required] |
+
+### Return type
+
+[**models::UpdateManagedAdsEnrollment200Response**](updateManagedAdsEnrollment_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## check_managed_ad_account_page
+
+> models::ConnectManagedAdAccountPage200Response check_managed_ad_account_page(platform, managed_ad_account_id)
+Re-check the Page step now
+
+Runs a pending Page share again now, after a Facebook reconnect or an approval in Business Settings, instead of waiting for the 15-minute re-check.  - 429 `rate_limited`: Zernio checked this Page a moment ago. Try again in a minute.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** |  | [required] |
+**managed_ad_account_id** | **String** | The ad account by Zernio's id. | [required] |
+
+### Return type
+
+[**models::ConnectManagedAdAccountPage200Response**](connectManagedAdAccountPage_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## check_managed_merchant_center
+
+> models::StartManagedMerchantCenter200Response check_managed_merchant_center(platform, managed_ad_account_id)
+Check the Merchant Center website now
+
+Checks the website now, after you added the meta tag or the DNS record, and finishes the Merchant Center setup as far as it can: verify, claim, product source, link to the ad account. `lastError` says what stopped it.  - 404 `resource_not_found`: the Merchant Center was not started yet.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** |  | [required] |
+**managed_ad_account_id** | **String** | The ad account by Zernio's id. | [required] |
+
+### Return type
+
+[**models::StartManagedMerchantCenter200Response**](startManagedMerchantCenter_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## close_managed_ad_account
+
+> models::SetManagedAdAccountMonthlyCap200Response close_managed_ad_account(account_id)
+Close an ad account by Zernio
+
+Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (`state: settling`, `settlesAt`), then the account closes (`state: closed`) and leaves your profile. Works on a running, paused or suspended account.  Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ads account id of the ad account by Zernio. | [required] |
+
+### Return type
+
+[**models::SetManagedAdAccountMonthlyCap200Response**](setManagedAdAccountMonthlyCap_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## connect_managed_ad_account_conversions
+
+> models::ConnectManagedAdAccountConversions200Response connect_managed_ad_account_conversions(platform, managed_ad_account_id)
+Connect conversion tracking to an ad account by Zernio
+
+Sends the profile's tracked sales and leads to this ad account by Zernio too, now, and answers where its conversions stand after. Zernio already tries this when the account opens; call it after adding the tracking tag, or to retry.  - `connected`: conversions reach the account. Already connected answers as it stands. - `needs_tag`: the profile tracks no site yet. Add the tracking tag, then call it again. - `not_connected`: `reason` says why.  ### Errors  - 409 `invalid_resource_state`: the account is not open yet. - On Google, when Google refuses every conversion action, the call fails with Google's error and nothing is connected.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** |  | [required] |
+**managed_ad_account_id** | **String** | The ad account by Zernio's id. | [required] |
+
+### Return type
+
+[**models::ConnectManagedAdAccountConversions200Response**](connectManagedAdAccountConversions_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## connect_managed_ad_account_page
+
+> models::ConnectManagedAdAccountPage200Response connect_managed_ad_account_page(platform, managed_ad_account_id, connect_managed_ad_account_page_request)
+Connect a Page to a Meta ad account by Zernio
+
+Shares your Facebook Page with Zernio's business portfolio through your own Facebook connection, so the account's ads can run as it.  `approved` at once when Meta allows it; otherwise `pending` with the one step left in `nextAction`. Zernio re-checks a pending share every 15 minutes. `pageId` defaults to the profile's only connected Page.  ### Errors  - 400 `missing_required_field` on `pageId`: more than one Page is connected; name one. - 409 `invalid_resource_state`: the account is still opening or no longer delivers, it already runs ads as another Page or was opened for one (`endAdvertiserId`), or Zernio asked for another Page less than a day ago. - 422 `linked_account_required`: the Page is not connected (Facebook, or Instagram through Facebook Login) on the account's profile. `details.candidates` lists the Pages that are.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** |  | [required] |
+**managed_ad_account_id** | **String** | The ad account by Zernio's id. | [required] |
+**connect_managed_ad_account_page_request** | Option<[**ConnectManagedAdAccountPageRequest**](ConnectManagedAdAccountPageRequest.md)> |  |  |
+
+### Return type
+
+[**models::ConnectManagedAdAccountPage200Response**](connectManagedAdAccountPage_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## create_ad_account
 
 > models::CreateAdAccount200Response create_ad_account(create_ad_account_request, idempotency_key)
@@ -293,7 +601,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_ad_label
 
-> models::CreateAdLabel201Response create_ad_label(create_ad_label_request)
+> models::CreateBidStrategy201ResponseStrategy create_ad_label(create_ad_label_request)
 Create a Google Ads label
 
 Creates a Google Ads label you can then attach to campaigns, ad groups, ads and keywords to organize and filter them.  Attach it to campaigns, ad groups, ads and keywords with `POST /v1/ads/labels/{labelId}/assignments`. Label names are unique per customer; a duplicate is a 400. 
@@ -307,7 +615,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CreateAdLabel201Response**](createAdLabel_201_response.md)
+[**models::CreateBidStrategy201ResponseStrategy**](createBidStrategy_201_response_strategy.md)
 
 ### Authorization
 
@@ -413,6 +721,98 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## create_managed_ad_account_page_portfolio
+
+> models::ConnectManagedAdAccountPage200Response create_managed_ad_account_page_portfolio(platform, managed_ad_account_id, create_managed_ad_account_page_portfolio_request)
+Create a business portfolio for the Page
+
+For a Page outside any business portfolio (`nextAction.type: create_business_portfolio`): Zernio creates a portfolio with your own Facebook connection, named after the Page unless `name` says otherwise, adds the Page to it and shares it. Meta keeps the portfolio permanently, so send `consent: true` only after the person agreed to `nextAction.consent`.  - 409 `invalid_resource_state`: the Page is not waiting for a business portfolio, your Facebook connection lacks the `business_management` permission (reconnect it), or you do not have full control of the Page.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** |  | [required] |
+**managed_ad_account_id** | **String** | The ad account by Zernio's id. | [required] |
+**create_managed_ad_account_page_portfolio_request** | [**CreateManagedAdAccountPagePortfolioRequest**](CreateManagedAdAccountPagePortfolioRequest.md) |  | [required] |
+
+### Return type
+
+[**models::ConnectManagedAdAccountPage200Response**](connectManagedAdAccountPage_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## create_managed_ads_document_upload
+
+> models::CreateManagedAdsDocumentUpload201Response create_managed_ads_document_upload(create_managed_ads_document_upload_request)
+Get an upload link for a verification document
+
+A 15-minute upload link for a document Google's advertiser verification uses, as a PDF, JPEG or PNG of up to 10 MB.  - A business's company registration document, sent with the application. - What Google asks for later (a `googleVerifications` entry is `documents_needed`): the representative's photo ID or a missing registration document.  PUT the file to `uploadUrl` with exactly `contentType`, then send `documentKey` as `registrationDocumentKey` to `POST /v1/ads/managed/enrollment`, or as `representativeIdDocumentKey` or `registrationDocumentKey` to `PATCH /v1/ads/managed/enrollment`. Only Zernio staff can read the file. An upload never attached expires after 7 days.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_managed_ads_document_upload_request** | [**CreateManagedAdsDocumentUploadRequest**](CreateManagedAdsDocumentUploadRequest.md) |  | [required] |
+
+### Return type
+
+[**models::CreateManagedAdsDocumentUpload201Response**](createManagedAdsDocumentUpload_201_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## create_managed_ads_enrollment
+
+> models::CreateManagedAdsEnrollment201Response create_managed_ads_enrollment(create_managed_ads_enrollment_request)
+Apply for ad accounts by Zernio
+
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (`feeBps`). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.  The contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.  - A business (`entityType: business`, the default) sends its tax id (`vatId`). It can attach its registration document (`registrationDocumentKey`, uploaded with `POST /v1/ads/managed/enrollment/document`) for Google's advertiser verification. - A person (`entityType: individual`, a sole trader for example) sends their full legal name as `legalName` and may leave `vatId` out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (`googleVerifications`).  ### Errors  - 400 `missing_required_field` on `vatId`: a business sends its VAT ID or EIN. - 400 `missing_required_field` on `clientNote`: `applyingFor: client` needs a sentence on how you work with that client. - 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB). - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so. - 409 `invalid_resource_state`: the workspace already applied or is approved. - 409 `usage_billing_required`: the workspace pays per seat and `switchBilling` was not sent. `details.pricing` compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_managed_ads_enrollment_request** | [**CreateManagedAdsEnrollmentRequest**](CreateManagedAdsEnrollmentRequest.md) |  | [required] |
+
+### Return type
+
+[**models::CreateManagedAdsEnrollment201Response**](createManagedAdsEnrollment_201_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## create_value_rule_set
 
 > models::CreateValueRuleSet201Response create_value_rule_set(create_value_rule_set_request)
@@ -443,6 +843,38 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## create_zernio_managed_ad_account
+
+> models::OpenedManagedAdAccount create_zernio_managed_ad_account(platform, create_zernio_managed_ad_account_request, idempotency_key)
+Open an ad account by Zernio
+
+\"Create an ad account with Zernio\": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an `Idempotency-Key` to retry one safely.  Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.  - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints. - 202 `state: requested`: it opens on its own. `waitingFor` says why: `enrollment` (the workspace's application, `POST /v1/ads/managed/enrollment`, is not approved yet), `capacity` (the network has no room yet) or `provisioning` (being created, usually minutes). Follow it with `GET /v1/ads/budget` until its `state` is `open`.  On Meta, ads run as one of your Facebook Pages shared with Zernio's portfolio: `account.pageConnection` is that step (see `POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page`).  ### Errors  - 404: the profile is not found, or the network is not offered. - 409 `usage_billing_required`: the workspace pays per seat; ad accounts by Zernio are paid from the usage balance. - 409: the profile has no workspace yet, or the workspace has no billing set up.  Answers 404 unless ad accounts by Zernio are enabled for the profile's workspace and the network (`platform`) is offered. Needs an owner or billing admin of the profile's workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** |  | [required] |
+**create_zernio_managed_ad_account_request** | [**CreateZernioManagedAdAccountRequest**](CreateZernioManagedAdAccountRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.  |  |
+
+### Return type
+
+[**models::OpenedManagedAdAccount**](OpenedManagedAdAccount.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## delete_ad_comment
 
 > models::ReplyToAdComment200Response delete_ad_comment(ad_id, comment_id, since, until)
@@ -456,7 +888,7 @@ Delete your own TikTok ad comment or reply. TikTok must return can_delete=true f
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **ad_id** | **String** | Internal Zernio ad ID or indexed platform ad ID. | [required] |
-**comment_id** | **String** | TikTok comment ID from the ad comment listing. | [required] |
+**comment_id** | **String** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | [required] |
 **since** | Option<**String**> | Start date of the comment lookup window. Defaults to 30 days before until. |  |
 **until** | Option<**String**> | End date of the comment lookup window. Defaults to today in UTC. |  |
 
@@ -478,7 +910,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_ad_negative_keyword_list
 
-> models::DeleteAdNegativeKeywordList200Response delete_ad_negative_keyword_list(list_id, account_id, idempotency_key, ad_account_id, customer_id, platform)
+> models::DeleteAdNegativeKeywordList200Response delete_ad_negative_keyword_list(list_id, account_id, stage, idempotency_key, ad_account_id, customer_id, platform)
 Delete a negative keyword list
 
 Deletes a shared Google Ads negative keyword list; detach it from every campaign first.  Detach it from all campaigns first; an in-use list is rejected. Only NEGATIVE_KEYWORDS shared sets are supported. 
@@ -490,6 +922,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **list_id** | **String** |  | [required] |
 **account_id** | **String** |  | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 **idempotency_key** | Option<**String**> | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.  |  |
 **ad_account_id** | Option<**String**> |  |  |
 **customer_id** | Option<**String**> |  |  |
@@ -513,7 +946,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_value_rule_set
 
-> models::DeleteValueRuleSet200Response delete_value_rule_set(value_rule_set_id, account_id)
+> models::DeleteValueRuleSet200Response delete_value_rule_set(value_rule_set_id, account_id, stage)
 Delete a value rule set
 
 Deletes a Meta value rule set (detach it from ad sets first, since they are not changed here).  Deletes the rule set (Meta's `POST /{value-rule-set-id}/delete_rule_set`, a custom action edge rather than an HTTP DELETE on its side). Ad sets pointing at it are not modified here; detach them first with `valueRulesApplied: false` on `PUT /v1/ads/ad-sets/{adSetId}`.
@@ -525,6 +958,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **value_rule_set_id** | **String** | Platform value rule set id. | [required] |
 **account_id** | **String** | Zernio SocialAccount id (posting or ads variant) used to resolve the Meta token. | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 
 ### Return type
 
@@ -544,7 +978,7 @@ Name | Type | Description  | Required | Notes
 
 ## detach_ad_label
 
-> models::DetachAdLabel200Response detach_ad_label(label_id, account_id, ad_account_id, customer_id, campaign_ids, ad_set_ids, ad_ids, keyword_ids)
+> models::DetachAdLabel200Response detach_ad_label(label_id, account_id, stage, ad_account_id, customer_id, campaign_ids, ad_set_ids, ad_ids, keyword_ids)
 Detach a Google Ads label
 
 Removes a Google Ads label from the campaigns, ad groups, ads or keywords you name, skipping any that do not have it.  Idempotent; a target without the label is counted in `unchanged`. Fields go in the query string. A JSON body with the same fields is also accepted and, when sent, the query string is ignored. 
@@ -556,6 +990,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **label_id** | **String** | Google label id | [required] |
 **account_id** | **String** | Zernio Google Ads connection id. | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 **ad_account_id** | Option<**String**> | Platform ad account ID (Google customer ID, digits only). Required when the connection has multiple customers. |  |
 **customer_id** | Option<**String**> | Alias of adAccountId, kept for existing callers |  |
 **campaign_ids** | Option<[**Vec<String>**](String.md)> | Google campaign ids. Repeat the parameter or pass a comma-separated list. |  |
@@ -574,6 +1009,37 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## dispute_managed_ad_review
+
+> models::DisputeManagedAdReview200Response dispute_managed_ad_review(ad_id, dispute_managed_ad_review_request)
+Ask a person to review an ad
+
+\"Ask a person to review\": once per ad that did not pass the Zernio check. Zernio checks it again, usually within 24 hours (`stage: staff_review`, `expectedBy`). Repeating it answers the review as it stands.  ### Errors  - 404 `resource_not_found`: no review of this ad in your workspace. - 409 `invalid_resource_state`: only an ad that did not pass (`status: rejected`) can be reviewed again.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio's reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ad_id** | **String** | The Zernio ad id. | [required] |
+**dispute_managed_ad_review_request** | Option<[**DisputeManagedAdReviewRequest**](DisputeManagedAdReviewRequest.md)> |  |  |
+
+### Return type
+
+[**models::DisputeManagedAdReview200Response**](disputeManagedAdReview_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -678,7 +1144,7 @@ Name | Type | Description  | Required | Notes
 > models::GetAdAccountHealth200Response get_ad_account_health(account_id, ad_account_id)
 Check an ad account before creating ads
 
-Checks whether a Meta ad account can run ads right now, with a fix link for each problem.  ### What is checked  - the account status - the payment method - the account spending limit - the Facebook Page and its Instagram account - the Page's Lead Ads terms - the newest pixel event - the WhatsApp number linked to the Page - the last refusal Meta gave a create or boost for a reason only the account owner can fix (`last_refusal`, see below)  Each check reads on its own: one this connection cannot see comes back `unknown` instead of failing the request.  ### Remembered refusals  Meta cannot be asked about a code 31 security check up front. So `last_refusal` reports the last refusal of this kind that a create or boost met:  - a code 31 security check or a temporary block, remembered for the connection (`accountId`) - a payment method, the non-discrimination policy or a disabled account, remembered for the ad account  It stays until a later create succeeds, or for 7 days (1 day for a temporary block).  ### Reading the result  - `ready` is `false` when a create or boost would be refused. `blockers` lists why, each with the `code` a refused create returns (`ad_account_unusable`, `ad_account_payment_required`, `linked_account_required`, `meta_security_check_required`, `ad_account_policy_not_accepted`, ...), a `hint` and a `fix` link. - `status` is `blocked` when any check is `error`, `attention` when one is `warning`, else `ok`. It also counts problems that stop delivery but not a create, such as a reached spending limit, so `status` can be `blocked` while `ready` is `true`. - A check that is not `ok` carries the `code` of the create refusal it explains, when there is one: `whatsapp` (`missing`) carries `whatsapp_number_not_linked` and `lead_terms` (`missing`) carries `lead_ads_terms_not_accepted`, which only click-to-WhatsApp ads and lead ads hit. - `missing` marks an optional asset that is not set up (a pixel, a WhatsApp number): only the ads that need it are affected. - An unsettled balance (`account_status` 3) is a `warning`: Meta still accepts creates on it while a payment method is set. - A `fix.url` is either a Meta page or a Zernio dashboard path (starting with `/`).  ### validateOnly  `POST /v1/ads/create` and `POST /v1/ads/boost` with `validateOnly: true` run the account status and payment checks first. A blocked account answers the same `code` with `details.hint` and `details.fix`, without a Meta dry run (Meta counts dry runs as ad writes).  They read the account state cached for up to 5 minutes. This endpoint always reads it fresh and refreshes that cache. 
+Checks whether a Meta ad account can run ads right now, with a fix link for each problem.  ### What is checked  - the account status - the payment method - the account spending limit - the Facebook Page and its Instagram account - the Page's Lead Ads terms - the newest pixel event - the WhatsApp number linked to the Page - the last refusal Meta gave a create or boost for a reason only the account owner can fix (`last_refusal`, see below)  Each check reads on its own: one this connection cannot see comes back `unknown` instead of failing the request.  ### Remembered refusals  Meta cannot be asked about a code 31 security check up front. So `last_refusal` reports the last refusal of this kind that a create or boost met:  - a code 31 security check or a temporary block, remembered for the connection (`accountId`) - a payment method, the non-discrimination policy or a disabled account, remembered for the ad account  It stays until a later create succeeds, or for 7 days (1 day for a temporary block).  ### Reading the result  - `ready` is `false` when a create or boost would be refused. `blockers` lists why, each with the `code` a refused create returns (`ad_account_unusable`, `ad_account_payment_required`, `linked_account_required`, `meta_security_check_required`, `ad_account_policy_not_accepted`, ...), a `hint` and a `fix` link. - `status` is `blocked` when any check is `error`, `attention` when one is `warning`, else `ok`. It also counts problems that stop delivery but not a create, such as a reached spending limit, so `status` can be `blocked` while `ready` is `true`. - A check that is not `ok` carries the `code` of the create refusal it explains, when there is one: `lead_terms` (`missing`) carries `lead_ads_terms_not_accepted`, which only lead ads hit. - `missing` marks an optional asset that is not set up (a pixel): only the ads that need it are affected. - `whatsapp` is `ok` with the number when Meta returns it, else `unknown`: Meta does not share a Page's WhatsApp number with every app, so an empty field is not proof that no number is linked. - An unsettled balance (`account_status` 3) is a `warning`: Meta still accepts creates on it while a payment method is set. - A `fix.url` is either a Meta page or a Zernio dashboard path (starting with `/`).  ### validateOnly  `POST /v1/ads/create` and `POST /v1/ads/boost` with `validateOnly: true` run the account status and payment checks first. A blocked account answers the same `code` with `details.hint` and `details.fix`, without a Meta dry run (Meta counts dry runs as ad writes).  They read the account state cached for up to 5 minutes. This endpoint always reads it fresh and refreshes that cache. 
 
 ### Parameters
 
@@ -741,7 +1207,7 @@ Name | Type | Description  | Required | Notes
 > models::GetAdAccountLiveEntities200Response get_ad_account_live_entities(account_id, ad_account_id, status, level, limit, after)
 Read an ad account's campaigns and ad sets live
 
-Reads an ad account's campaigns and ad sets straight from Meta or TikTok, so checks like budget limits see current values.  It reads one Meta ad account or TikTok advertiser **live from the platform**, so it is cheap enough to run before every write. For example, a per-ad-account spend ceiling that must see the current daily / lifetime budget rather than the synced copy.  - Meta: a single Graph call per request (the account's `/campaigns` and `/adsets` edges, filtered by `effective_status`). - TikTok: one `campaign/get` and one `adgroup/get` page (TikTok ad groups are returned as `adSets`).  Other platforms answer 501 rather than serving synced data.  ### Live vs synced  GET /v1/ads/campaigns and GET /v1/ads/ad-sets serve Zernio's synced store, refreshed by background sync (typically 15 to 60 minutes behind Meta). Their `live=true` re-reads only the on/off switches of at most 20 objects.  This endpoint returns what Meta reports at `readAt`, for every matching campaign and ad set, and stores nothing.  ### Budgets  Budgets and bid amounts are in whole units of `currency`, the same units as the synced rows (Meta's minor units are converted; TikTok already reports whole units).  A campaign with a campaign budget (Meta Advantage+ campaign budget, TikTok campaign budget optimization) carries `budget`; otherwise each ad set carries its own.  ### Paging  Each level returns at most `limit` rows. When more match, `paging.<level>.after` is a cursor: pass it back as `after` together with `level` to read the next page of that level only.  TikTok pages by number, so a TikTok cursor must be sent with the same `limit` that produced it (another `limit` is a 400).  ### TikTok specifics  `status` maps to TikTok's `primary_status` filter, which takes one value:  - ACTIVE = delivering (`STATUS_DELIVERY_OK`) - PAUSED = switched off (`STATUS_DISABLE`) - DELETED = `STATUS_DELETE` - omitted = every status except deleted (`STATUS_NOT_DELETE`, which includes enabled entities that are not delivering, such as an ad group in review)  Several values, or IN_PROCESS, WITH_ISSUES, CAMPAIGN_PAUSED and ARCHIVED, are a 400.  Response fields on TikTok:  - `budgetRemaining` and `spendCap` are always null (TikTok reports neither). - Campaign `bidStrategy` is null (TikTok bids per ad group). - Ad set `bidStrategy` is normalized to the Meta vocabulary like GET /v1/ads. - `promotedObject` is `{ pixelId, customEventType, applicationId, customConversionId }` (the keys TikTok has set, as POST /v1/ads/create takes them). - `targeting` holds TikTok's targeting fields verbatim. 
+Reads an ad account's campaigns and ad sets straight from Meta, TikTok or Pinterest, so checks like budget limits see current values.  It reads one Meta ad account, TikTok advertiser or Pinterest ad account **live from the platform**, so it is cheap enough to run before every write. For example, a per-ad-account spend ceiling that must see the current daily / lifetime budget rather than the synced copy.  - Meta: a single Graph call per request (the account's `/campaigns` and `/adsets` edges, filtered by `effective_status`). - TikTok: one `campaign/get` and one `adgroup/get` page (TikTok ad groups are returned as `adSets`). - Pinterest: one page of the ad account's `/campaigns` and `/ad_groups` (Pinterest ad groups are returned as `adSets`), plus the ad account for its currency.  Other platforms answer 501 rather than serving synced data.  ### Live vs synced  GET /v1/ads/campaigns and GET /v1/ads/ad-sets serve Zernio's synced store, refreshed by background sync (typically 15 to 60 minutes behind Meta). Their `live=true` re-reads only the on/off switches of at most 20 objects.  This endpoint returns what Meta reports at `readAt`, for every matching campaign and ad set, and stores nothing.  ### Budgets  Budgets and bid amounts are in whole units of `currency`, the same units as the synced rows (Meta's minor units and Pinterest's micro-currency units are converted; TikTok already reports whole units).  A campaign with a campaign budget (Meta Advantage+ campaign budget, TikTok or Pinterest campaign budget optimization) carries `budget`; otherwise each ad set carries its own.  ### Paging  Each level returns at most `limit` rows. When more match, `paging.<level>.after` is a cursor: pass it back as `after` together with `level` to read the next page of that level only.  TikTok pages by number, so a TikTok cursor must be sent with the same `limit` that produced it (another `limit` is a 400).  Pinterest returns at most 250 rows per page, so a `limit` above 250 returns 250 and a cursor for the rest.  ### TikTok specifics  `status` maps to TikTok's `primary_status` filter, which takes one value:  - ACTIVE = delivering (`STATUS_DELIVERY_OK`) - PAUSED = switched off (`STATUS_DISABLE`) - DELETED = `STATUS_DELETE` - omitted = every status except deleted (`STATUS_NOT_DELETE`, which includes enabled entities that are not delivering, such as an ad group in review)  Several values, or IN_PROCESS, WITH_ISSUES, CAMPAIGN_PAUSED and ARCHIVED, are a 400.  Response fields on TikTok:  - `budgetRemaining` and `spendCap` are always null (TikTok reports neither). - Campaign `bidStrategy` is null (TikTok bids per ad group). - Ad set `bidStrategy` is normalized to the Meta vocabulary like GET /v1/ads. - `promotedObject` is `{ pixelId, customEventType, applicationId, customConversionId }` (the keys TikTok has set, as POST /v1/ads/create takes them). - `targeting` holds TikTok's targeting fields verbatim.  ### Pinterest specifics  `status` maps to Pinterest's `entity_statuses` filter: ACTIVE, PAUSED and ARCHIVED, several allowed. Omitted, it reads ACTIVE and PAUSED. IN_PROCESS, WITH_ISSUES, CAMPAIGN_PAUSED and DELETED are a 400.  Response fields on Pinterest:  - `platformCampaignStatus` / `platformAdSetStatus` are Pinterest's `summary_status` (RUNNING, PAUSED, NOT_STARTED, COMPLETED, ADVERTISER_DISABLED, ARCHIVED...); `configuredStatus` is its `status` (ACTIVE, PAUSED, ARCHIVED). - `status` (Zernio) follows `summary_status` when the entity no longer delivers: COMPLETED = completed, ADVERTISER_DISABLED = paused, ARCHIVED = cancelled; otherwise it follows `configuredStatus`. - Campaign `budget` is set only under campaign budget optimization (`daily_spend_cap`, else `lifetime_spend_cap`). Without it, that cap is a spending limit returned as `spendCap`, and each ad set carries its own `budget` (`budget_in_micro_currency` with `budget_type`). - Campaign `schedule` holds the campaign's own start and end dates. - `budgetRemaining`, campaign `bidStrategy` and `promotedObject` are always null. - Ad set `bidStrategy` is `bid_strategy_type` normalized to the Meta vocabulary (AUTOMATIC_BID = LOWEST_COST_WITHOUT_CAP, MAX_BID = LOWEST_COST_WITH_BID_CAP, TARGET_AVG = COST_CAP); `optimizationGoal` is the conversion event the ad group optimizes for; `targeting` is `targeting_spec` verbatim.  ### Errors  A failed platform read is an error, never an empty list: 401 `reconnect_required` when the platform rejects the connection's token, 429 on its rate limit, and `platform_api_error` with the platform's own message and payload otherwise (its 4xx status, or 502). 
 
 ### Parameters
 
@@ -749,8 +1215,8 @@ Reads an ad account's campaigns and ad sets straight from Meta or TikTok, so che
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** | Zernio SocialAccount id (posting or ads variant) used to resolve the platform token. | [required] |
-**ad_account_id** | **String** | Meta ad account id (act_<n>) or TikTok advertiser id (digits). | [required] |
-**status** | Option<**String**> | Comma-separated Meta `effective_status` values to keep: ACTIVE, PAUSED, IN_PROCESS, WITH_ISSUES, DELETED, ARCHIVED, and CAMPAIGN_PAUSED (ad sets only; the campaigns level ignores it). Defaults to every status except DELETED and ARCHIVED. An unknown value is a 400. TikTok takes a single value: ACTIVE, PAUSED or DELETED (see the description). |  |
+**ad_account_id** | **String** | Meta ad account id (act_<n>), TikTok advertiser id (digits) or Pinterest ad account id (digits). | [required] |
+**status** | Option<**String**> | Comma-separated Meta `effective_status` values to keep: ACTIVE, PAUSED, IN_PROCESS, WITH_ISSUES, DELETED, ARCHIVED, and CAMPAIGN_PAUSED (ad sets only; the campaigns level ignores it). Defaults to every status except DELETED and ARCHIVED. An unknown value is a 400.  TikTok takes a single value: ACTIVE, PAUSED or DELETED. Pinterest takes ACTIVE, PAUSED and ARCHIVED (see the description). |  |
 **level** | Option<**String**> | Read only one level. Required with `after`. Both levels are read when omitted. |  |
 **limit** | Option<**i32**> | Maximum rows per level in this response. |  |[default to 200]
 **after** | Option<**String**> | Cursor from `paging.campaigns.after` or `paging.adSets.after` of a previous response. Requires `level` (and on TikTok the same `limit`). |  |
@@ -771,12 +1237,39 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_ad_budget
+
+> models::GetAdBudget200Response get_ad_budget()
+Get the ad budget of ad accounts by Zernio
+
+Your balance seen from ads: what ad accounts by Zernio spent today and this month, the Zernio fee, the days of spend the balance still covers, and each account with where it stands.  This is how to follow an account you opened with `POST /v1/connect/{platform}/zernio-managed`: poll it until the account's `state` is `open` (its `accountId` is then set), reading `waitingFor` and `message` while it is `requested`.  `accounts` lists only accounts in profiles you can see; the totals are the workspace's. A workspace with no billing set up yet answers `state: not_enrolled` with no accounts.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace's owner, an admin or a billing admin. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::GetAdBudget200Response**](getAdBudget_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_ad_comments
 
 > models::GetAdComments200Response get_ad_comments(ad_id, placement, limit, since, until, cursor)
 List comments on an ad
 
-Lists the comments on an ad's post, including dark posts that never ran organically, so you can moderate ad engagement.  Useful for moderating or analyzing engagement on dark posts (ad creatives that never went live organically). The regular GET /v1/inbox/comments/{postId} endpoint cannot serve these because dark posts are not in Zernio's post database.  Requires the Ads add-on. Response shape matches GET /v1/inbox/comments/{postId}.  ### Ad identifiers  The `{adId}` path segment accepts any identifier dialect Zernio indexes for the ad, so the caller doesn't need a translation step:  - Zernio internal `_id` (24-char hex) - The numeric `platformAdId` (the value shipped in `comment.received` webhooks as `comment.ad.id`) - The creative's `effective_object_story_id` / `effective_instagram_media_id`  ### Meta (Facebook and Instagram)  An ad that runs on both Facebook feed and Instagram feed has two separate underlying posts with separate comment threads (the creative's effective_object_story_id and effective_instagram_media_id).  Use the `placement` query param to pick one. With no param the Instagram side is returned when it exists, otherwise Facebook. The identifiers are read from the ad record (persisted during sync) with a Marketing-API fallback for ads that predate the field.  #### Placement variants  Comments can land on extra posts Meta creates for placement variants, which the creative does not report. These are read too, merged newest first:  - Instagram: every media a `comment.received` for this ad arrived on. - Facebook: every dark post matched to this ad by its copy.  With more than one post, `pagination.cursor` is a Zernio cursor covering all of them: pass it back unchanged.  #### Instagram account requirement  For Instagram-placed comments, the Instagram account that runs the ad must be connected to Zernio, because those comments are read through that account's token.  If no connected Instagram account on the profile can read the ad's media, the call returns ads_connection_required. The Facebook side, if any, is still readable via ?placement=facebook.  ### TikTok  TikTok uses the connected TikTok Ads advertiser token and supports both paid video ads and Spark Ads. `placement` is Meta-only and returns a 400 for TikTok.  #### Date window and pagination  `since` and `until` select a date window of at most 30 days; the default is the last 30 days.  TikTok searches by ad group, so Zernio filters each page to this ad. A page can be empty while `pagination.hasMore` is true. Reuse `pagination.cursor` with the same `limit`; the cursor retains the date window.  #### Lookups  Listing needs no identity or video item ID. `meta.tiktokItemId: null` does not prevent listing.  When the ad group is stored, each page makes one comment-list call and no ad-detail lookup, including for external ads that TikTok no longer returns from ad details. If the ad group is missing, Zernio fetches ad details:  - 404 ad_not_found: details are unavailable - 400 ad_not_commentable: no ad group  #### Replies and moderation flags  TikTok returns replies as separate comments with `parentId`; nested reply fetching is not supported.  - `canReply`: requires a first-level comment, comment-management permission, a video item ID and a supported TT_USER or CUSTOMIZED_USER identity. - `canDelete`: requires TikTok's own-comment deletion capability, a video item ID and a supported identity. - `canHide`: true, because visibility changes need only advertiser and comment IDs. - `canLike`: false.  `canReply` and `canDelete` are both false when identity or item is unknown. Listing uses stored and comment-specific fields without fetching identity. A direct reply or delete request can lazily resolve missing fields and succeed even after a false flag.  Use the ad comment reply, hide and delete operations below to moderate TikTok comments.  ### Other platforms  Other platforms return feature_not_available. 
+Lists the comments on an ad's post, including dark posts that never ran organically, so you can moderate ad engagement.  Useful for moderating or analyzing engagement on dark posts (ad creatives that never went live organically). The regular GET /v1/inbox/comments/{postId} endpoint cannot serve these because dark posts are not in Zernio's post database.  Ads access is included on usage-based plans; legacy plans need the Ads add-on. Response shape matches GET /v1/inbox/comments/{postId}.  ### Ad identifiers  The `{adId}` path segment accepts any identifier dialect Zernio indexes for the ad, so the caller doesn't need a translation step:  - Zernio internal `_id` (24-char hex) - The numeric `platformAdId` (the value shipped in `comment.received` webhooks as `comment.ad.id`) - The creative's `effective_object_story_id` / `effective_instagram_media_id`  ### Meta (Facebook and Instagram)  An ad that runs on both Facebook feed and Instagram feed has two separate underlying posts with separate comment threads (the creative's effective_object_story_id and effective_instagram_media_id).  Use the `placement` query param to pick one. With no param the Instagram side is returned when it exists, otherwise Facebook. The identifiers are read from the ad record (persisted during sync) with a Marketing-API fallback for ads that predate the field.  #### Placement variants  Comments can land on extra posts Meta creates for placement variants, which the creative does not report. These are read too, merged newest first:  - Instagram: every media a `comment.received` for this ad arrived on. - Facebook: every dark post matched to this ad by its copy.  With more than one post, `pagination.cursor` is a Zernio cursor covering all of them: pass it back unchanged.  #### Instagram account requirement  For Instagram-placed comments, the Instagram account that runs the ad must be connected to Zernio, because those comments are read through that account's token.  If no connected Instagram account on the profile can read the ad's media, the call returns ads_connection_required. The Facebook side, if any, is still readable via ?placement=facebook.  ### TikTok  TikTok uses the connected TikTok Ads advertiser token and supports both paid video ads and Spark Ads. `placement` is Meta-only and returns a 400 for TikTok.  #### Date window and pagination  `since` and `until` select a date window of at most 30 days; the default is the last 30 days.  TikTok searches by ad group, so Zernio filters each page to this ad. A page can be empty while `pagination.hasMore` is true. Reuse `pagination.cursor` with the same `limit`; the cursor retains the date window.  For Smart+ ads TikTok does not report which ad a comment came from, so Zernio matches by the ad's video item. A Smart+ ad without a video item ID returns every Smart+ comment of its ad group.  #### Lookups  Listing needs no identity or video item ID. `meta.tiktokItemId: null` does not prevent listing.  When the ad group is stored, each page makes one comment-list call and no ad-detail lookup, including for external ads that TikTok no longer returns from ad details. If the ad group is missing, Zernio fetches ad details:  - 404 ad_not_found: details are unavailable - 400 ad_not_commentable: no ad group  #### Replies and moderation flags  TikTok returns replies as separate comments with `parentId`; nested reply fetching is not supported.  - `canReply`: requires a first-level comment, comment-management permission, a video item ID and a supported TT_USER or CUSTOMIZED_USER identity. - `canDelete`: requires TikTok's own-comment deletion capability, a video item ID and a supported identity. - `canHide`: true, because visibility changes need only advertiser and comment IDs. - `canLike`: false.  `canReply` and `canDelete` are both false when identity or item is unknown. Listing uses stored and comment-specific fields without fetching identity. A direct reply or delete request can lazily resolve missing fields and succeed even after a false flag.  Use the ad comment reply, hide and delete operations below to moderate TikTok comments.  ### LinkedIn  Comments are read from the post the ad promotes (the creative's post URN, stored during sync), through a connected LinkedIn account: the Company Page behind any of your team's ads connections to the ad account first, then a connected personal profile.  Each comment's `from` carries the commenter's `name`, `headline` and `profileUrl`.  - 400 `ad_not_commentable`: LinkedIn did not return the ad's post (common on paused or older ads). - 422 `linked_account_required`: no connected LinkedIn account stands behind the ads connection. - 403 `ad_not_commentable`: no connected account can read the post. A Company Page reads its own posts only, so a Thought Leader ad (a post written by a person) needs that person's LinkedIn profile connected.  `meta.postUrn` and `meta.linkedinAccountId` can be passed to /v1/inbox/comments/{postId} to reply or delete. `placement`, `since` and `until` do not apply.  ### Other platforms  Other platforms return feature_not_available. 
 
 ### Parameters
 
@@ -827,6 +1320,38 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::GetAdNegativeKeywordList200Response**](getAdNegativeKeywordList_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_ad_spend_statement
+
+> models::GetAdSpendStatement200Response get_ad_spend_statement(from, to, currency)
+Get the ad spend statement
+
+What ad accounts by Zernio charged to your balance over `[from, to)`, media spend and the Zernio fee itemized apart, per account and per day.  A day is `final` once the networks' late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.  With `currency: usd`, `owedCents` and `owedExplanation` say what the balance owes now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 `feature_not_available` otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) of the workspace's owner, an admin or a billing admin. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**from** | **String** | Start, included (ISO 8601). | [required] |
+**to** | **String** | End, excluded (ISO 8601). After `from`. | [required] |
+**currency** | Option<**String**> |  |  |[default to usd]
+
+### Return type
+
+[**models::GetAdSpendStatement200Response**](getAdSpendStatement_200_response.md)
 
 ### Authorization
 
@@ -970,6 +1495,153 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_managed_ad_account_page
+
+> models::GetManagedAdAccountPage200Response get_managed_ad_account_page(platform, managed_ad_account_id)
+Get the Page step of a Meta ad account by Zernio
+
+The Facebook Page step of a Meta ad account by Zernio: where it stands (`pageConnection`), the Pages connected in the profile it may run as (`candidates`), and the one Zernio would pick (`suggestedPageId`).  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** |  | [required] |
+**managed_ad_account_id** | **String** | The ad account by Zernio's id (`account.id` of the open call). | [required] |
+
+### Return type
+
+[**models::GetManagedAdAccountPage200Response**](getManagedAdAccountPage_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_managed_ads_capabilities
+
+> models::GetManagedAdsCapabilities200Response get_managed_ads_capabilities()
+What ad accounts by Zernio cannot run
+
+What an ad account by Zernio refuses before anything is sent, so an ad builder can grey it out.  It covers the special ad categories that need the advertiser's own verification (credit, financial products, gambling, social issues, elections, politics), targeting Singapore or Taiwan (or a region that includes them, such as Asia), reservation buying, and Merchant Center through your own account. Each comes with the sentence to show.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::GetManagedAdsCapabilities200Response**](getManagedAdsCapabilities_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_managed_ads_enrollment
+
+> models::GetManagedAdsEnrollment200Response get_managed_ads_enrollment()
+Get the application for ad accounts by Zernio
+
+The workspace's application for ad accounts by Zernio (Zernio-managed ad accounts, paid from your balance), what Google's advertiser verification still asks for on its Google accounts, and the billing address to suggest as the registered address.  - `enrollment`: null until the workspace applies (`POST /v1/ads/managed/enrollment`). - `googleVerifications`: one entry per Google ad account by Zernio. `display: documents_needed` lists the documents to upload (`needs`) before `deadline`; upload them with `POST /v1/ads/managed/enrollment/document`, then attach them with `PATCH /v1/ads/managed/enrollment`. `display: verify_with_google`: once Zernio shares Google's verification link (usually for an individual), verify at `link` before `deadline`.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace's owner, an admin or a billing admin. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::GetManagedAdsEnrollment200Response**](getManagedAdsEnrollment_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_managed_app_authorization
+
+> models::GetManagedAppAuthorization200Response get_managed_app_authorization(account_id, app_id)
+Check a Meta app's authorization of an ad account by Zernio
+
+Whether your Meta app lists this ad account by Zernio under \"Authorized ad account IDs\", which Meta requires before the app's ads can run from it.  When `ready` is false, `steps` and `settingsUrl` say how to add it: only an admin of the app can, in Meta for Developers (Meta has no API for it). A yes is kept for 10 minutes.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. Your own ad accounts are authorized in your app as usual. - 503 `temporarily_unavailable`: Meta did not answer. Try again in a minute.  Ads access is included on usage-based plans; legacy plans need the Ads add-on. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ads account id of the Meta ad account by Zernio. | [required] |
+**app_id** | **String** | The numeric Meta app id. | [required] |
+
+### Return type
+
+[**models::GetManagedAppAuthorization200Response**](getManagedAppAuthorization_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_managed_merchant_center
+
+> models::GetManagedMerchantCenter200Response get_managed_merchant_center(platform, managed_ad_account_id)
+Get the Merchant Center of a Google ad account by Zernio
+
+The Merchant Center Zernio set up for a Google ad account by Zernio: what is left to do (verify the website) and where its products come from. `merchantCenter` is null until it is started.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** |  | [required] |
+**managed_ad_account_id** | **String** | The ad account by Zernio's id. | [required] |
+
+### Return type
+
+[**models::GetManagedMerchantCenter200Response**](getManagedMerchantCenter_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_value_rule_set
 
 > models::GetValueRuleSet200Response get_value_rule_set(value_rule_set_id, account_id)
@@ -1014,7 +1686,7 @@ Hide or restore a TikTok ad comment. Send hidden=true to hide it or hidden=false
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **ad_id** | **String** | Internal Zernio ad ID or indexed platform ad ID. | [required] |
-**comment_id** | **String** | TikTok comment ID from the ad comment listing. | [required] |
+**comment_id** | **String** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | [required] |
 **hide_ad_comment_request** | [**HideAdCommentRequest**](HideAdCommentRequest.md) |  | [required] |
 **since** | Option<**String**> | Start date of the comment lookup window. Defaults to 30 days before until. |  |
 **until** | Option<**String**> | End date of the comment lookup window. Defaults to today in UTC. |  |
@@ -1090,6 +1762,68 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## keep_managed_ad_account
+
+> models::SetManagedAdAccountMonthlyCap200Response keep_managed_ad_account(account_id)
+Keep an unused ad account by Zernio
+
+\"Keep this account\": stops Zernio closing an ad account by Zernio that had no campaigns and no spend, after it warned (`closesUnusedAt`, `canKeep`). Works once per account.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account was not warned, was kept before, or is closing.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace.  Ads access is included on usage-based plans; legacy plans need the Ads add-on. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ads account id of the ad account by Zernio. | [required] |
+
+### Return type
+
+[**models::SetManagedAdAccountMonthlyCap200Response**](setManagedAdAccountMonthlyCap_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_account_call_assets
+
+> models::ListAccountCallAssets200Response list_account_call_assets(account_id, ad_account_id, customer_id)
+List account call assets
+
+Lists the call assets (phone numbers) attached at account level in Google Ads, which can show on ads across all campaigns.  Fresh reads are cached for 10 minutes; exhausted quota may return the last successful read with stale=true. Inherited assets are not included. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** |  | [required] |
+**ad_account_id** | Option<**String**> |  |  |
+**customer_id** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::ListAccountCallAssets200Response**](listAccountCallAssets_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1290,7 +2024,7 @@ Name | Type | Description  | Required | Notes
 > models::ListAdAccounts200Response list_ad_accounts(account_id, ad_account_id, limit, in_scope_only, live)
 List ad accounts
 
-Lists the ad accounts a connection can manage, such as Meta ad accounts, TikTok advertisers or Google Ads customers.  Returns the platform ad accounts available for the given account (e.g. Meta ad accounts, TikTok advertiser IDs, Google Ads customer IDs).  ### Meta  Meta business-login accounts use their own system-user token.  Fresh Meta discovery includes businessId and businessName from the owning Business Manager when available. Cached entries gain these fields after the next discovery refresh.  ### TikTok agencies  1. Zernio enumerates every advertiser under every Business Center the token can read (paginated server-side). 2. It then chunks the lookup against TikTok's `/advertiser/info/` endpoint (which has a per-call cap of ≤100 IDs).  Solo advertisers without a BC fall back to the OAuth-time `advertiser_ids` list. The result is cached for 1h on the SocialAccount and lazy-refreshed on first call after expiry.  ### Google Ads  Responds `429` when Google's API quota is temporarily exhausted (instead of an empty list). Retry after a delay.  ### Reddit Ads (`redditads`)  Every Reddit ad account the connected Reddit user can reach, with `businessId`, `approvalStatus` (Reddit's `admin_approval`), `timezone` and `type`.  ### Selection (`selected`)  Every listed ad account carries `selected`: whether it is in the connection's ad-account selection. That is the ad accounts picked at connect time or in the dashboard picker, the ones Zernio syncs. On a connection without a selection every ad account is `selected: true`.  Writes through /v1/ads endpoints to an ad account with `selected: false` answer `403 ad_account_not_selected`. Add it to the selection first (dashboard picker, or `GET /v1/connect/{platform}/ads` with `adAccountIds`).  The list includes unselected ad accounts by default, except on a Meta or TikTok connection with a selection, which lists them only with `live=true`. Pass `inScopeOnly=true` to get only the ones this connection can use. 
+Lists the ad accounts a connection can manage, such as Meta ad accounts, TikTok advertisers or Google Ads customers.  Returns the platform ad accounts available for the given account (e.g. Meta ad accounts, TikTok advertiser IDs, Google Ads customer IDs).  ### Meta  Meta business-login accounts use their own system-user token.  Fresh Meta discovery includes businessId and businessName from the owning Business Manager when available. Cached entries gain these fields after the next discovery refresh.  ### TikTok agencies  1. Zernio enumerates every advertiser under every Business Center the token can read (paginated server-side). 2. It then chunks the lookup against TikTok's `/advertiser/info/` endpoint (which has a per-call cap of ≤100 IDs).  Solo advertisers without a BC fall back to the OAuth-time `advertiser_ids` list. The result is cached for 1h on the SocialAccount and lazy-refreshed on first call after expiry.  ### Google Ads  Responds `429` when Google's API quota is temporarily exhausted (instead of an empty list). Retry after a delay.  ### Reddit Ads (`redditads`)  Every Reddit ad account the connected Reddit user can reach, with `businessId`, `approvalStatus` (Reddit's `admin_approval`), `timezone` and `type`.  ### Selection (`selected`)  Every listed ad account carries `selected`: whether it is in the connection's ad-account selection. That is the ad accounts picked at connect time or in the dashboard picker, the ones Zernio syncs. On a connection without a selection every ad account is `selected: true`.  Writes through /v1/ads endpoints to an ad account with `selected: false` answer `403 ad_account_not_selected`. Add it to the selection first (dashboard picker, or `GET /v1/connect/{platform}/ads` with `adAccountIds`).  The list includes unselected ad accounts by default, except on a Meta or TikTok connection with a selection, which lists them only with `live=true`. Pass `inScopeOnly=true` to get only the ones this connection can use.  ### Ad accounts by Zernio  A connection opened with `POST /v1/connect/{platform}/zernio-managed` lists exactly one ad account, its own, with `managedByZernio: true`. `live`, `inScopeOnly` and `limit` do not change that. 
 
 ### Parameters
 
@@ -1388,7 +2122,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_ad_studies
 
-> models::ListAdStudies200Response list_ad_studies(account_id, ad_account_id, fields, limit, after)
+> models::GetAdsActivityLog200Response list_ad_studies(account_id, ad_account_id, fields, limit, after)
 A/B tests and lift studies
 
 Lists the A/B tests and lift studies on a Meta ad account, with their timing and test groups.  Lists the ad account's A/B tests and lift studies (Meta's `/act_X/ad_studies`), rows returned verbatim. The default projection covers id, name, type, timing and cells with split percentages; `fields` is a raw-passthrough override.
@@ -1406,7 +2140,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::ListAdStudies200Response**](listAdStudies_200_response.md)
+[**models::GetAdsActivityLog200Response**](getAdsActivityLog_200_response.md)
 
 ### Authorization
 
@@ -1611,6 +2345,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## list_managed_ad_reviews
+
+> models::ListManagedAdReviews200Response list_managed_ad_reviews(limit)
+List the Zernio check of ads
+
+The Zernio check of each ad on the workspace's ad accounts by Zernio, newest first: where it stands (`stage`), the sentence to show (`message`) and, for an edit of a live ad, the edit's own check (`pendingChange`).  An ad that did not pass or was paused does not deliver and spends nothing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**limit** | Option<**i32**> |  |  |[default to 50]
+
+### Return type
+
+[**models::ListManagedAdReviews200Response**](listManagedAdReviews_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## list_meta_business_users
 
 > models::ListMetaBusinessUsers200Response list_meta_business_users(account_id, business_id)
@@ -1772,9 +2536,133 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## pause_managed_ad_account
+
+> models::SetManagedAdAccountMonthlyCap200Response pause_managed_ad_account(account_id)
+Pause an ad account by Zernio
+
+Pauses a whole ad account by Zernio: every running campaign stops now and comes back on when you resume it (`POST /v1/ads/accounts/{accountId}/resume`). A paused account spends nothing.  Works on an account that is running or paused for its budget (`canPause`); an account you already paused is returned as it stands.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is neither running nor paused for its budget (still opening, paused by Zernio after a policy check, suspended, closing or closed). The message says which.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace.  Ads access is included on usage-based plans; legacy plans need the Ads add-on. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ads account id of the ad account by Zernio. | [required] |
+
+### Return type
+
+[**models::SetManagedAdAccountMonthlyCap200Response**](setManagedAdAccountMonthlyCap_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## prefill_managed_ads_enrollment
+
+> models::PrefillManagedAdsEnrollment200Response prefill_managed_ads_enrollment(prefill_managed_ads_enrollment_request)
+Look up the business in a public registry
+
+The legal name and registered address a public registry holds, to fill in the application: VIES for an EU VAT number, Companies House for a UK company number. Send `vatId` or `companyNumber`. Every field is null when no registry answered (Spain and Germany never disclose them through VIES).  Send `website` to check the site your ads will link to, as an ad reviewer meets it. Google and Meta disapprove ads to a site that fails it; it never blocks applying.  - `website.verdict`: `platform_admin` for a site builder's admin (admin.shopify.com), `password_protected`, `coming_soon`, `unreachable`, else `ok`. - `website.suggestedWebsite`: the public address an admin URL names (admin.shopify.com/store/acme gives acme.myshopify.com). - `website.industry`: `ecommerce` when the site is an online store for sure, else null. - `website` is null when the site could not be checked, and absent when none was sent.  - 429 `rate_limited`: 10 lookups a minute per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**prefill_managed_ads_enrollment_request** | [**PrefillManagedAdsEnrollmentRequest**](PrefillManagedAdsEnrollmentRequest.md) |  | [required] |
+
+### Return type
+
+[**models::PrefillManagedAdsEnrollment200Response**](prefillManagedAdsEnrollment_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## recheck_managed_ad_review
+
+> models::RecheckManagedAdReview200Response recheck_managed_ad_review(ad_id)
+Ask for a recheck of a paused ad
+
+\"Ask for a recheck\" on an ad Zernio paused, once what the pause named is fixed: the Zernio check runs again. A pass (`passed: true`) does not switch the ad on here: Zernio decides it on its next run (about 10 minutes) and the ad stays paused until then.  ### Errors  - 404 `resource_not_found`: no review of this ad in your workspace. - 409 `invalid_resource_state`: the ad is not paused by Zernio, or it already passed its recheck. - 429 `rate_limited`: once every 15 minutes per ad, and once a day after Zernio kept it paused.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio's reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ad_id** | **String** | The Zernio ad id. | [required] |
+
+### Return type
+
+[**models::RecheckManagedAdReview200Response**](recheckManagedAdReview_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## remove_account_call_asset
+
+> models::RemoveAccountCallout200Response remove_account_call_asset(account_id, asset_id, stage, ad_account_id, customer_id)
+Remove account call asset
+
+Detaches a call asset from the Google Ads account level, leaving it on any campaigns or ad groups that still use it.  Removes the customer_asset attachment only. The underlying shared asset and its campaign or ad-group attachments remain. Fields go in the query string. A JSON body with the same fields is also accepted and, when sent, the query string is ignored. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | Zernio Google Ads connection id. | [required] |
+**asset_id** | **String** | Numeric Google Ads asset id. | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
+**ad_account_id** | Option<**String**> | Platform ad account ID (Google customer ID, digits only). Required when the connection has multiple customers. |  |
+**customer_id** | Option<**String**> | Alias of adAccountId, kept for existing callers |  |
+
+### Return type
+
+[**models::RemoveAccountCallout200Response**](removeAccountCallout_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## remove_account_callout
 
-> models::RemoveAccountCallout200Response remove_account_callout(account_id, asset_id, ad_account_id, customer_id)
+> models::RemoveAccountCallout200Response remove_account_callout(account_id, asset_id, stage, ad_account_id, customer_id)
 Remove account callout
 
 Detaches a callout from the Google Ads account level, leaving it on any campaigns or ad groups that still use it.  Removes the customer_asset attachment only. The underlying shared asset and its campaign or ad-group attachments remain. Fields go in the query string. A JSON body with the same fields is also accepted and, when sent, the query string is ignored. 
@@ -1786,6 +2674,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** | Zernio Google Ads connection id. | [required] |
 **asset_id** | **String** | Numeric Google Ads asset id. | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 **ad_account_id** | Option<**String**> | Platform ad account ID (Google customer ID, digits only). Required when the connection has multiple customers. |  |
 **customer_id** | Option<**String**> | Alias of adAccountId, kept for existing callers |  |
 
@@ -1807,7 +2696,7 @@ Name | Type | Description  | Required | Notes
 
 ## remove_account_sitelink
 
-> models::RemoveAccountCallout200Response remove_account_sitelink(account_id, asset_id, ad_account_id, customer_id)
+> models::RemoveAccountCallout200Response remove_account_sitelink(account_id, asset_id, stage, ad_account_id, customer_id)
 Remove account sitelink
 
 Detaches a sitelink from the Google Ads account level, leaving it on any campaigns or ad groups that still use it.  Removes the customer_asset attachment only. The underlying shared asset and its campaign or ad-group attachments remain. Fields go in the query string. A JSON body with the same fields is also accepted and, when sent, the query string is ignored. 
@@ -1819,6 +2708,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** | Zernio Google Ads connection id. | [required] |
 **asset_id** | **String** | Numeric Google Ads asset id. | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 **ad_account_id** | Option<**String**> | Platform ad account ID (Google customer ID, digits only). Required when the connection has multiple customers. |  |
 **customer_id** | Option<**String**> | Alias of adAccountId, kept for existing callers |  |
 
@@ -1840,7 +2730,7 @@ Name | Type | Description  | Required | Notes
 
 ## remove_account_structured_snippet
 
-> models::RemoveAccountCallout200Response remove_account_structured_snippet(account_id, asset_id, ad_account_id, customer_id)
+> models::RemoveAccountCallout200Response remove_account_structured_snippet(account_id, asset_id, stage, ad_account_id, customer_id)
 Remove account snippet
 
 Detaches a structured snippet from the Google Ads account level, leaving it on any campaigns or ad groups that still use it.  Removes the customer_asset attachment only. The underlying shared asset and its campaign or ad-group attachments remain. Fields go in the query string. A JSON body with the same fields is also accepted and, when sent, the query string is ignored. 
@@ -1852,6 +2742,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** | Zernio Google Ads connection id. | [required] |
 **asset_id** | **String** | Numeric Google Ads asset id. | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 **ad_account_id** | Option<**String**> | Platform ad account ID (Google customer ID, digits only). Required when the connection has multiple customers. |  |
 **customer_id** | Option<**String**> | Alias of adAccountId, kept for existing callers |  |
 
@@ -1873,7 +2764,7 @@ Name | Type | Description  | Required | Notes
 
 ## remove_ad_account_user
 
-> models::RemoveAdAccountUser200Response remove_ad_account_user(account_id, ad_account_id, user_id)
+> models::RemoveAdAccountUser200Response remove_ad_account_user(account_id, ad_account_id, user_id, stage)
 Remove a user from an ad account
 
 Removes a person's access to a Meta ad account assigned through your business portfolio. 
@@ -1886,6 +2777,7 @@ Name | Type | Description  | Required | Notes
 **account_id** | **String** | Zernio SocialAccount id used to resolve the Meta token. | [required] |
 **ad_account_id** | **String** | Meta ad account id (act_<n>). | [required] |
 **user_id** | **String** | Business-scoped user id. | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 
 ### Return type
 
@@ -1905,7 +2797,7 @@ Name | Type | Description  | Required | Notes
 
 ## remove_ad_label
 
-> models::RemoveAdLabel200Response remove_ad_label(label_id, account_id, ad_account_id, customer_id)
+> models::RemoveAdLabel200Response remove_ad_label(label_id, account_id, stage, ad_account_id, customer_id)
 Remove a Google Ads label
 
 Deletes a Google Ads label and removes it from everything it was attached to.  Google drops it from every campaign, ad group, ad and keyword it was attached to. 
@@ -1917,6 +2809,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **label_id** | **String** | Google label id | [required] |
 **account_id** | **String** | Zernio SocialAccount id (Google Ads) | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 **ad_account_id** | Option<**String**> | Google customer id. Required when the connection has multiple customers. |  |
 **customer_id** | Option<**String**> | Alias of adAccountId |  |
 
@@ -1938,7 +2831,7 @@ Name | Type | Description  | Required | Notes
 
 ## remove_page_user
 
-> models::RemovePageUser200Response remove_page_user(account_id, page_id, user_id)
+> models::RemovePageUser200Response remove_page_user(account_id, page_id, user_id, stage)
 Remove a user from a Page
 
 Removes a person's access to a Facebook Page assigned through your business portfolio. 
@@ -1951,6 +2844,7 @@ Name | Type | Description  | Required | Notes
 **account_id** | **String** | Zernio SocialAccount id used to resolve the Meta token. | [required] |
 **page_id** | **String** | Facebook Page id. | [required] |
 **user_id** | **String** | Business-scoped user id. | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 
 ### Return type
 
@@ -2013,7 +2907,7 @@ Reply to a first-level TikTok ad comment. Replies to replies are rejected. The r
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **ad_id** | **String** | Internal Zernio ad ID or indexed platform ad ID. | [required] |
-**comment_id** | **String** | TikTok comment ID from the ad comment listing. | [required] |
+**comment_id** | **String** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | [required] |
 **reply_to_ad_comment_request** | [**ReplyToAdCommentRequest**](ReplyToAdCommentRequest.md) |  | [required] |
 **since** | Option<**String**> | Start date of the comment lookup window. Defaults to 30 days before until. |  |
 **until** | Option<**String**> | End date of the comment lookup window. Defaults to today in UTC. |  |
@@ -2034,9 +2928,66 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## resend_managed_ads_verification
+
+> models::UpdateManagedAdsEnrollment200Response resend_managed_ads_verification()
+Resend the contact email code
+
+Sends a new confirmation code to the application's contact email. The previous code stops working.  ### Errors  - 409 `invalid_resource_state`: no contact email is waiting to be confirmed. - 429 `rate_limited`: once a minute, and at most 5 emails per application (then contact support).  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::UpdateManagedAdsEnrollment200Response**](updateManagedAdsEnrollment_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## resume_managed_ad_account
+
+> models::SetManagedAdAccountMonthlyCap200Response resume_managed_ad_account(account_id)
+Resume an ad account by Zernio
+
+Ends your pause of an ad account by Zernio (`canResume`): the campaigns that were running when you paused it switch back on within about 30 minutes, once the balance allows. An account that is running or paused for its budget (balance or spend limit) is returned as it stands.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is not paused by you and not running (still opening, paused by Zernio after a policy check, suspended, closing or closed). The message says which.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace.  Ads access is included on usage-based plans; legacy plans need the Ads add-on. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ads account id of the ad account by Zernio. | [required] |
+
+### Return type
+
+[**models::SetManagedAdAccountMonthlyCap200Response**](setManagedAdAccountMonthlyCap_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## revoke_ad_account_user_invitation
 
-> models::RevokeAdAccountUserInvitation200Response revoke_ad_account_user_invitation(account_id, ad_account_id, invitation_id)
+> models::RevokeAdAccountUserInvitation200Response revoke_ad_account_user_invitation(account_id, ad_account_id, invitation_id, stage)
 Revoke a user access invitation
 
 Withdraws an email invitation to a Google Ads account that has not been accepted yet.  Removes the invitation `invitationId` (from GET on this path) from `adAccountId`. It no longer works from the email, and the address can be invited again.
@@ -2049,6 +3000,7 @@ Name | Type | Description  | Required | Notes
 **account_id** | **String** | Google ads SocialAccount id. | [required] |
 **ad_account_id** | **String** | Google Ads customer id, digits only. | [required] |
 **invitation_id** | **String** | Numeric invitation id from GET /v1/ads/accounts/user-invitations. | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 
 ### Return type
 
@@ -2061,6 +3013,37 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## set_managed_ad_account_monthly_cap
+
+> models::SetManagedAdAccountMonthlyCap200Response set_managed_ad_account_monthly_cap(account_id, set_managed_ad_account_monthly_cap_request)
+Set the monthly cap of an ad account by Zernio
+
+Sets, or removes with null, your own monthly spend cap on an ad account by Zernio, in USD cents. The month is the calendar month in the account's time zone.  Zernio pauses the account before it passes the cap (`GET /v1/ads/budget` shows `pause.reason: monthly_limit`) and switches it back on on the 1st of the month, once the cap is removed, or once it is raised so this month's spend sits more than 10% below it.  Spend the network reports late can still land a little over it.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is closed.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ads account id of the ad account by Zernio. | [required] |
+**set_managed_ad_account_monthly_cap_request** | [**SetManagedAdAccountMonthlyCapRequest**](SetManagedAdAccountMonthlyCapRequest.md) |  | [required] |
+
+### Return type
+
+[**models::SetManagedAdAccountMonthlyCap200Response**](setManagedAdAccountMonthlyCap_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -2083,6 +3066,98 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::SetUpAdAccountBilling200Response**](setUpAdAccountBilling_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## start_managed_merchant_center
+
+> models::StartManagedMerchantCenter200Response start_managed_merchant_center(platform, managed_ad_account_id, start_managed_merchant_center_request)
+Set up Merchant Center for a Google ad account by Zernio
+
+Opens the account's Merchant Center under Zernio's, fed by a connected Shopify or WooCommerce store (Zernio serves its feed) or by a product feed URL, and answers the meta tag and the DNS record that prove the website is yours.  Add one, then call `POST .../merchant-center/check`; Zernio also re-checks every 15 minutes. Send `storeAccountId` or `feedUrl`, not both. Repeating it for the same website answers the Merchant Center as it stands.  ### Errors  - 400 `invalid_field_value` on `storeAccountId`: not a Shopify or WooCommerce store connected in the account's workspace. - 409 `invalid_resource_state`: the account is not open, it is set up for another website, or another ad account by Zernio holds this website. - 503 `temporarily_unavailable`: Merchant Center is not available yet.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** |  | [required] |
+**managed_ad_account_id** | **String** | The ad account by Zernio's id. | [required] |
+**start_managed_merchant_center_request** | [**StartManagedMerchantCenterRequest**](StartManagedMerchantCenterRequest.md) |  | [required] |
+
+### Return type
+
+[**models::StartManagedMerchantCenter200Response**](startManagedMerchantCenter_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## stop_managed_ad_account_spend
+
+> models::SetManagedAdAccountMonthlyCap200Response stop_managed_ad_account_spend(account_id)
+Stop all ad spend on an ad account by Zernio
+
+\"Stop all ad spend\": pauses every running campaign of an ad account by Zernio and leaves the account open. Switch campaigns back on one by one. To pause and later resume the whole account, use `POST /v1/ads/accounts/{accountId}/pause`.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is closed or was never created at the network.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace.  Ads access is included on usage-based plans; legacy plans need the Ads add-on. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ads account id of the ad account by Zernio. | [required] |
+
+### Return type
+
+[**models::SetManagedAdAccountMonthlyCap200Response**](setManagedAdAccountMonthlyCap_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_account_call_assets
+
+> models::UpdateAccountCallouts200Response update_account_call_assets(update_account_call_assets_request)
+Update account call assets
+
+Edits existing Google Ads call assets in place; the change applies everywhere that call asset is used.  Send updates with assetResourceName and the fields to change. An asset is shared: changes affect every attachment using it. Send countryCode and phoneNumber on every update. Omitted optional fields stay unchanged. The operation consumes the Google operations budget and invalidates affected cached lists. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_account_call_assets_request** | [**UpdateAccountCallAssetsRequest**](UpdateAccountCallAssetsRequest.md) |  | [required] |
+
+### Return type
+
+[**models::UpdateAccountCallouts200Response**](updateAccountCallouts_200_response.md)
 
 ### Authorization
 
@@ -2309,6 +3384,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## update_managed_ads_enrollment
+
+> models::UpdateManagedAdsEnrollment200Response update_managed_ads_enrollment(update_managed_ads_enrollment_request)
+Add verification details to the application
+
+Adds what Google's advertiser verification asked for to the workspace's live application: the registered address, the company registration document, or the photo ID of the business's authorized representative. Send at least one.  Upload a document first with `POST /v1/ads/managed/enrollment/document`, then send its `documentKey` here.  ### Errors  - 400 `invalid_field_value` on a document key: not this workspace's upload, not uploaded yet, or not a PDF, JPEG or PNG of at most 10 MB. - 409 `invalid_resource_state`: the workspace has no live application.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_managed_ads_enrollment_request** | [**UpdateManagedAdsEnrollmentRequest**](UpdateManagedAdsEnrollmentRequest.md) |  | [required] |
+
+### Return type
+
+[**models::UpdateManagedAdsEnrollment200Response**](updateManagedAdsEnrollment_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## update_value_rule_set
 
 > models::UpdateValueRuleSet200Response update_value_rule_set(value_rule_set_id, update_value_rule_set_request)
@@ -2340,9 +3445,39 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## verify_managed_ads_contact_email
+
+> models::UpdateManagedAdsEnrollment200Response verify_managed_ads_contact_email(verify_managed_ads_contact_email_request)
+Confirm the application's contact email
+
+Confirms the application's contact email with the 6-digit code emailed to it. A clean application is approved in the same call; otherwise it waits for Zernio's review (`pending`).  ### Errors  - 400 `invalid_field_value` on `code`: the code is wrong or expired. Ask for a new one with `POST /v1/ads/managed/enrollment/resend-verification`. - 409 `invalid_resource_state`: no contact email is waiting to be confirmed. - 429 `too_many_attempts`: too many wrong codes. Ask for a new one.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**verify_managed_ads_contact_email_request** | [**VerifyManagedAdsContactEmailRequest**](VerifyManagedAdsContactEmailRequest.md) |  | [required] |
+
+### Return type
+
+[**models::UpdateManagedAdsEnrollment200Response**](updateManagedAdsEnrollment_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## withdraw_ad_account_user_invitation_approval
 
-> models::WithdrawAdAccountUserInvitationApproval200Response withdraw_ad_account_user_invitation_approval(account_id, ad_account_id, multi_party_auth_review_id)
+> models::WithdrawAdAccountUserInvitationApproval200Response withdraw_ad_account_user_invitation_approval(account_id, ad_account_id, multi_party_auth_review_id, stage)
 Withdraw an invitation awaiting multi-party approval
 
 Cancels an email invitation that Google is still holding for a second admin's approval, so the same address can be invited again right away.  It resolves the review `multiPartyAuthReviewId` (from POST /v1/ads/accounts/user-invitations or GET on this path) to `REVOKED` through Google's MultiPartyAuthReviewService.  Only the Google user who sent the invitation can withdraw it, and only while no admin has approved or rejected it. Otherwise Google refuses and this returns a 400.  Without a withdrawal, Google refuses a new invitation to the address until the review is resolved or expires. 
@@ -2355,6 +3490,7 @@ Name | Type | Description  | Required | Notes
 **account_id** | **String** | Google ads SocialAccount id. | [required] |
 **ad_account_id** | **String** | Google Ads customer id, digits only. | [required] |
 **multi_party_auth_review_id** | **String** | Numeric review id from POST /v1/ads/accounts/user-invitations or GET /v1/ads/accounts/user-invitations/pending-approvals. | [required] |
+**stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 
 ### Return type
 

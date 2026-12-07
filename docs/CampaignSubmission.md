@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **last_accrued_views** | **i32** |  | 
 **accrued_cents** | **i32** |  | 
 **approved_cents** | **i32** |  | 
+**view_bonus_cents** | **i32** | The part of `accruedCents` that view bonus tiers paid (see `viewBonuses` on per-post economics). | 
 **authenticity_score** | Option<**i32**> |  | 
 **authenticity_confidence** | Option<**f64**> |  | 
 **flags** | [**Vec<models::CampaignSubmissionFlag>**](CampaignSubmissionFlag.md) |  | 

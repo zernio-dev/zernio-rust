@@ -23,7 +23,7 @@ Method | HTTP request | Description
 
 ## create_creator_payout_login
 
-> models::CreateCreatorPayoutLogin200Response create_creator_payout_login(token)
+> models::ValidateMediaRequest create_creator_payout_login(token)
 Open the creator's Stripe dashboard
 
 Returns a one-time link into the creator's Stripe Express dashboard, where they change bank details and see each payout. Only after the creator submitted their payout details. About 20 attempts per participant every 10 minutes. 
@@ -37,7 +37,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CreateCreatorPayoutLogin200Response**](createCreatorPayoutLogin_200_response.md)
+[**models::ValidateMediaRequest**](validateMedia_request.md)
 
 ### Authorization
 
@@ -335,7 +335,7 @@ No authorization required
 > models::StartCreatorConnect200Response start_creator_connect(token, start_creator_connect_request)
 Start connecting a creator account
 
-Returns the URL that connects one of the creator's own social accounts, read-only, so their posts can be verified. Only the campaign's platforms are accepted.  `authUrl` opens the welcome screen in the campaign's brand, then the platform's sign-in.  The creator comes back to their participant page, or to the connect window's result screen when `windowUrl` is sent. 
+Returns the URL that connects one of the creator's own social accounts, read-only, so their posts can be verified. Only the campaign's platforms are accepted.  `authUrl` opens the welcome screen in the campaign's brand, then the platform's sign-in.  The creator comes back to their participant page, or to the connect window's result screen when `windowUrl` is sent.  With `returnUrl` the creator ends on your site instead, once the account is saved. We add `zernio_status` (`connected` or `failed`), `zernio_platform` and, on a failure, `zernio_error` (a short code such as `access_denied` or `connect_expired`).  Treat them as a hint for what to show: read the portal (`GET /public/creator-campaigns/{token}`) for the connected accounts. The origin is checked again at that moment, so a `returnUrl` whose origin you removed from the campaign ends on our participant page.  While the campaign's `hostedJoinPage` is false, a connect without `returnUrl` ends on the campaign's `creatorPortalUrl` with the same parameters. 
 
 ### Parameters
 

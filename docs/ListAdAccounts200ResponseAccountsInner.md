@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **currency** | Option<**String**> |  | [optional]
 **business_id** | Option<**String**> | Meta only. Owning Business Manager ID when available on the grant. | [optional]
 **business_name** | Option<**String**> | Owning business name when supplied by the platform. | [optional]
+**manager_customer_id** | Option<**String**> | Google only. The manager (MCC) account this customer is reached through, when it is not reached directly. | [optional]
 **status** | Option<**String**> | LinkedIn only. LinkedIn's own ad account status. In practice always `ACTIVE`, because the LinkedIn query filters to active accounts. Meta, Google, TikTok and Pinterest report `accountStatus` instead; X reports `approvalStatus`. | [optional]
 **account_status** | Option<**serde_json::Value**> |  | [optional]
 **approval_status** | Option<**String**> | X and Reddit only. X's own ad account approval status, or Reddit's `admin_approval`. Observed X values are `ACCEPTED`, `PENDING` and `REJECTED`, but X does not publish the full vocabulary, so treat an unrecognised value as not usable. Other platforms report `accountStatus` or `status` instead. | [optional]
@@ -27,6 +28,7 @@ Name | Type | Description | Notes
 **selectable** | Option<**bool**> | Meta and X only. Whether the account can create/run ads now. Always present on every Meta and X account. Absent (treat as true) on other platforms. | [optional]
 **unusable_reason** | Option<**String**> | Meta and X only. Always present on every Meta and X account. Human-readable reason when selectable is false; null when selectable. | [optional]
 **selected** | Option<**bool**> | Always present. True when the ad account is in this connection's ad-account selection, or when the connection has no selection (then every ad account is usable).  - For a posting account (e.g. facebook, twitter), the selection of its ads connection applies. - Unrelated to `selectable`, which is the platform's own status. - Writes to an ad account with `selected: false` answer 403 `ad_account_not_selected`. - `inScopeOnly=true` lists only the selected ones. | [optional]
+**managed_by_zernio** | Option<**bool**> | Present (always `true`) only on an ad account by Zernio, opened with POST /v1/connect/{platform}/zernio-managed. Such a connection lists only its own ad account, never other accounts of the business or manager behind it. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

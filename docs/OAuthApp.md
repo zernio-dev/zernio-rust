@@ -13,7 +13,8 @@ Name | Type | Description | Notes
 **last_checked_at** | Option<**String**> |  | [optional]
 **last_error** | Option<**String**> |  | [optional]
 **account_count** | **i32** | Connected accounts currently running on this app. | 
-**redirect_uri** | **String** | The OAuth redirect URI to allow in your app's settings on the platform. | 
+**redirect_uri** | **String** | The OAuth redirect URI to allow in your app's settings on the platform. On your connect domain when `callbackOnConnectDomain` is true and the domain is active, otherwise on zernio.com. | 
+**callback_on_connect_domain** | Option<**bool**> | Whether the OAuth callback runs on your active connect domain, so the platform can verify your brand. False by default: set it to true to move the callback. | [optional]
 **webhook** | Option<[**models::OAuthAppWebhook**](OAuthAppWebhook.md)> |  | [optional]
 **shared_webhook_url** | Option<**String**> | TikTok only: set this as the webhook callback URL in your TikTok developer app. TikTok uses it to report when a video finishes publishing; Zernio also checks the publish status itself, so posting works without it. Null on other platforms. | [optional]
 **has_slack_signing_secret** | Option<**bool**> | Slack only: whether the signing secret of your Slack app is saved. Without it Zernio refuses every event sent to `slackEvents.requestUrl`. | [optional]

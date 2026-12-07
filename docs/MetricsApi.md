@@ -7,7 +7,8 @@ Method | HTTP request | Description
 [**get_account_metrics**](MetricsApi.md#get_account_metrics) | **GET** /v1/metrics/accounts | Read follower and post totals per account, platform or scope over time
 [**get_ad_account_metrics**](MetricsApi.md#get_ad_account_metrics) | **GET** /v1/metrics/ad-accounts | Read the uploaded results summed across ad accounts
 [**get_ad_metrics**](MetricsApi.md#get_ad_metrics) | **GET** /v1/metrics/ads | Read ad metrics by id, or one ad day by day with breakdowns
-[**get_campaign_metrics**](MetricsApi.md#get_campaign_metrics) | **GET** /v1/metrics/campaigns | Read the uploaded results of each campaign over a window
+[**get_ad_set_metrics**](MetricsApi.md#get_ad_set_metrics) | **GET** /v1/metrics/ad-sets | Read the delivery metrics of ad sets over a window
+[**get_campaign_metrics**](MetricsApi.md#get_campaign_metrics) | **GET** /v1/metrics/campaigns | Read the delivery metrics or the uploaded results of each campaign over a window
 [**get_inbox_metrics**](MetricsApi.md#get_inbox_metrics) | **GET** /v1/metrics/inbox | Read message volume and response times
 [**get_insight_metrics**](MetricsApi.md#get_insight_metrics) | **GET** /v1/metrics/insights | Read live account or post insights from the platform
 [**get_metrics_catalog**](MetricsApi.md#get_metrics_catalog) | **GET** /v1/metrics/catalog | List the metrics, groupings and limits of each metrics endpoint
@@ -126,12 +127,49 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_ad_set_metrics
+
+> models::AdSetMetricsResponse get_ad_set_metrics(from_date, to_date, metrics, limit, cursor, ad_set_id, campaign_id, granularity)
+Read the delivery metrics of ad sets over a window
+
+Sums the delivery metrics of every ad of each ad set from the stored daily rows, over `fromDate` to `toDate` (both required, at most 400 days). Send the ad sets by id with `adSetId` (up to 100), or one `campaignId` for its ad sets, paged with `cursor`.  Each ad set comes with its `campaignId` and the `currency` of its ad account, and `granularity=day` adds one point per day. A query reads at most 9,200 ad set days (100 ad sets for 92 days, 23 for 400) and answers 422 `query_too_large` beyond that.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**from_date** | **String** | First day, inclusive. | [required] |
+**to_date** | **String** | Last day, inclusive. The range is at most 400 days. | [required] |
+**metrics** | **String** | Comma-separated delivery metrics, as GET /v1/metrics/catalog?entity=ad-sets lists them (spend, impressions, reach, clicks, ctr, cpc, cpm, conversions, roas...). | [required] |
+**limit** | Option<**i32**> | With campaignId, ad sets per page, 50 by default, 100 at most. |  |[default to 50]
+**cursor** | Option<**String**> | With campaignId, pagination.nextCursor of the previous page, sent with the same query. |  |
+**ad_set_id** | Option<**String**> | Comma-separated platform ad set ids, up to 100. Send adSetId or campaignId. |  |
+**campaign_id** | Option<**String**> | One platform campaign id, for its ad sets. Send adSetId or campaignId. |  |
+**granularity** | Option<**String**> | day adds one point per day to each ad set. |  |[default to total]
+
+### Return type
+
+[**models::AdSetMetricsResponse**](AdSetMetricsResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_campaign_metrics
 
-> models::CampaignMetricsResponse get_campaign_metrics(from_date, to_date, limit, cursor, campaign_id)
-Read the uploaded results of each campaign over a window
+> models::CampaignMetricsResponse get_campaign_metrics(from_date, to_date, limit, cursor, campaign_id, metrics, granularity)
+Read the delivery metrics or the uploaded results of each campaign over a window
 
-Sums, per campaign, each result metric you uploaded (one key per metric, as `GET /v1/ads/campaign-results/metrics` lists them), with `cac_percent`, `cost_per_sale`, `cost_per_qualified_lead`, `lead_to_sale` and `qualified_rate` next to them, over `fromDate` to `toDate` (both required, at most 400 days).  Filter with `campaignId` (platform campaign ids); pages with `cursor`.
+Without `metrics`, sums per campaign each result metric you uploaded (one key per metric, as `GET /v1/ads/campaign-results/metrics` lists them), with `cac_percent`, `cost_per_sale`, `cost_per_lead`, `cost_per_qualified_lead`, `lead_to_sale`, `qualified_rate` and `zernio_roas` next to them, over `fromDate` to `toDate` (both required, at most 400 days). Filter with `campaignId` (platform campaign ids); pages with `cursor`.  With `metrics` (for example `metrics=spend,impressions,clicks,ctr`), sums the delivery metrics of every ad of each campaign in `campaignId` (required, up to 100) from the stored daily rows. Every campaign comes on one page with its `currency`, and `granularity=day` adds one point per day.  A query reads at most 9,200 campaign days (100 campaigns for 92 days, 23 for 400) and answers 422 `query_too_large` beyond that. Breakdowns stay live in the platform queries, such as `POST /v1/metrics/platform-queries/meta-ads`.
 
 ### Parameters
 
@@ -142,7 +180,9 @@ Name | Type | Description  | Required | Notes
 **to_date** | **String** | Last day, inclusive. The range is at most 400 days. | [required] |
 **limit** | Option<**i32**> | Rows per page, 50 by default, 100 at most. |  |[default to 50]
 **cursor** | Option<**String**> | pagination.nextCursor of the previous page, sent with the same query. |  |
-**campaign_id** | Option<**String**> | Comma-separated platform campaign ids. |  |
+**campaign_id** | Option<**String**> | Comma-separated platform campaign ids. Required with metrics, up to 100. |  |
+**metrics** | Option<**String**> | Comma-separated delivery metrics, as GET /v1/metrics/catalog?entity=campaigns lists them (spend, impressions, reach, clicks, ctr, cpc, cpm, conversions, roas, actions, funnel, video counts...). |  |
+**granularity** | Option<**String**> | day adds one point per day to each campaign. Needs metrics. |  |[default to total]
 
 ### Return type
 
@@ -249,7 +289,7 @@ Name | Type | Description  | Required | Notes
 > models::MetricsCatalogResponse get_metrics_catalog(entity, platform)
 List the metrics, groupings and limits of each metrics endpoint
 
-Describes each metrics endpoint (`GET /v1/metrics/posts`, `/accounts`, `/insights`, `/inbox`, `/ads`, `/campaigns` and `/ad-accounts`): the scope it needs, the most ids per scope, the longest and default date window, the granularities, sorts, includes, groupBy values, attributions and every metric with its unit, platforms and freshness.  Read it once and cache it: it changes only when Zernio adds a metric or a grouping. Filter with `entity` and `platform` to get only what one screen needs. No analytics add-on is needed to read it.
+Describes each metrics endpoint (`GET /v1/metrics/posts`, `/accounts`, `/insights`, `/inbox`, `/ads`, `/campaigns` and `/ad-accounts`): the scope it needs, the most ids per scope, the longest and default date window, the granularities, sorts, includes, groupBy values, attributions and every metric with its unit, platforms and freshness.  Read it once and cache it: it changes only when Zernio adds a metric or a grouping. Filter with `entity` and `platform` to get only what one screen needs. No analytics access is needed to read it.
 
 ### Parameters
 
@@ -355,7 +395,7 @@ Name | Type | Description  | Required | Notes
 > models::PlatformQueryPage query_google_analytics(google_analytics_platform_query_body)
 Run a GA4 standard or realtime report on one property
 
-Runs a GA4 `standard` report over up to 4 date ranges, paged, or a `realtime` report on the last 30 minutes. Needs the Analytics add-on.  Runs a native query on the platform with the account's own token and answers the platform's rows unchanged, with its own field names, plus its headers, counts and quota in `meta`. Use it for what `/v1/metrics/_*` does not store; the stored metrics stay cheaper and faster.  - Up to 120 reads per hour per platform target (the Zernio account plus the ad account or property); past it, 429 with `details.scope` `platform_query_target`.  - Up to 10 queries in flight per team.  - A query must answer within 25 seconds.  - An account of another source answers 400 on `accountId` with the route it belongs to.  - The next page goes in `cursor`, from `pagination.nextCursor`.
+Runs a GA4 `standard` report over up to 4 date ranges, paged, or a `realtime` report on the last 30 minutes. Analytics access is included on usage-based plans; legacy plans need the Analytics add-on.  Runs a native query on the platform with the account's own token and answers the platform's rows unchanged, with its own field names, plus its headers, counts and quota in `meta`. Use it for what `/v1/metrics/_*` does not store; the stored metrics stay cheaper and faster.  - Up to 120 reads per hour per platform target (the Zernio account plus the ad account or property); past it, 429 with `details.scope` `platform_query_target`.  - Up to 10 queries in flight per team.  - A query must answer within 25 seconds.  - An account of another source answers 400 on `accountId` with the route it belongs to.  - The next page goes in `cursor`, from `pagination.nextCursor`.
 
 ### Parameters
 

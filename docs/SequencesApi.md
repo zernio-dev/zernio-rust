@@ -79,7 +79,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_sequence
 
-> delete_sequence(sequence_id)
+> models::UpdateYoutubeDefaultPlaylist200Response delete_sequence(sequence_id)
 Delete sequence
 
 Permanently delete a sequence. Active enrollments are stopped.
@@ -93,7 +93,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
- (empty response body)
+[**models::UpdateYoutubeDefaultPlaylist200Response**](updateYoutubeDefaultPlaylist_200_response.md)
 
 ### Authorization
 
@@ -266,7 +266,7 @@ Name | Type | Description  | Required | Notes
 
 ## unenroll_contact
 
-> unenroll_contact(sequence_id, contact_id)
+> models::UpdateYoutubeDefaultPlaylist200Response unenroll_contact(sequence_id, contact_id)
 Unenroll contact
 
 Remove a contact from a sequence. No further messages will be sent to this contact.
@@ -281,7 +281,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
- (empty response body)
+[**models::UpdateYoutubeDefaultPlaylist200Response**](updateYoutubeDefaultPlaylist_200_response.md)
 
 ### Authorization
 

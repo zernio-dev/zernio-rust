@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | Option<**String**> |  | [optional]
 **description** | Option<**String**> |  | [optional]
-**message** | Option<[**models::UpdateBroadcastRequestMessage**](UpdateBroadcastRequestMessage.md)> |  | [optional]
+**message** | Option<[**models::CreateBroadcastRequestMessage**](CreateBroadcastRequestMessage.md)> |  | [optional]
 **template** | Option<[**models::UpdateBroadcastRequestTemplate**](UpdateBroadcastRequestTemplate.md)> |  | [optional]
 **segment_filters** | Option<**serde_json::Value**> | Recipient segment filters (tags, channels, subscription state). | [optional]
 

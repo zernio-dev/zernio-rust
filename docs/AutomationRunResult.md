@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**r#type** | **Type** |  (enum: notify.send, ads.boost_post) | 
+**r#type** | **Type** |  (enum: notify.send, ads.boost_post, messages.send, workflows.start, sequences.enroll, webhook.call, contacts.tag) | 
 **status** | **Status** | `unknown` when the platform never answered, so the outcome is not known. (enum: pending, applied, skipped, failed, unknown) | 
 **reason** | Option<**String**> |  | 
 

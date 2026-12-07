@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **account_id** | Option<**String**> | Zernio account ID of the Google Analytics connection. | [optional]
 **property_id** | Option<**String**> | Numeric GA4 property ID. | [optional]
-**dimension_headers** | Option<[**Vec<models::GoogleAnalyticsReportDimensionHeadersInner>**](GoogleAnalyticsReportDimensionHeadersInner.md)> |  | [optional]
+**dimension_headers** | Option<[**Vec<models::UpdateGoogleBusinessLocationDetailsRequestCategoriesPrimaryCategory>**](UpdateGoogleBusinessLocationDetailsRequestCategoriesPrimaryCategory.md)> |  | [optional]
 **metric_headers** | Option<[**Vec<models::GoogleAnalyticsReportMetricHeadersInner>**](GoogleAnalyticsReportMetricHeadersInner.md)> |  | [optional]
 **rows** | Option<[**Vec<models::GoogleAnalyticsReportRowsInner>**](GoogleAnalyticsReportRowsInner.md)> |  | [optional]
 **row_count** | Option<**i32**> | Total rows matching the request, across all pages. | [optional]

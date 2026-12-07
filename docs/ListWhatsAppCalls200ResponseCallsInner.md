@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **started_at** | Option<**String**> |  | [optional]
 **ended_at** | Option<**String**> |  | [optional]
 **duration_seconds** | Option<**i32**> |  | [optional]
-**end_reason** | Option<**EndReason**> |  (enum: hangup, no_answer, rejected, error) | [optional]
+**end_reason** | Option<**EndReason**> | Why the call ended. `rejected`: the other party declined or was busy. `meta_rejected`: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls. (enum: hangup, no_answer, rejected, meta_rejected, error) | [optional]
 **recording_url** | Option<**String**> |  | [optional]
 **billing** | Option<[**models::ListWhatsAppCalls200ResponseCallsInnerBilling**](ListWhatsAppCalls200ResponseCallsInnerBilling.md)> |  | [optional]
 

@@ -4,11 +4,13 @@ All URIs are relative to *https://zernio.com/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**delete_campaign_result_metric**](AdCampaignResultsApi.md#delete_campaign_result_metric) | **DELETE** /v1/ads/campaign-results/metrics/{key} | Delete a formula
 [**get_campaign_result_events**](AdCampaignResultsApi.md#get_campaign_result_events) | **GET** /v1/ads/campaign-results/events | List the events that count as campaign results
 [**get_campaign_result_profit**](AdCampaignResultsApi.md#get_campaign_result_profit) | **GET** /v1/ads/campaign-results/profit | Get your profit setting
 [**get_campaign_results_totals**](AdCampaignResultsApi.md#get_campaign_results_totals) | **GET** /v1/ads/campaign-results/totals | Get your results totals
 [**get_campaign_results_upload**](AdCampaignResultsApi.md#get_campaign_results_upload) | **GET** /v1/ads/campaign-results/uploads/{uploadId} | Check a results upload
 [**get_tag_new_ads**](AdCampaignResultsApi.md#get_tag_new_ads) | **GET** /v1/ads/campaign-results/tag-new-ads | Get the Tag new ads setting
+[**list_campaign_result_conversion_actions**](AdCampaignResultsApi.md#list_campaign_result_conversion_actions) | **GET** /v1/ads/campaign-results/conversion-actions | List Google conversion actions for formulas
 [**list_campaign_result_metrics**](AdCampaignResultsApi.md#list_campaign_result_metrics) | **GET** /v1/ads/campaign-results/metrics | List your result metrics
 [**list_campaign_results**](AdCampaignResultsApi.md#list_campaign_results) | **GET** /v1/ads/campaign-results | List your results per campaign
 [**set_campaign_result_events**](AdCampaignResultsApi.md#set_campaign_result_events) | **PUT** /v1/ads/campaign-results/events | Choose the events that count as campaign results
@@ -17,6 +19,36 @@ Method | HTTP request | Description
 [**set_tag_new_ads**](AdCampaignResultsApi.md#set_tag_new_ads) | **PUT** /v1/ads/campaign-results/tag-new-ads | Turn Tag new ads on or off
 [**upload_campaign_results**](AdCampaignResultsApi.md#upload_campaign_results) | **POST** /v1/ads/campaign-results | Upload your results per campaign
 
+
+
+## delete_campaign_result_metric
+
+> delete_campaign_result_metric(key)
+Delete a formula
+
+Deletes a formula your team defined with `PUT /v1/ads/campaign-results/metrics/{key}`. It leaves the Campaigns table, reports and `GET /v1/ads/campaign-results`. Ad rules that read it get no value.  If the key is a built-in formula's (such as `cost_per_sale`), the built-in comes back with its default formula.  A metric you send is not a formula and answers 404: its next upload would create it again. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**key** | **String** |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_campaign_result_events
@@ -78,7 +110,7 @@ This endpoint does not need any parameter.
 > models::GetCampaignResultsTotals200Response get_campaign_results_totals(from_date, to_date, model, ad_account_ids)
 Get your results totals
 
-Each metric you send summed over a date range across every campaign of the ad accounts your key can see, or of the ones you name. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to a campaign.  An event counts here up to 15 minutes after it arrives.  Formulas are not computed here, since they also read the platform's numbers: apply one to these totals and the account's spend for the same range, or read it per campaign from `GET /v1/ads/tree?results=true`.  The newer way to read this is `GET /v1/metrics/ad-accounts`. 
+Each metric you send summed over a date range across every campaign of the ad accounts your key can see, or of the ones you name. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to a campaign.  Google Ads accounts also add the `google_*` conversion keys your formulas read, and only those, once Zernio has synced every day of the range for every Google account in scope (see `PUT /v1/ads/campaign-results/metrics/{key}`).  An event counts here up to 15 minutes after it arrives.  Formulas are not computed here, since they also read the platform's numbers: apply one to these totals and the account's spend for the same range, or read it per campaign from `GET /v1/ads/tree?results=true`.  The newer way to read this is `GET /v1/metrics/ad-accounts`. 
 
 ### Parameters
 
@@ -138,7 +170,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_tag_new_ads
 
-> models::GetTagNewAds200Response get_tag_new_ads()
+> models::GetCommentLinkTracking200Response get_tag_new_ads()
 Get the Tag new ads setting
 
 Whether new Meta and Google ads created through Zernio carry the Zernio ad tag (`zrn=<platform ad id>` on the landing URL) when the create request does not set `tracking.zernioTag`. Off until you turn it on. 
@@ -149,7 +181,34 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**models::GetTagNewAds200Response**](getTagNewAds_200_response.md)
+[**models::GetCommentLinkTracking200Response**](getCommentLinkTracking_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_campaign_result_conversion_actions
+
+> models::ListCampaignResultConversionActions200Response list_campaign_result_conversion_actions()
+List Google conversion actions for formulas
+
+The Google Ads conversion actions on the ad accounts your key can see, sorted by name: each account's enabled actions, plus any action whose conversions Zernio already synced. Each `id` is the one in the `google_*_<id>` keys a formula reads (see `PUT /v1/ads/campaign-results/metrics/{key}`).  Current actions are read from Google for at most 50 ad accounts and kept for up to 10 minutes. An account Google refuses is skipped. A formula shows an action's values after the account's next sync. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::ListCampaignResultConversionActions200Response**](listCampaignResultConversionActions_200_response.md)
 
 ### Authorization
 
@@ -168,7 +227,7 @@ This endpoint does not need any parameter.
 > models::ListCampaignResultMetrics200Response list_campaign_result_metrics()
 List your result metrics
 
-The metric keys your team has sent, with their label and kind, then the formulas: your own and the built-in ones (`cac_percent`, `cost_per_sale`, `cost_per_qualified_lead`, `lead_to_sale`, `qualified_rate`).  Once you set a margin with `PUT /v1/ads/campaign-results/profit`, the built-ins add `profit`, `poas` and `profit_after_ads`. A new key appears as a `count` labelled from the key; name it, or define a formula, with `PUT /v1/ads/campaign-results/metrics/{key}`. 
+The metric keys your team has sent, with their label and kind, then the formulas: your own and the built-in ones (`cac_percent`, `cost_per_sale`, `cost_per_lead`, `cost_per_qualified_lead`, `lead_to_sale`, `qualified_rate`, `zernio_roas`).  Once you set a margin with `PUT /v1/ads/campaign-results/profit`, the built-ins add `profit`, `poas` and `profit_after_ads`. A new key appears as a `count` labelled from the key; name it, or define a formula, with `PUT /v1/ads/campaign-results/metrics/{key}`. 
 
 ### Parameters
 
@@ -195,7 +254,7 @@ This endpoint does not need any parameter.
 > models::ListCampaignResults200Response list_campaign_results(from_date, to_date, model, campaign_ids, limit, cursor)
 List your results per campaign
 
-Your results summed per campaign over a date range, one entry per campaign with every metric it has, for the ad accounts your key can see. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to the campaign (`sales`, `revenue`, `leads`, `qualified_leads`).  An event counts here up to 15 minutes after it arrives.  Paginated by campaign: pass `nextCursor` back as `cursor` until it is null.  The newer way to read this is `GET /v1/metrics/campaigns`. 
+Your results summed per campaign over a date range, one entry per campaign with every metric it has, for the ad accounts your key can see. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to the campaign (`sales`, `revenue`, `leads`, `qualified_leads`).  Google Ads campaigns also carry the `google_*` conversion keys your formulas read, and only those (see `PUT /v1/ads/campaign-results/metrics/{key}`). They appear once Zernio has synced every day of the range; a key with no conversions is then 0.  An event counts here up to 15 minutes after it arrives.  Paginated by campaign: pass `nextCursor` back as `cursor` until it is null.  The newer way to read this is `GET /v1/metrics/campaigns`. 
 
 ### Parameters
 
@@ -227,7 +286,7 @@ Name | Type | Description  | Required | Notes
 
 ## set_campaign_result_events
 
-> models::SetCampaignResultEvents200Response set_campaign_result_events(set_campaign_result_events_request)
+> models::GetCampaignResultEvents200Response set_campaign_result_events(set_campaign_result_events_request)
 Choose the events that count as campaign results
 
 Sets which stored events are tied to a campaign when they arrive and add to its results.  `Purchase` adds `sales` and `revenue`, `Lead` adds `leads` and `QualifiedLead` adds `qualified_leads`. Any other event adds 1 per event to a metric keyed `event_` plus its name in lowercase, e.g. `event_completeregistration`, which formulas and rules can read.  Events stored before the change keep how they were counted. Send `null` to go back to `Purchase`, `Lead` and `QualifiedLead`. 
@@ -241,7 +300,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::SetCampaignResultEvents200Response**](setCampaignResultEvents_200_response.md)
+[**models::GetCampaignResultEvents200Response**](getCampaignResultEvents_200_response.md)
 
 ### Authorization
 
@@ -260,7 +319,7 @@ Name | Type | Description  | Required | Notes
 > models::SetCampaignResultMetric200Response set_campaign_result_metric(key, set_campaign_result_metric_request)
 Name a result metric or define a formula
 
-Sets a metric key's label and kind: `count` for things you count (leads, sales), `money` with its currency (revenue), `percent` or `ratio`.  Send `formula` to make it a computed metric: `+ - * /` and parentheses over `spend`, `impressions`, `clicks`, `conversions`, `purchase_value` and the metrics you send, at most 200 characters. A formula cannot read another formula.  It is computed per campaign over the summed values of the range, and has no value when an input is missing or a division is by zero. 
+Sets a metric key's label and kind: `count` for things you count (leads, sales), `money` with its currency (revenue), `percent` or `ratio`.  Send `formula` to make it a computed metric: `+ - * /` and parentheses over `spend`, `impressions`, `clicks`, `conversions`, `purchase_value` and the metrics you send, at most 200 characters. A formula cannot read another formula.  On Google Ads campaigns a formula can also read Google's conversions per conversion action: `google_conv_<id>`, `google_conv_value_<id>`, `google_all_conv_<id>` and `google_all_conv_value_<id>`, with the ids from `GET /v1/ads/campaign-results/conversion-actions`, and all conversions over every action as `google_all_conv` and `google_all_conv_value`. Keys starting with these names are taken.  It is computed per campaign over the summed values of the range, and has no value when an input is missing or a division is by zero. 
 
 ### Parameters
 
@@ -318,7 +377,7 @@ Name | Type | Description  | Required | Notes
 
 ## set_tag_new_ads
 
-> models::SetTagNewAds200Response set_tag_new_ads(set_tag_new_ads_request)
+> models::GetCommentLinkTracking200Response set_tag_new_ads(get_comment_link_tracking200_response)
 Turn Tag new ads on or off
 
 With `enabled: true`, every new Meta and Google ad created through `POST /v1/ads/create` carries `zrn=<platform ad id>` on its landing URL, so the conversions it brings are tied to its campaign. A request that sets `tracking.zernioTag` keeps its own choice.  The same rules as `tracking.zernioTag` apply: lead forms, call ads, existing creatives and app promotion are skipped, and a Google ad is tagged only when it inherits no final URL suffix. Existing ads are never changed. 
@@ -328,11 +387,11 @@ With `enabled: true`, every new Meta and Google ad created through `POST /v1/ads
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**set_tag_new_ads_request** | [**SetTagNewAdsRequest**](SetTagNewAdsRequest.md) |  | [required] |
+**get_comment_link_tracking200_response** | [**GetCommentLinkTracking200Response**](GetCommentLinkTracking200Response.md) |  | [required] |
 
 ### Return type
 
-[**models::SetTagNewAds200Response**](setTagNewAds_200_response.md)
+[**models::GetCommentLinkTracking200Response**](getCommentLinkTracking_200_response.md)
 
 ### Authorization
 

@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **updated** | Option<**i32**> | Local Ad documents mirrored. 0 on the empty-campaign path. | [optional]
+**name** | Option<**String**> | The new campaign name, when the request renamed it. | [optional]
 **budget** | Option<[**models::AdCampaignBudget**](AdCampaignBudget.md)> |  | [optional]
 **budget_level** | Option<**BudgetLevel**> |  (enum: campaign) | [optional]
 **bid_strategy** | Option<[**models::BidStrategy**](BidStrategy.md)> |  | [optional]

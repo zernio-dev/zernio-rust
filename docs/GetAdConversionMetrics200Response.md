@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**platform** | Option<**Platform**> |  (enum: linkedinads) | [optional]
+**platform** | Option<**Platform**> |  (enum: linkedinads, googleads) | [optional]
 **granularity** | Option<**Granularity**> |  (enum: ALL, DAILY, MONTHLY, YEARLY) | [optional]
 **rows** | Option<[**Vec<models::GetAdConversionMetrics200ResponseRowsInner>**](GetAdConversionMetrics200ResponseRowsInner.md)> |  | [optional]
 

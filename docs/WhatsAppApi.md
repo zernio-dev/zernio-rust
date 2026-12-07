@@ -90,7 +90,7 @@ Name | Type | Description  | Required | Notes
 
 ## approve_whats_app_group_join_requests
 
-> models::UnpublishPost200Response approve_whats_app_group_join_requests(group_id, account_id, approve_whats_app_group_join_requests_request)
+> models::UnpublishPost200Response approve_whats_app_group_join_requests(group_id, account_id, remove_whats_app_group_participants_request)
 Approve join requests
 
 Approve pending join requests for a WhatsApp group.  Not available on [Coexistence](/platforms/whatsapp/connect#whatsapp-business-app-coexistence) numbers. Requires a Cloud API-only number. 
@@ -102,7 +102,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **group_id** | **String** | Group ID | [required] |
 **account_id** | **String** | WhatsApp account ID | [required] |
-**approve_whats_app_group_join_requests_request** | [**ApproveWhatsAppGroupJoinRequestsRequest**](ApproveWhatsAppGroupJoinRequestsRequest.md) |  | [required] |
+**remove_whats_app_group_participants_request** | [**RemoveWhatsAppGroupParticipantsRequest**](RemoveWhatsAppGroupParticipantsRequest.md) |  | [required] |
 
 ### Return type
 
@@ -152,7 +152,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_whats_app_dataset
 
-> models::CreateWhatsAppDataset200Response create_whats_app_dataset(delete_whatsapp_business_username_request)
+> models::CreateWhatsAppDataset200Response create_whats_app_dataset(send_typing_indicator_request)
 Provision CTWA dataset
 
 Creates (or fetches, if one already exists) the Meta dataset that Click-to-WhatsApp ad events are reported against via the Conversions API, and persists its ID on the account as `metadata.metaCapiDatasetId`.  The call is GET-first idempotent: a WABA can only own one CTWA dataset, so a second call after a successful provision is a safe no-op that returns the same ID with `created: false`.  Requires the connected WhatsApp account's token to carry the `whatsapp_business_manage_events` permission. If the permission is missing the endpoint returns 422 with a message asking the user to reconnect the account. 
@@ -162,7 +162,7 @@ Creates (or fetches, if one already exists) the Meta dataset that Click-to-Whats
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**delete_whatsapp_business_username_request** | [**DeleteWhatsappBusinessUsernameRequest**](DeleteWhatsappBusinessUsernameRequest.md) |  | [required] |
+**send_typing_indicator_request** | [**SendTypingIndicatorRequest**](SendTypingIndicatorRequest.md) |  | [required] |
 
 ### Return type
 
@@ -397,7 +397,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_whatsapp_business_username
 
-> models::UpdateYoutubeDefaultPlaylist200Response delete_whatsapp_business_username(delete_whatsapp_business_username_request)
+> models::UpdateYoutubeDefaultPlaylist200Response delete_whatsapp_business_username(send_typing_indicator_request)
 Delete business username
 
 Release the currently claimed WhatsApp Business username from the account. After deletion the username becomes available for other accounts to claim. 
@@ -407,7 +407,7 @@ Release the currently claimed WhatsApp Business username from the account. After
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**delete_whatsapp_business_username_request** | [**DeleteWhatsappBusinessUsernameRequest**](DeleteWhatsappBusinessUsernameRequest.md) |  | [required] |
+**send_typing_indicator_request** | [**SendTypingIndicatorRequest**](SendTypingIndicatorRequest.md) |  | [required] |
 
 ### Return type
 
@@ -531,7 +531,7 @@ Whether the linked catalog is shown on the business profile (`isCatalogVisible`)
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** | WhatsApp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -862,7 +862,7 @@ Name | Type | Description  | Required | Notes
 > models::ListWhatsAppCatalogs200Response link_whats_app_catalog(link_whats_app_catalog_request)
 Link a catalog to a WhatsApp number
 
-Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so pass `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.
+Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so it needs `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.  catalog_management is pending Meta App Review, so your connections do not hold it yet.
 
 ### Parameters
 
@@ -923,7 +923,7 @@ Name | Type | Description  | Required | Notes
 > models::ListWhatsAppCatalogs200Response list_whats_app_catalogs(account_id, catalog_account_id)
 List the catalogs linked to a WhatsApp number
 
-Lists the Meta Commerce catalogs connected to the number's WhatsApp Business Account.  Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link.  A linked catalog is what product, product_list and catalog_message interactive messages sell from (see POST /v1/inbox/conversations/{conversationId}/messages). It is also what customers browse in the WhatsApp app.  Create and fill catalogs with the /v1/ads/catalogs endpoints. 
+Lists the Meta Commerce catalogs connected to the number's WhatsApp Business Account.  Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link, and catalog_management is pending Meta App Review, so your connections do not hold it yet.  A linked catalog is what product, product_list and catalog_message interactive messages sell from (see POST /v1/inbox/conversations/{conversationId}/messages). It is also what customers browse in the WhatsApp app.  Create and fill catalogs with the /v1/ads/catalogs endpoints. 
 
 ### Parameters
 
@@ -931,7 +931,7 @@ Lists the Meta Commerce catalogs connected to the number's WhatsApp Business Acc
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** | WhatsApp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -954,7 +954,7 @@ Name | Type | Description  | Required | Notes
 > models::ListWhatsAppConversions200Response list_whats_app_conversions(account_id, limit)
 List conversion events
 
-Returns the most recent conversion events sent through `POST /v1/whatsapp/conversions` for the given WhatsApp account.  It is sourced from delivery logs (Axiom `late` dataset), so the visible window is bounded by log retention (about 30 days). Useful for rendering a \"recent activity\" panel on the conversions setup tab without standing up a parallel persistence layer.  ### Per-event payload  It mirrors the structured log we write on every successful send:  - `eventName` - `conversationId` - `eventsReceived` - `eventsFailed` - `traceId` - `durationMs` - the wall-clock `timestamp` 
+Returns the most recent conversion events sent through `POST /v1/whatsapp/conversions` for the given WhatsApp account.  It is sourced from delivery logs (Axiom `late` dataset), so the visible window is bounded by log retention (about 30 days). Useful for rendering a \"recent activity\" panel on the conversions setup tab without standing up a parallel persistence layer.  ### Per-event payload  It mirrors the structured log we write on every successful send:  - `eventName` - `eventId` - `hasClickId` - `conversationId` - `eventsReceived` - `eventsFailed` - `traceId` - `durationMs` - the wall-clock `timestamp` 
 
 ### Parameters
 
@@ -1076,7 +1076,7 @@ Name | Type | Description  | Required | Notes
 
 ## reject_whats_app_group_join_requests
 
-> models::UnpublishPost200Response reject_whats_app_group_join_requests(group_id, account_id, reject_whats_app_group_join_requests_request)
+> models::UnpublishPost200Response reject_whats_app_group_join_requests(group_id, account_id, remove_whats_app_group_participants_request)
 Reject join requests
 
 Reject pending join requests for a WhatsApp group.  Not available on [Coexistence](/platforms/whatsapp/connect#whatsapp-business-app-coexistence) numbers. Requires a Cloud API-only number. 
@@ -1088,7 +1088,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **group_id** | **String** | Group ID | [required] |
 **account_id** | **String** | WhatsApp account ID | [required] |
-**reject_whats_app_group_join_requests_request** | [**RejectWhatsAppGroupJoinRequestsRequest**](RejectWhatsAppGroupJoinRequestsRequest.md) |  | [required] |
+**remove_whats_app_group_participants_request** | [**RemoveWhatsAppGroupParticipantsRequest**](RemoveWhatsAppGroupParticipantsRequest.md) |  | [required] |
 
 ### Return type
 
@@ -1171,10 +1171,10 @@ Name | Type | Description  | Required | Notes
 
 ## send_whats_app_conversion
 
-> models::SendWhatsAppConversion200Response send_whats_app_conversion(send_whats_app_conversion_request)
+> models::SendWhatsAppConversion200Response send_whats_app_conversion(send_whats_app_conversion_request, idempotency_key)
 Send WhatsApp conversion event
 
-Forward a WhatsApp Business Messaging conversion event to Meta's Conversions API with `action_source = business_messaging` and `messaging_channel = whatsapp`.  Supported events:  - `LeadSubmitted` - `QualifiedLead` - `Purchase` - `AddToCart` - `InitiateCheckout` - `ViewContent` - `OrderCreated` - `OrderCanceled` - `OrderReturned`  The endpoint looks up the originating CTWA click ID (`ctwa_clid`) captured on the first inbound message of the conversation. It replays it on every event so Meta can attribute the conversion back to the Click-to-WhatsApp ad that drove the chat.  ### Configuration prerequisite  On the WhatsApp account metadata:  - `metaCapiDatasetId`: the Meta dataset ID linked to the WABA. Provision one with `POST /v1/whatsapp/dataset`.  The WABA ID (already set automatically at connect time) is forwarded as `user_data.whatsapp_business_account_id`, the per-channel attribution identifier Meta requires for WhatsApp events. No Facebook Page ID is needed (that field is the Messenger-branch identifier).  ### Identifying the conversation  Identify the conversation by either `conversationId` (preferred) or `phoneE164` (digits only, no `+`). At least one is required.  If the conversation has no captured `ctwa_clid`, the request returns 422 because there is nothing to attribute.  ### Token and dataset coupling  The WhatsApp account's accessToken must have access to the configured `metaCapiDatasetId`. By default a WABA's system-user token is scoped to the WABA's own Business Manager and cannot post to a pixel owned by a different Business; Meta returns code 100 in that case.  To fix it, either:  - share the dataset with the WhatsApp app's Business in BM, or - use a dataset already in the same Business as the WABA. 
+Forward a WhatsApp Business Messaging conversion event to Meta's Conversions API with `action_source = business_messaging` and `messaging_channel = whatsapp`.  Supported events:  - `LeadSubmitted` - `QualifiedLead` - `Purchase` - `AddToCart` - `InitiateCheckout` - `ViewContent` - `OrderCreated` - `OrderCanceled` - `OrderReturned`  The endpoint looks up the originating CTWA click ID (`ctwa_clid`) captured on the first inbound message of the conversation. It replays it on every event so Meta can attribute the conversion back to the Click-to-WhatsApp ad that drove the chat.  ### Configuration prerequisite  On the WhatsApp account metadata:  - `metaCapiDatasetId`: the Meta dataset ID linked to the WABA. Provision one with `POST /v1/whatsapp/dataset`.  The WABA ID (already set automatically at connect time) is forwarded as `user_data.whatsapp_business_account_id`, the per-channel attribution identifier Meta requires for WhatsApp events. When the conversation has no `ctwa_clid`, send `pageId` (the Facebook Page linked to the WABA); it is forwarded as `user_data.page_id`.  ### Identifying the conversation  Identify the conversation by either `conversationId` (preferred) or `phoneE164` (digits only, no `+`). At least one is required.  If the conversation has no captured `ctwa_clid` and no `pageId` is sent, the request returns 422.  With `pageId` the event is sent without a click id. Meta then matches on the hashed phone and may still not attribute it. With `phoneE164`, a missing CTWA conversation is also accepted when `pageId` is sent.  ### Token and dataset coupling  The WhatsApp account's accessToken must have access to the configured `metaCapiDatasetId`. By default a WABA's system-user token is scoped to the WABA's own Business Manager and cannot post to a pixel owned by a different Business; Meta returns code 100 in that case.  To fix it, either:  - share the dataset with the WhatsApp app's Business in BM, or - use a dataset already in the same Business as the WABA. 
 
 ### Parameters
 
@@ -1182,6 +1182,7 @@ Forward a WhatsApp Business Messaging conversion event to Meta's Conversions API
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **send_whats_app_conversion_request** | [**SendWhatsAppConversionRequest**](SendWhatsAppConversionRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.  |  |
 
 ### Return type
 
@@ -1261,7 +1262,7 @@ Name | Type | Description  | Required | Notes
 
 ## unblock_whats_app_users
 
-> models::UnblockWhatsAppUsers200Response unblock_whats_app_users(unblock_whats_app_users_request)
+> models::UnblockWhatsAppUsers200Response unblock_whats_app_users(block_whats_app_users_request)
 Unblock users
 
 Unblock one or more previously blocked WhatsApp users on this number. Up to 1,000 users per request; per-user failures are reported in `failed` without failing the rest of the batch. 
@@ -1271,7 +1272,7 @@ Unblock one or more previously blocked WhatsApp users on this number. Up to 1,00
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**unblock_whats_app_users_request** | [**UnblockWhatsAppUsersRequest**](UnblockWhatsAppUsersRequest.md) |  | [required] |
+**block_whats_app_users_request** | [**BlockWhatsAppUsersRequest**](BlockWhatsAppUsersRequest.md) |  | [required] |
 
 ### Return type
 
@@ -1301,7 +1302,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** | WhatsApp account ID | [required] |
 **catalog_id** | **String** | Meta catalog ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -1472,7 +1473,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_whats_app_template_by_id
 
-> models::UpdateWhatsAppTemplateById200Response update_whats_app_template_by_id(template_id, update_whats_app_template_by_id_request)
+> models::UpdateWhatsAppTemplate200Response update_whats_app_template_by_id(template_id, update_whats_app_template_by_id_request)
 Update template by id
 
 Update one variant's components and/or its message_send_ttl_seconds by its Meta id. Name, language and category cannot change.  ### Editing limits  - Meta only allows editing templates in `APPROVED`, `REJECTED` or `PAUSED` state. - An approved template can be edited once per 24 hours and up to 10 times per 30 days. - A variant already in `PENDING` cannot be edited again until Meta finishes reviewing it.  ### Review  A component update sends the variant back to Meta for review, so the `status` returned here is normally `PENDING`. A TTL-only update keeps an APPROVED variant approved.  The final outcome arrives on the `whatsapp.template.status_updated` webhook (which carries the variant's `templateId` and `language`). 
@@ -1487,7 +1488,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::UpdateWhatsAppTemplateById200Response**](updateWhatsAppTemplateById_200_response.md)
+[**models::UpdateWhatsAppTemplate200Response**](updateWhatsAppTemplate_200_response.md)
 
 ### Authorization
 

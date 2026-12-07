@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **deliveries** | Option<[**models::GetEventsAccuracy200ResponseDestinationsInnerDeliveries**](GetEventsAccuracy200ResponseDestinationsInnerDeliveries.md)> |  | [optional]
 **r#match** | Option<[**models::GetEventsAccuracy200ResponseDestinationsInnerMatch**](GetEventsAccuracy200ResponseDestinationsInnerMatch.md)> |  | [optional]
 **match_rate** | Option<**f64**> | `match.identified / match.events`. `null` with nothing sent. | [optional]
+**failure_reasons** | Option<[**Vec<models::GetEventsAccuracy200ResponseDestinationsInnerFailureReasonsInner>**](GetEventsAccuracy200ResponseDestinationsInnerFailureReasonsInner.md)> | Why the destination refused events in the period, by refusal code, most events first (at most 5). Empty when it refused none. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

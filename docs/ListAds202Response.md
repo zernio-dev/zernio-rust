@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ads** | Option<[**Vec<models::Ad>**](Ad.md)> |  | [optional]
+**ads** | Option<[**Vec<models::AdWithIssues>**](AdWithIssues.md)> |  | [optional]
 **pagination** | Option<[**models::Pagination**](Pagination.md)> |  | [optional]
 **backfill_pending** | **bool** | Always true on this response. Part of the requested range is still being backfilled; retry until the request returns 200. | 
 

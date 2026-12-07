@@ -5,13 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** | Platform review ID (e.g. \"accounts/123/locations/456/reviews/789\" for Google Business Profile). | 
-**platform** | **Platform** | Platform the review originated on. Currently Google Business Profile only. (enum: googlebusiness) | 
-**rating** | **i32** | Star rating the reviewer gave. | 
+**platform** | **Platform** | Platform the review originated on (Google Business Profile or Facebook Pages). (enum: googlebusiness, facebook) | 
+**rating** | Option<**i32**> | Star rating the reviewer gave. Null for a Facebook recommendation without stars. | 
+**recommendation_type** | Option<**RecommendationType**> | Facebook only. Whether the reviewer recommended the Page. (enum: positive, negative) | [optional]
 **text** | **String** | Review text content. May be empty if the reviewer left only a rating. | 
 **reviewer** | [**models::ReviewWebhookReviewReviewer**](ReviewWebhookReviewReviewer.md) |  | 
 **created_at** | **String** |  | 
 **has_reply** | **bool** | Whether the connected account has replied to this review. | 
 **reply** | Option<[**models::ReviewWebhookReviewReply**](ReviewWebhookReviewReply.md)> |  | [optional]
+**replies** | Option<[**Vec<models::ReviewWebhookReviewRepliesInner>**](ReviewWebhookReviewRepliesInner.md)> | Facebook only: every comment on the review, the Page's own replies and the reviewer's answers alike, in thread order (each top-level comment, oldest first, followed by its answers).  Up to 25 top-level comments and 25 answers to each. reply is the first top-level comment of the Page. Empty on review.new. Absent on Google Business Profile. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

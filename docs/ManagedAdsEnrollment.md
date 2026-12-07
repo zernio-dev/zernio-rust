@@ -1,0 +1,39 @@
+# ManagedAdsEnrollment
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**id** | **String** |  | 
+**status** | **Status** | `awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`. (enum: awaiting_email_verification, pending, approved, rejected) | 
+**review** | Option<**Review**> | While pending: `automatic` (the automatic check, usually a few minutes) or `person` (a person at Zernio, usually within a business day: for example a contact email at a public provider). Null once decided. (enum: automatic, person, ) | [optional]
+**entity_type** | **EntityType** | Who applied: a business, or a person (a sole trader, for example). (enum: business, individual) | 
+**verifies_with_google** | Option<**bool**> | True when the applicant verifies their own identity at Google through a client link Zernio shares: an individual, or a sole trader who applied as a business. False otherwise: Zernio sets up the payments profile. | [optional]
+**legal_name** | **String** |  | 
+**website** | **String** |  | 
+**industry** | **String** | One of the industry ids `POST /v1/ads/managed/enrollment` accepts. | 
+**vat_id** | **String** | The tax id applied with: an EU VAT number, or the business's tax id elsewhere. An empty string when an individual applied without one. | 
+**country** | **String** | Two-letter country code. | 
+**currency** | **String** | Always `USD` for now. | 
+**contact_name** | **String** |  | 
+**contact_email** | **String** |  | 
+**contact_email_verified** | **bool** |  | 
+**contact_email_verification_sent_at** | Option<**String**> | When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed. | 
+**contact_email_verification_expires_at** | Option<**String**> | When the latest confirmation code expires (ISO 8601). Null once the email is confirmed. | 
+**contact_phone** | Option<**String**> |  | 
+**registered_address** | Option<**String**> | The registered address. Null when none was sent; the workspace's billing address stands in. | 
+**registration_document_uploaded** | **bool** | Whether the company registration document is on file. | 
+**representative_id_uploaded** | **bool** | Whether the photo ID of the business's authorized representative is on file. | 
+**brand_name** | Option<**String**> | The brand or trading name the ads show, when it differs from the legal name. Null when not given. | [optional]
+**applying_for** | Option<**ApplyingFor**> | `own`: the applicant's own business; `client`: an agency or freelancer applying for a client's business. Null on applications made before it was asked. (enum: own, client, ) | [optional]
+**client_note** | Option<**String**> | With `applyingFor: client`: how the applicant works with that client. | [optional]
+**info_request** | Option<[**models::ManagedAdsEnrollmentInfoRequest**](ManagedAdsEnrollmentInfoRequest.md)> |  | [optional]
+**fee_bps** | **i32** | The Zernio fee on media spend the applicant accepted, in basis points (500 = 5%). | 
+**fee_accepted_at** | **String** |  | 
+**decision_reason** | Option<**String**> | Why the application was rejected. Null otherwise. | 
+**decided_at** | Option<**String**> |  | 
+**created_at** | **String** |  | 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

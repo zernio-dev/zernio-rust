@@ -226,7 +226,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) | [required] |
 **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -259,7 +259,7 @@ Name | Type | Description  | Required | Notes
 **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) | [required] |
 **product_id** | **String** | Meta product item ID (from the products list; not the retailer id) | [required] |
 **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -292,7 +292,7 @@ Name | Type | Description  | Required | Notes
 **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) | [required] |
 **product_set_id** | **String** |  | [required] |
 **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -324,7 +324,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) | [required] |
 **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -357,7 +357,7 @@ Name | Type | Description  | Required | Notes
 **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) | [required] |
 **handle** | **String** | Handle returned by the batch call | [required] |
 **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -390,7 +390,7 @@ Name | Type | Description  | Required | Notes
 **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) | [required] |
 **product_id** | **String** | Meta product item ID (from the products list; not the retailer id) | [required] |
 **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -423,7 +423,7 @@ Name | Type | Description  | Required | Notes
 **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) | [required] |
 **feed_id** | **String** |  | [required] |
 **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -455,7 +455,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) | [required] |
 **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -487,7 +487,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) | [required] |
 **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 
 ### Return type
 
@@ -519,7 +519,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) | [required] |
 **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet |  |
 **limit** | Option<**i32**> |  |  |[default to 25]
 **after** | Option<**String**> | Cursor from the previous page's `nextCursor` |  |
 **retailer_id** | Option<**String**> | Only the product with this retailer id (your SKU) |  |
@@ -545,7 +545,7 @@ Name | Type | Description  | Required | Notes
 > models::ListAdCatalogs200Response list_ad_catalogs(account_id, catalog_account_id, ad_account_id, business_id)
 List Meta product catalogs
 
-Lists the Meta product catalogs a business portfolio owns or has been shared, for catalog and shopping ads.  ### Which business  The business comes from the first that applies:  1. `businessId` 2. the ad account's owner (`adAccountId`) 3. the WhatsApp Business Account's owner, when `accountId` is a WhatsApp connection 4. the only business the Meta login can see  ### Permission  Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review and is not requested on connect yet.  So most logins get the 403 below (Meta's code 100 \"This application has not been approved to use this api\"). Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it.  Creating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create). 
+Lists the Meta product catalogs a business portfolio owns or has been shared, for catalog and shopping ads.  ### Which business  The business comes from the first that applies:  1. `businessId` 2. the ad account's owner (`adAccountId`) 3. the WhatsApp Business Account's owner, when `accountId` is a WhatsApp connection 4. the only business the Meta login can see  ### Permission  Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio's Meta app.  So your connections get the 403 below (Meta's code 100 \"This application has not been approved to use this api\"), and neither reconnecting nor passing catalogAccountId changes that.  Creating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create). 
 
 ### Parameters
 
@@ -553,7 +553,7 @@ Lists the Meta product catalogs a business portfolio owns or has been shared, fo
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID | [required] |
-**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). |  |
+**catalog_account_id** | Option<**String**> | A facebook, instagram or metaads account whose token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet. |  |
 **ad_account_id** | Option<**String**> | Meta ad account ID (act_...) whose owner business to list |  |
 **business_id** | Option<**String**> | Meta business portfolio ID to list. When it is omitted and the Meta login can see several portfolios, the 400 carries `details.businesses` (id + name) so a client can offer the choice. |  |
 

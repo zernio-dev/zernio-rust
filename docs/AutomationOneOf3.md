@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **created_at** | **String** |  | 
 **updated_at** | **String** |  | 
 **template** | Option<[**models::AutomationRecordTemplate**](AutomationRecordTemplate.md)> |  | [optional]
+**graph** | Option<[**models::AutomationGraph**](AutomationGraph.md)> |  | [optional]
 **platform** | **String** | The account's platform. On `whatsapp` every step sends a template. | 
 **enrollments** | [**models::AutomationOneOf3AllOfEnrollments**](AutomationOneOf3AllOfEnrollments.md) |  | 
 

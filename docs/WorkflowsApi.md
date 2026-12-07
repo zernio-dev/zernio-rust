@@ -85,7 +85,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_workflow
 
-> delete_workflow(workflow_id)
+> models::UpdateYoutubeDefaultPlaylist200Response delete_workflow(workflow_id)
 Delete workflow
 
 Permanently delete a workflow and all of its executions.
@@ -99,7 +99,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
- (empty response body)
+[**models::UpdateYoutubeDefaultPlaylist200Response**](updateYoutubeDefaultPlaylist_200_response.md)
 
 ### Authorization
 
@@ -115,7 +115,7 @@ Name | Type | Description  | Required | Notes
 
 ## duplicate_workflow
 
-> models::DuplicateWorkflow201Response duplicate_workflow(workflow_id)
+> models::DuplicateWorkflow200Response duplicate_workflow(workflow_id)
 Duplicate a workflow
 
 Create an independent copy of a workflow's graph, name, description, and account binding. The copy is created in `draft` status with fresh execution counters and a new id. Execution history is NOT copied. Useful for branching off a known-good workflow before making experimental edits. 
@@ -129,7 +129,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::DuplicateWorkflow201Response**](duplicateWorkflow_201_response.md)
+[**models::DuplicateWorkflow200Response**](duplicateWorkflow_200_response.md)
 
 ### Authorization
 
@@ -428,7 +428,7 @@ Name | Type | Description  | Required | Notes
 > models::TriggerApiCallWorkflow201Response trigger_api_call_workflow(workflow_id, trigger_api_call_workflow_request)
 Start an API-triggered workflow
 
-Starts a run of an active workflow whose trigger type is `api_call`.  Pass exactly one target:  - `conversationId`: a conversation on the workflow's account. - `contactId`: resolved to that contact's conversation on the workflow's account. - `to` (WhatsApp workflows only): a phone number, whose conversation is found or created.  `variables` are merged over the standard run variables, so each key is available as `{{key}}`. 
+Starts a run of an active workflow whose trigger type is `api_call`.  Pass exactly one target:  - `conversationId`: a conversation on the workflow's account. - `contactId`: resolved to that contact's conversation on the workflow's account. - `to` (WhatsApp workflows only): a phone number, whose conversation is found or created.  `variables` are merged over the standard run variables, so each key is available as `{{key}}`.  Instagram and Facebook only let a business message someone who wrote in the last 24 hours.  Outside that window the run still starts, and the response carries an `outside_messaging_window` warning: its messages will fail unless the person writes first. 
 
 ### Parameters
 

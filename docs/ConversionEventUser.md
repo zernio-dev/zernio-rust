@@ -4,8 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**email** | Option<**String**> | Plaintext email. Hashed server-side. | [optional]
-**phone** | Option<**String**> | Phone number, ideally E.164. Hashed server-side. | [optional]
+**email** | Option<**String**> | Plaintext email, hashed server-side. A SHA-256 hex digest is passed on as it is. | [optional]
+**phone** | Option<**String**> | Phone number, ideally E.164, hashed server-side. A SHA-256 hex digest is passed on as it is. | [optional]
+**email_sha256** | Option<**String**> | The SHA-256 hex digest of the trimmed, lower-cased email, when you only have it hashed (GA4's `sha256_email_address`). Sent to every platform as it is, never hashed again. A plain `email` sent too wins. | [optional]
+**phone_sha256** | Option<**String**> | The SHA-256 hex digest of the phone as `+` and digits (GA4's `sha256_phone_number`), never hashed again. Meta, Pinterest, Google and AppLovin hash digits only and may not match it. Not joined to site visits. A plain `phone` wins. | [optional]
 **first_name** | Option<**String**> | Plaintext first name. Hashed server-side. | [optional]
 **last_name** | Option<**String**> | Plaintext last name. Hashed server-side. | [optional]
 **external_id** | Option<**String**> | Stable customer identifier (e.g. CRM user ID). Hashed server-side for Meta and Google. Sent as plaintext to LinkedIn (LinkedIn's Conversions API spec requires the raw value). Maximum effective list size on LinkedIn is 1.  | [optional]

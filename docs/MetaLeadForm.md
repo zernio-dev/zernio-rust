@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | Option<**String**> |  | [optional]
+**id** | **String** |  | 
 **name** | Option<**String**> |  | [optional]
 **status** | Option<**String**> | One of ACTIVE, ARCHIVED, DELETED or DRAFT. | [optional]
 **locale** | Option<**String**> |  | [optional]

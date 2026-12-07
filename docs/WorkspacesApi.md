@@ -45,7 +45,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_workspace_api_key
 
-> models::CreateWorkspaceApiKey201Response create_workspace_api_key(workspace_id, create_workspace_api_key_request)
+> models::CreateWorkspaceApiKey201Response create_workspace_api_key(workspace_id, create_workspace_request_api_key)
 Create workspace key
 
 Creates another API key that acts in this workspace as its creator. It covers every profile, and its full value is returned only once.  - The caller must be owner or admin there. - The calling credential must be a full-access key of this same workspace. Profile-scoped, restricted and handed-over keys, OAuth tokens and keys of other workspaces get 403. - For another workspace, use the dashboard. For a new one, send `apiKey` on `POST /v1/workspaces`. 
@@ -56,7 +56,7 @@ Creates another API key that acts in this workspace as its creator. It covers ev
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **workspace_id** | **String** |  | [required] |
-**create_workspace_api_key_request** | [**CreateWorkspaceApiKeyRequest**](CreateWorkspaceApiKeyRequest.md) |  | [required] |
+**create_workspace_request_api_key** | [**CreateWorkspaceRequestApiKey**](CreateWorkspaceRequestApiKey.md) |  | [required] |
 
 ### Return type
 

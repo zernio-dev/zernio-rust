@@ -21,7 +21,7 @@ Method | HTTP request | Description
 > models::CreateFilePickerSession201Response create_file_picker_session(create_file_picker_session_request)
 Create a hosted Google Picker session
 
-Creates a hosted Google Picker session so your end user can grant Zernio access to Drive files.  Google accounts are connected with `drive.file`, so Zernio opens only files it created or the user picked (see the Files tag).  1. Create a session. 2. Send the user to `url`. 3. They pick files in Google Picker on a Zernio-hosted page.  ### Redirect  When they finish, the browser is sent to `redirectUrl` with these query params added (existing params are kept):  - `status=picked`, `pickerSessionId`, `fileIds` (comma-separated Drive file ids, already checked against Drive), or - `status=cancelled`, `pickerSessionId` when the user pressed Cancel.  A `file.picked` webhook fires on every successful pick, so `redirectUrl` is optional for server-side integrations. Closing the picker without picking keeps the session open; the user can try again until it expires.  ### Limits  - The URL is single-use and expires after 30 minutes; create a new session for every pick. - Google accounts only: Microsoft accounts answer 400 `platform_not_supported` because OneDrive needs no picker. - Picks are permanent grants: once picked, a file stays readable through the Files endpoints until the user removes Zernio from their Google account. 
+Creates a hosted Google Picker session so your end user can grant Zernio access to Drive files.  Google accounts are connected with `drive.file`, so Zernio opens only files it created or the user picked (see the Files tag).  1. Create a session. 2. Send the user to `url`. 3. They pick files in Google Picker on a Zernio-hosted page.  ### Redirect  When they finish, the browser is sent to `redirectUrl` with these query params added (existing params are kept):  - `status=picked`, `pickerSessionId`, `fileIds` (comma-separated Drive file ids, already checked against Drive), or - `status=cancelled`, `pickerSessionId` when the user pressed Cancel.  A `file.picked` webhook fires on every successful pick, so `redirectUrl` is optional for server-side integrations. Closing the picker without picking keeps the session open; the user can try again until it expires.  ### Limits  - The URL is single-use and expires after 2 hours; create a new session for every pick. - Google accounts only: Microsoft accounts answer 400 `platform_not_supported` because OneDrive needs no picker. - Picks are permanent grants: once picked, a file stays readable through the Files endpoints until the user removes Zernio from their Google account. 
 
 ### Parameters
 
@@ -203,7 +203,7 @@ Name | Type | Description  | Required | Notes
 
 ## trash_file
 
-> models::TrashFile200Response trash_file(file_id, account_id)
+> models::TrashEmailMessage200Response trash_file(file_id, account_id)
 Move a file to the trash
 
 Drive trash or the OneDrive recycle bin; nothing is destroyed and the user can restore it on the provider.
@@ -218,7 +218,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TrashFile200Response**](trashFile_200_response.md)
+[**models::TrashEmailMessage200Response**](trashEmailMessage_200_response.md)
 
 ### Authorization
 

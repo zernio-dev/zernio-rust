@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **unread_objects** | Option<**i32**> | On a run that matched nothing: how many objects had a condition whose value could not be read, so they could not match. A campaign with under 3 of the 4 previous weeks of data has no `usual` yet. | [optional]
 **rule** | Option<[**models::AdRuleRunEvaluationRule**](AdRuleRunEvaluationRule.md)> |  | [optional]
-**today** | Option<[**String**](String.md)> |  | [optional]
+**today** | Option<**String**> |  | [optional]
 **timezone** | Option<**String**> |  | [optional]
 **timezone_assumed** | Option<**bool**> |  | [optional]
 **currency** | Option<**String**> |  | [optional]

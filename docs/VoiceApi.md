@@ -120,14 +120,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_voice_web_inbound_session
 
-> models::CreateVoiceWebInboundSession200Response create_voice_web_inbound_session()
+> models::CreateVoiceWebInboundSession200Response create_voice_web_inbound_session(create_voice_web_inbound_session_request)
 Register a browser to receive calls
 
-Mints a login token for the `@telnyx/webrtc` SDK so a browser can receive inbound calls to numbers with `ringInBrowser` on.  The token belongs to one long-lived credential per number owner, so every registered tab (including teammates' with calls access) rings together. Tokens last about 24 hours; request a new one to re-register.  Dashboard sessions only: API keys and connector tokens get `403`. Returns `{ enabled: false }` when none of the owner's numbers ring in the browser. 
+Mints a login token for the `@telnyx/webrtc` SDK so a browser can receive inbound calls to numbers with `ringInBrowser` on.  With an API key or OAuth token, `phoneNumberId` is required. The token then rings only for that number, so each of your users can take calls for their own number. Only the most recently registered tab of a number rings.  Recording and transcription follow the number's settings. An unanswered or unregistered browser falls back to the number's forward destination, then voicemail.  From a dashboard session without `phoneNumberId`, the token rings for every number of the owner that the member can take calls for. Tokens last about 24 hours; request a new one to register again. Connector tokens get `403`.  Returns `{ enabled: false }` when the number (or, owner-wide, every number) has Calls or `ringInBrowser` off. 
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_voice_web_inbound_session_request** | Option<[**CreateVoiceWebInboundSessionRequest**](CreateVoiceWebInboundSessionRequest.md)> |  |  |
 
 ### Return type
 
@@ -139,7 +142,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -174,10 +177,10 @@ This endpoint does not need any parameter.
 
 ## delete_sip_trunk
 
-> models::DeleteSmsSenderId200Response delete_sip_trunk(id)
+> models::DeleteSipTrunk200Response delete_sip_trunk(id)
 Delete a SIP trunk
 
-Tears down the trunk and its carrier-side objects. Refused while any number is still attached: detach them first. 
+Detaches every number still attached to the trunk (their inbound calls go back to Zernio calling), then tears down the trunk and its carrier-side objects. Its credentials stop working immediately. 
 
 ### Parameters
 
@@ -188,7 +191,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::DeleteSmsSenderId200Response**](deleteSmsSenderId_200_response.md)
+[**models::DeleteSipTrunk200Response**](deleteSipTrunk_200_response.md)
 
 ### Authorization
 
@@ -576,7 +579,7 @@ Name | Type | Description  | Required | Notes
 > models::TransferVoiceCall200Response transfer_voice_call(id, transfer_voice_call_request)
 Blind-transfer a live call
 
-Moves the call's current leg to a new destination (a phone number or a SIP endpoint).  This is a BLIND transfer: control of the leg is handed off and the call ends normally when the transferred leg hangs up. The caller ID presented on the transfer leg is always your own number. 
+Moves the call's current leg to a new destination (a phone number or a SIP endpoint).  This is a BLIND transfer: control of the leg is handed off and the call ends normally when the transferred leg hangs up. The caller ID presented on the transfer leg is your own number unless you pass `callerId: \"caller\"` on an inbound call, which presents the original caller's number. 
 
 ### Parameters
 

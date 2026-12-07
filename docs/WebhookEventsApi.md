@@ -107,11 +107,24 @@ Method | HTTP request | Description
 [**on_file_picked**](WebhookEventsApi.md#on_file_picked) | **POST** /file.picked | Files picked
 [**on_file_updated**](WebhookEventsApi.md#on_file_updated) | **POST** /file.updated | File updated
 [**on_lead_received**](WebhookEventsApi.md#on_lead_received) | **POST** /lead.received | Lead received event
+[**on_managed_ads_account_opened**](WebhookEventsApi.md#on_managed_ads_account_opened) | **POST** /managed_ads.account.opened | Ad account opened event
+[**on_managed_ads_account_paused**](WebhookEventsApi.md#on_managed_ads_account_paused) | **POST** /managed_ads.account.paused | Ad account paused event
+[**on_managed_ads_account_ready**](WebhookEventsApi.md#on_managed_ads_account_ready) | **POST** /managed_ads.account.ready | Ad account ready event
+[**on_managed_ads_account_resumed**](WebhookEventsApi.md#on_managed_ads_account_resumed) | **POST** /managed_ads.account.resumed | Ad account resumed event
+[**on_managed_ads_ad_review**](WebhookEventsApi.md#on_managed_ads_ad_review) | **POST** /managed_ads.ad.review | Ad review event
+[**on_managed_ads_application_approved**](WebhookEventsApi.md#on_managed_ads_application_approved) | **POST** /managed_ads.application.approved | Application approved event
+[**on_managed_ads_application_needs_info**](WebhookEventsApi.md#on_managed_ads_application_needs_info) | **POST** /managed_ads.application.needs_info | Application needs info event
+[**on_managed_ads_application_rejected**](WebhookEventsApi.md#on_managed_ads_application_rejected) | **POST** /managed_ads.application.rejected | Application rejected event
+[**on_managed_ads_application_submitted**](WebhookEventsApi.md#on_managed_ads_application_submitted) | **POST** /managed_ads.application.submitted | Application submitted event
+[**on_managed_ads_balance_low**](WebhookEventsApi.md#on_managed_ads_balance_low) | **POST** /managed_ads.balance.low | Ads balance low event
+[**on_managed_ads_verification_action_needed**](WebhookEventsApi.md#on_managed_ads_verification_action_needed) | **POST** /managed_ads.verification.action_needed | Verification action needed event
+[**on_managed_ads_verification_verified**](WebhookEventsApi.md#on_managed_ads_verification_verified) | **POST** /managed_ads.verification.verified | Verification verified event
 [**on_mention_received**](WebhookEventsApi.md#on_mention_received) | **POST** /mention.received | Mention received event
 [**on_message_deleted**](WebhookEventsApi.md#on_message_deleted) | **POST** /message.deleted | Message deleted event
 [**on_message_delivered**](WebhookEventsApi.md#on_message_delivered) | **POST** /message.delivered | Message delivered event
 [**on_message_edited**](WebhookEventsApi.md#on_message_edited) | **POST** /message.edited | Message edited event
 [**on_message_failed**](WebhookEventsApi.md#on_message_failed) | **POST** /message.failed | Message delivery failed event
+[**on_message_held**](WebhookEventsApi.md#on_message_held) | **POST** /message.held | Message held for quality assessment event
 [**on_message_played**](WebhookEventsApi.md#on_message_played) | **POST** /message.played | Message played event
 [**on_message_read**](WebhookEventsApi.md#on_message_read) | **POST** /message.read | Message read event
 [**on_message_received**](WebhookEventsApi.md#on_message_received) | **POST** /message.received | Message received event
@@ -125,6 +138,7 @@ Method | HTTP request | Description
 [**on_post_external_updated**](WebhookEventsApi.md#on_post_external_updated) | **POST** /post.external.updated | External post updated event
 [**on_post_failed**](WebhookEventsApi.md#on_post_failed) | **POST** /post.failed | Post failed event
 [**on_post_partial**](WebhookEventsApi.md#on_post_partial) | **POST** /post.partial | Post partial event
+[**on_post_pending_approval**](WebhookEventsApi.md#on_post_pending_approval) | **POST** /post.pending_approval | Post pending approval event
 [**on_post_platform_deleted**](WebhookEventsApi.md#on_post_platform_deleted) | **POST** /post.platform.deleted | Post platform deleted event
 [**on_post_platform_failed**](WebhookEventsApi.md#on_post_platform_failed) | **POST** /post.platform.failed | Post platform failed event
 [**on_post_platform_published**](WebhookEventsApi.md#on_post_platform_published) | **POST** /post.platform.published | Post platform published event
@@ -177,7 +191,7 @@ Method | HTTP request | Description
 > on_account_ads_initial_sync_completed(webhook_payload_account_ads_initial_sync_completed)
 Ads initial sync completed event
 
-The initial sync, ad-account discovery plus a 90-day ad backfill, completed for an ads-enabled account.  ### When it fires  Fires once per ads-enabled account. `sync` reports whether the backfill succeeded fully or partially, and how many ads were synced versus failed.  ### Scoped connects  When scoping was applied at connect time, `account.platformAdAccountId` echoes the chosen ad account when the scope is exactly one. `account.platformAdAccountIds` lists every `act_*` synced.  ### On failure  When `sync.status` is `\"failure\"`, the payload adds `sync.error` (raw platform error, about 2 KB), `sync.errorCode` and `sync.errorSubcode` when parseable, and `sync.errorCategory`.  ### Error categories  `sync.errorCategory` is `token_invalid`, `permission_denied`, `no_ad_accounts`, `rate_limited`, `discovery_failed` or `unknown`. New values may be added; existing ones are stable.  ### Retrying  Reconnecting re-queues the backfill and the event fires again. It fixes `token_invalid`, `permission_denied` and `rate_limited`; `no_ad_accounts` needs an ad account on the grant first.  ### When a retry is skipped  Zernio skips the re-queue only when a backfill already completed with at least one ad, or one started less than 20 minutes ago. 
+The initial sync, ad-account discovery plus a 90-day ad backfill, completed for an ads-enabled account.  ### When it fires  Fires once per ads-enabled account. `sync.status` is `\"success\"` only when every ad synced. When any ad failed it is `\"failure\"`, and `sync.synced` and `sync.failed` say how many: a partial backfill is a `\"failure\"` with both above zero. Ads that failed keep syncing on the regular schedule.  ### Scoped connects  When scoping was applied at connect time, `account.platformAdAccountId` echoes the chosen ad account when the scope is exactly one. `account.platformAdAccountIds` lists every `act_*` synced.  ### On failure  When `sync.status` is `\"failure\"` and the platform returned an error, the payload adds `sync.error` (raw platform error, about 2 KB), `sync.errorCode` and `sync.errorSubcode` when parseable, and `sync.errorCategory`.  ### Error categories  `sync.errorCategory` is `token_invalid`, `permission_denied`, `no_ad_accounts`, `rate_limited`, `discovery_failed` or `unknown`. New values may be added; existing ones are stable.  ### Retrying  Reconnecting re-queues the backfill and the event fires again. It fixes `token_invalid`, `permission_denied` and `rate_limited`; `no_ad_accounts` needs an ad account on the grant first.  ### When a retry is skipped  Zernio skips the re-queue only when a backfill already completed with at least one ad, or one started less than 20 minutes ago. 
 
 ### Parameters
 
@@ -207,7 +221,7 @@ Name | Type | Description  | Required | Notes
 > on_account_ads_sync_failed(webhook_payload_account_ads_sync_failed)
 Ads sync failed event
 
-An ad account's ads stopped syncing: no success for 24 hours, or every live ad at the retry cap.  ### When it fires  An hourly check covers every ad account with live ads on a connected account, on any ads platform. Fires once per ad account until `account.ads.sync_recovered`.  ### Stale metrics  Metrics for the ad account are stale in between. Use this signal to flag the numbers in your UI rather than to poll.  ### Payload notes  `adAccount.platformAdAccountId` names the ad account (`act_*` on Meta). `account.accountId` names its connection, so one connection with several ad accounts reports each separately.  ### Sync fields  `sync.lastSuccessfulSyncAt` is the last good sync and `sync.failureCount` the consecutive failed attempts.  ### Error categories  Branch on `sync.errorCategory`: `ad_account_not_listed` (access removed or platform change; check permissions, reconnect), `sync_error` (see `sync.error`) or `stale` (no error recorded; retries usually clear it). New values may be added.  ### When it does not fire  A disconnected connection gets `account.disconnected` instead, and no recovery event follows. An ad account that never synced successfully, or whose last good sync is over 3 days old, is not announced. 
+An ad account's ads stopped syncing: no success for 24 hours, or every live ad at the retry cap.  ### When it fires  An hourly check covers every ad account with live ads on a connected account, on any ads platform. Fires once per ad account until `account.ads.sync_recovered`.  ### Stale metrics  Metrics for the ad account are stale in between. Use this signal to flag the numbers in your UI rather than to poll.  ### Payload notes  `adAccount.platformAdAccountId` names the ad account (`act_*` on Meta). `account.accountId` names its connection, so one connection with several ad accounts reports each separately.  ### Sync fields  `sync.lastSuccessfulSyncAt` is the last good sync and `sync.failureCount` the consecutive failed attempts.  ### Error categories  Branch on `sync.errorCategory`: `ad_account_not_listed` (access removed or platform change; check permissions, reconnect), `ad_account_inactive` (the platform disabled, closed or restricted the ad account; resolve it with the platform, a reconnect does not help), `sync_error` (see `sync.error`) or `stale` (no error recorded; retries usually clear it). New values may be added.  ### When it does not fire  A disconnected connection gets `account.disconnected` instead, and no recovery event follows. An ad account that never synced successfully, or whose last good sync is over 3 days old, is not announced. 
 
 ### Parameters
 
@@ -297,7 +311,7 @@ Name | Type | Description  | Required | Notes
 > on_account_disconnected(webhook_payload_account_disconnected)
 Account disconnected event
 
-A connected account stopped working or was removed.  ### Intentional  Removed on purpose, such as `DELETE /v1/accounts/{id}` or a switch to the Free plan. Kept 1 hour (`gracePeriodEndsAt`), then deleted with no further event. Reconnecting within the hour restores the same `accountId`.  ### Unintentional  The connection broke (token expired or revoked, access lost). The account stays inactive until reconnected, keeping its `accountId`. Removing it instead sends a second event with `intentional`.  ### Immediate paths  An API removal emits at once with `disconnectionType: \"intentional\"`. A phone-side WhatsApp disconnect emits within seconds of Meta's notification, with `unintentional`.  ### WhatsApp reason  `reason` carries Meta's explanation. Deliberate: `BUSINESS_DOWNGRADE`, `CHANGE_NUMBER`, `USER_RE_REGISTERED`. Idle number dropped by Meta: `PRIMARY_INACTIVITY` after about 14 days, `COMPANION_INACTIVITY` after about 30.  ### Expired or revoked grants  A publish or analytics sync getting a definitive auth error deactivates the account. Publish tries a token refresh first, so the event means the refresh failed too. `reason` carries the platform's message.  ### Reconnection flags  A dead token on an ads or blog call flags the account, and the posting account sharing its token (`needsReconnection: true`). Each flagged account emits once; a later deactivation emits again, then not until reconnected.  ### Lead forms while disconnected  While a Facebook Page is flagged or deactivated, `GET /v1/ads/lead-forms/{formId}/leads` answers `409` with `code: \"account_disconnected\"`.  ### Reconciliation  Anything else (a number deleted in WhatsApp Manager, a channel Meta silently stops serving) is caught by periodic reconciliation, not a notification. It lags minutes to about a day.  ### Do not rely on its absence  Meta's notifications are best-effort. For WhatsApp, poll `GET /v1/whatsapp/number-info` or account health, which runs a live Meta link probe.  ### Subscribing  A webhook only receives the events it lists, so add `account.disconnected` explicitly. 
+A connected account stopped working or was removed.  ### Intentional  Removed on purpose, such as `DELETE /v1/accounts/{id}` or a switch to the Free plan. Kept 1 hour (`gracePeriodEndsAt`), or 7 days for a WhatsApp Business app number that Meta had already disconnected, then deleted with no further event. Reconnecting within that time restores the same `accountId`.  ### Unintentional  The connection broke (token expired or revoked, access lost). The account stays inactive until reconnected, keeping its `accountId`. Removing it instead sends a second event with `intentional`.  ### Immediate paths  An API removal emits at once with `disconnectionType: \"intentional\"`. A phone-side WhatsApp disconnect emits within seconds of Meta's notification, with `unintentional`.  ### WhatsApp reason  `reason` carries Meta's explanation. Deliberate: `BUSINESS_DOWNGRADE`, `CHANGE_NUMBER`, `USER_RE_REGISTERED`. Idle number dropped by Meta: `PRIMARY_INACTIVITY` after about 14 days, `COMPANION_INACTIVITY` after about 30.  ### Expired or revoked grants  A publish or analytics sync getting a definitive auth error deactivates the account. Publish tries a token refresh first, so the event means the refresh failed too. `reason` carries the platform's message.  ### Reconnection flags  A dead token on an ads or blog call flags the account, and the posting account sharing its token (`needsReconnection: true`). Each flagged account emits once; a later deactivation emits again, then not until reconnected.  ### Lead forms while disconnected  While a Facebook Page is flagged or deactivated, `GET /v1/ads/lead-forms/{formId}/leads` answers `409` with `code: \"account_disconnected\"`.  ### Reconciliation  Anything else (a number deleted in WhatsApp Manager, a channel Meta silently stops serving) is caught by periodic reconciliation, not a notification. It lags minutes to about a day.  ### Do not rely on its absence  Meta's notifications are best-effort. For WhatsApp, poll `GET /v1/whatsapp/number-info` or account health, which runs a live Meta link probe.  ### Subscribing  A webhook only receives the events it lists, so add `account.disconnected` explicitly. 
 
 ### Parameters
 
@@ -3237,7 +3251,7 @@ Name | Type | Description  | Required | Notes
 > on_lead_received(webhook_payload_lead)
 Lead received event
 
-A new lead was submitted against a Meta Lead Gen (Instant) form or a TikTok Instant Form (both pushed by the network), or a Google Ads or LinkedIn lead form (read every 15 minutes). `lead.platform` names the network.  Leads older than 7 days when Zernio first reads them are stored without this event.  ### Payload notes  `lead.fields` maps question key to answer; multiple-choice values are the option key (for example `k1`), not the display label.  ### Provenance  `lead.formId`, `lead.adId` and `lead.campaignId` give provenance. `lead.adId` is null for organic or test leads.  ### Consents  `lead.consents` lists the answer to every custom disclaimer checkbox, for example `{ \"checkboxKey\": \"call_consent\", \"isChecked\": true }`. Route call and SMS consent into your CRM from it. Empty when the form has no checkboxes.  ### Checkbox keys  When no key was set on the checkbox, Meta derives `checkboxKey` from its text, so match on the full key. `GET /v1/ads/leads` and `GET /v1/ads/lead-forms/{formId}/leads` return the same array.  ### Deduplication  Deduplicate on `lead.leadgenId` (Meta's lead id) or the event `id`.  ### Routing  `account.profileId` names the Zernio profile of the Facebook account that received the lead, for multi-tenant routing. Always present, `null` only when no profile is on record.  ### Requires ads enabled  Needs ads enabled on the team. Zernio asks for `leads_retrieval` at Facebook consent only then; without it Meta refuses the Page's `leadgen` subscription. Accounts connected earlier need a reconnect.  ### Lost subscription  A Page can lose its `leadgen` subscription while other events keep arriving. `leadgen: false` (with a `warning`) on the Page's webhook subscription means leads are not reaching Zernio; re-subscribe the Page. 
+A new lead arrived from one of these sources:  - a Meta Lead Gen (Instant) form or a TikTok Instant Form, pushed by the network - a Google Ads or LinkedIn lead form, read every 15 minutes - a tracked website form with lead capture on, or `POST /v1/leads` (both `web`)  `lead.platform` names the source and `account.platform` the connection that received it.  Network leads older than 7 days when Zernio first reads them are stored without this event. Web leads always fire it.  ### Payload notes  `lead.fields` maps question key to answer; multiple-choice values are the option key (for example `k1`), not the display label.  ### Provenance  `lead.formId`, `lead.adId` and `lead.campaignId` give provenance. `lead.adId` is null for organic, test and web leads.  ### Consents  `lead.consents` lists the answer to every custom disclaimer checkbox, for example `{ \"checkboxKey\": \"call_consent\", \"isChecked\": true }`. Route call and SMS consent into your CRM from it. Empty when the form has no checkboxes.  ### Checkbox keys  When no key was set on the checkbox, Meta derives `checkboxKey` from its text, so match on the full key. `GET /v1/ads/leads` and `GET /v1/ads/lead-forms/{formId}/leads` return the same array.  ### Deduplication  Deduplicate on the event `id`, or on `lead.leadgenId` together with `account.id`. `lead.leadgenId` alone is unique only per receiver: for `POST /v1/leads` it is the `leadId` you sent, unique per profile.  ### Routing  `account.profileId` names the Zernio profile that received the lead, for multi-tenant routing. Always present, `null` only when no profile is on record.  ### Requires ads enabled  Ad network leads and `POST /v1/leads` need ads enabled on the team; tracked website forms do not. Zernio asks for `leads_retrieval` at Facebook consent only then; without it Meta refuses the Page's `leadgen` subscription. Accounts connected earlier need a reconnect.  ### Lost subscription  A Page can lose its `leadgen` subscription while other events keep arriving. `leadgen: false` (with a `warning`) on the Page's webhook subscription means leads are not reaching Zernio; re-subscribe the Page. 
 
 ### Parameters
 
@@ -3245,6 +3259,366 @@ A new lead was submitted against a Meta Lead Gen (Instant) form or a TikTok Inst
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **webhook_payload_lead** | [**WebhookPayloadLead**](WebhookPayloadLead.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_account_opened
+
+> on_managed_ads_account_opened(webhook_payload_managed_ads)
+Ad account opened event
+
+Google or Meta created an ad account Zernio owns for the business. It runs ads once `managed_ads.account.ready` fires.  ### When it fires  Once per ad account, when the network returns its id (`platformAdAccountId`). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_account_paused
+
+> on_managed_ads_account_paused(webhook_payload_managed_ads)
+Ad account paused event
+
+An ad account by Zernio stopped delivering. `pauseReason` says why:  - `balance`: the ads balance reached the run line - `cap`: the monthly spend cap - `guard`: another Zernio spend limit - `policy`: Zernio paused it over a policy review - `customer`: the business paused it - `suspended`: the network disabled it  `pauseReasons` lists every reason that applied.  ### When it fires  When the account moves to a paused status. A pause that is already in place fires nothing. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account and the moment it paused. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_account_ready
+
+> on_managed_ads_account_ready(webhook_payload_managed_ads)
+Ad account ready event
+
+An ad account by Zernio can run ads: it is connected (`accountId`), billing is set up, and on Google no advertiser verification waits on the business.  ### When it fires  Once per ad account, from whichever of those steps finishes last (often `managed_ads.verification.verified` on Google). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_account_resumed
+
+> on_managed_ads_account_resumed(webhook_payload_managed_ads)
+Ad account resumed event
+
+A paused ad account by Zernio delivers again. `resumedFrom` is the reason it was paused for.  ### When it fires  When the account leaves a paused status for `active`. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account and the moment it resumed. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_ad_review
+
+> on_managed_ads_ad_review(webhook_payload_managed_ads)
+Ad review event
+
+Zernio's review of an ad on an ad account by Zernio moved. `review.status` is `held` (paused while a person checks it), `approved` (switched on) or `rejected` (stays paused; `review.reason` is the policy reason).  ### When it fires  When the review is decided or handed to a person, for each revision of the ad. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad, its revision and the decision. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_application_approved
+
+> on_managed_ads_application_approved(webhook_payload_managed_ads_workspace)
+Application approved event
+
+An application for ad accounts by Zernio is approved, automatically or by Zernio staff. Requested ad accounts open next (`managed_ads.account.opened`).  ### When it fires  Once per application, from the decision. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads_workspace** | [**WebhookPayloadManagedAdsWorkspace**](WebhookPayloadManagedAdsWorkspace.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_application_needs_info
+
+> on_managed_ads_application_needs_info(webhook_payload_managed_ads_workspace)
+Application needs info event
+
+An application waits on the business: `application.needs` lists what. `confirm_contact_email`: type the 6-digit code Zernio emailed to the contact address. `answer_review_question`: the review asks one more detail (`reason` is the question); answer it with `POST /v1/ads/managed/enrollment/info-answer`.  ### When it fires  When the application is submitted or its contact email changed and the code was sent. A new code (a changed email) fires again. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application and the code it waits on. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads_workspace** | [**WebhookPayloadManagedAdsWorkspace**](WebhookPayloadManagedAdsWorkspace.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_application_rejected
+
+> on_managed_ads_application_rejected(webhook_payload_managed_ads_workspace)
+Application rejected event
+
+An application for ad accounts by Zernio is rejected. `reason` is the reason the applicant reads.  ### When it fires  Once per application, from the decision. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads_workspace** | [**WebhookPayloadManagedAdsWorkspace**](WebhookPayloadManagedAdsWorkspace.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_application_submitted
+
+> on_managed_ads_application_submitted(webhook_payload_managed_ads_workspace)
+Application submitted event
+
+A business applied for ad accounts by Zernio (`POST /v1/ads/managed/enrollment` or the dashboard).  ### When it fires  Once per application, when it is stored. Its decision follows as `managed_ads.application.approved`, `rejected` or `needs_info`. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads_workspace** | [**WebhookPayloadManagedAdsWorkspace**](WebhookPayloadManagedAdsWorkspace.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_balance_low
+
+> on_managed_ads_balance_low(webhook_payload_managed_ads_workspace)
+Ads balance low event
+
+The ads balance that pays for a workspace's ad accounts by Zernio is running low. `balance.level` is `low` or `critical`; ads pause at `balance.runLineUsdCents`. `balance.autoTopUp` says whether automatic top-up refills it (from `balance.autoTopUpBelowUsdCents`).  ### When it fires  Once per level, from spend sync. It fires again after the balance is funded and runs low again. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the workspace's billing owner, the level and the moment. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads_workspace** | [**WebhookPayloadManagedAdsWorkspace**](WebhookPayloadManagedAdsWorkspace.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_verification_action_needed
+
+> on_managed_ads_verification_action_needed(webhook_payload_managed_ads)
+Verification action needed event
+
+Google needs something from the end business to verify the advertiser of an ad account by Zernio. `verification.action` is `verify_with_google` (open `verification.actionUrl` and follow Google's steps) or `upload_documents` (upload `verification.documents` in the Zernio dashboard at `actionUrl`). Google pauses the account if it is not done by `verification.deadline`.  ### When it fires  When Zernio shares Google's verification link or asks for documents. A new link or a new request fires again; the same one does not. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account and the link or request. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_verification_verified
+
+> on_managed_ads_verification_verified(webhook_payload_managed_ads)
+Verification verified event
+
+Google verified the advertiser of an ad account by Zernio.  ### When it fires  Once, when Zernio first reads the verification as verified. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
 
 ### Return type
 
@@ -3297,7 +3671,7 @@ Name | Type | Description  | Required | Notes
 > on_message_deleted(webhook_payload_message_deleted)
 Message deleted event
 
-A sender deleted (unsent) a message on Instagram or WhatsApp.  ### Platform notes  Instagram reports incoming unsends. WhatsApp reports both directions, including business deletions through the Cloud API or a Coexistence app. `message.direction` tells them apart.  ### Payload notes  The payload keeps the pre-delete `text` and `attachments` for moderation, compliance or archival. The Zernio dashboard does not show this content. 
+A sender deleted (unsent) a message Zernio already stored, on WhatsApp, Instagram or LINE. The example is a WhatsApp customer deletion.  ### Matching the original  `message.id` and `message.platformMessageId` are the same values `message.received` or `message.sent` carried for that message. On WhatsApp, `platformMessageId` is the original `wamid`.  ### Payload notes  - `message` is the message as it was before the delete, `text` and `attachments` included. The Zernio dashboard hides that content. - `deletedAt` is when the platform reported the delete. There is no separate deleted flag in the payload: the event itself is the signal. - `message.direction` is `incoming` for a customer deletion and `outgoing` for a business deletion.  ### Platform notes  - **WhatsApp:** [Coexistence](/platforms/whatsapp/connect#whatsapp-business-app-coexistence) numbers. Customer deletions arrive as `incoming`. Business deletions from the WhatsApp Business app arrive as `outgoing`, matched by `wamid` whatever sent the message. - **Instagram:** the customer unsent a message. - **LINE:** the user unsent a message. - Messenger and Telegram do not report deletes. Zernio cannot delete a message on WhatsApp, Instagram or Messenger ([Delete message](/messages/delete-inbox-message) returns `400`). - A delete of a message Zernio never stored fires nothing. 
 
 ### Parameters
 
@@ -3357,7 +3731,7 @@ Name | Type | Description  | Required | Notes
 > on_message_edited(webhook_payload_message_edited)
 Message edited event
 
-A sender edited a previously sent message on Instagram, Facebook Messenger, Telegram or WhatsApp.  ### Payload notes  `editHistory` holds every prior version, oldest first. `message.text` is the latest version. 
+A sender edited a message Zernio already stored, on WhatsApp, Instagram, Facebook Messenger or Telegram. The example is a WhatsApp customer edit.  ### Matching the original  `message.id` and `message.platformMessageId` are the same values `message.received` or `message.sent` carried for that message. On WhatsApp, `platformMessageId` is the original `wamid`.  ### Payload notes  - `message.text` and `message.attachments` are the latest version. - `editHistory` holds every prior version, oldest first. The first entry's `editedAt` is the original send time. - `message.direction` is `incoming` for a customer edit and `outgoing` for a business edit.  ### Platform notes  - **WhatsApp:** [Coexistence](/platforms/whatsapp/connect#whatsapp-business-app-coexistence) numbers only, in both directions (customer edits, and business edits from the WhatsApp Business app). A media caption edit fires it too, with the new caption in `message.text`. - **Instagram and Messenger:** either side's edit, when Meta reports it. Meta sends the new text only, so `attachments` keep the stored media. - **Telegram:** edits in the connected group or channel. Edits by bots and in private chats do not fire it. - An edit to a message Zernio never stored fires nothing. 
 
 ### Parameters
 
@@ -3388,6 +3762,36 @@ Name | Type | Description  | Required | Notes
 Message delivery failed event
 
 An outgoing message failed to deliver on WhatsApp, SMS, RCS or iMessage.  ### Payload notes  `error` carries `code`, `title` and `message` from the platform, for example `131026` for an unreachable WhatsApp recipient. On SMS it carries the carrier's error code. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_message_delivery_status** | [**WebhookPayloadMessageDeliveryStatus**](WebhookPayloadMessageDeliveryStatus.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_message_held
+
+> on_message_held(webhook_payload_message_delivery_status)
+Message held for quality assessment event
+
+Meta is holding a WhatsApp message you sent for quality assessment (Meta's held_for_quality_assessment status: template or business portfolio pacing). It is not delivered yet: Meta later sends it (message.delivered follows) or drops it (message.failed, usually code 135000). 
 
 ### Parameters
 
@@ -3477,7 +3881,7 @@ Name | Type | Description  | Required | Notes
 > on_message_received(webhook_payload_message)
 Message received event
 
-A new message arrived in the inbox; `message.text`, `message.attachments[]` and `message.sender` describe it.  ### Standby  While another app owns the conversation it carries `metadata.standby: true`. Zernio runs no workflow or keyword automation on it. A bot must skip standby messages, or on WhatsApp it takes the conversation from the agent.  ### Interactive replies  Button and list taps, flow responses and orders arrive under `metadata` (`interactiveType`, `interactiveId`, `flowResponseData`, `order`). Only a referral that arrives without a message becomes `referral.received`.  ### Platform notes  New email from Google, Microsoft and IMAP mailboxes arrives as this event. 
+A new message arrived in the inbox; `message.text`, `message.attachments[]` and `message.sender` describe it.  ### Standby  While another app owns the conversation it carries `metadata.standby: true`. Zernio runs no workflow or keyword automation on it. A bot must skip standby messages, or on WhatsApp it takes the conversation from the agent.  ### Interactive replies  Button and list taps, flow responses and orders arrive under `metadata` (`interactiveType`, `interactiveId`, `flowResponseData`, `order`). Only a referral that arrives without a message becomes `referral.received`.  ### Routing to your tenant  `profiles[0].externalId` is the externalId you set on the account's profile. `profiles` and `account.profileId` are absent together, only when the account has no profile (such as the shared WhatsApp sandbox).  ### Platform notes  New email from Google, Microsoft and IMAP mailboxes arrives as this event. 
 
 ### Parameters
 
@@ -3802,6 +4206,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## on_post_pending_approval
+
+> on_post_pending_approval(webhook_payload_post)
+Post pending approval event
+
+A post was saved waiting for approval.  ### When it fires  Created with `requiresApproval: true`, or a draft updated with `requiresApproval: true`. A post rejected back to draft and submitted again fires it again.  ### What follows  `POST /v1/posts/{postId}/review` decides it: approving fires `post.scheduled`, rejecting moves it back to `draft` and fires nothing. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_post** | [**WebhookPayloadPost**](WebhookPayloadPost.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## on_post_platform_deleted
 
 > on_post_platform_deleted(webhook_payload_post_platform)
@@ -3957,7 +4391,7 @@ Name | Type | Description  | Required | Notes
 > on_post_scheduled(webhook_payload_post)
 Post scheduled event
 
-A post entered the scheduled state.  ### When it fires  Created with a schedule (with `publishNow`, accepted and queued), promoted from draft, added to a queue, retried after failing, or created as a recycled clone.  ### Approval and repeats  A post saved with `requiresApproval: true` fires it on approval, not at creation. One post can emit it more than once.  ### When it does not fire  Editing or moving an already-scheduled post to another time does not fire it. 
+A post entered the scheduled state.  ### When it fires  Created with a schedule (with `publishNow`, accepted and queued), promoted from draft, added to a queue, retried after failing, or created as a recycled clone.  ### Approval and repeats  A post saved with `requiresApproval: true` fires `post.pending_approval` at creation and this event on approval. One post can emit it more than once.  ### When it does not fire  Editing or moving an already-scheduled post to another time does not fire it. 
 
 ### Parameters
 
@@ -4137,7 +4571,7 @@ Name | Type | Description  | Required | Notes
 > on_review_deleted(webhook_payload_review_deleted)
 Review deleted event
 
-Google Business Profile stopped returning a review, for example after its spam filter removed it.  ### When it fires  Zernio detects it by polling, so it usually fires 6 to 12 hours after the review disappears. Only locations covered by a webhook subscribed to `review.deleted` or `review.restored` are checked.  ### Restores  If the review comes back, `review.restored` fires, so a hidden then restored review produces `review.deleted` then `review.restored`. A `review.updated` can arrive for a deleted review; the next check restores it.  ### Payload notes  `review.id` is the full review name, the same value `review.new` sent. It may arrive for a review id you never received `review.new` for, so ignore ids you do not know. 
+A review was removed: Google Business Profile stopped returning it (for example after its spam filter removed it), or Meta reported a removed Facebook Page recommendation.  ### When it fires  On Google, Zernio detects it by polling, so it usually fires 6 to 12 hours after the review disappears. Only locations covered by a webhook subscribed to `review.deleted` or `review.restored` are checked.  ### Restores  If the review comes back, `review.restored` fires, so a hidden then restored review produces `review.deleted` then `review.restored`. A `review.updated` can arrive for a deleted review; the next check restores it.  ### Facebook Pages  On Facebook Pages it fires when Meta reports a removed recommendation with its review id. Best effort: Meta does not document the id on removals, so some removals produce no event.  ### Payload notes  `review.id` is the full review name on Google and the review id on Facebook, the same value `review.new` sent. It may arrive for a review id you never received `review.new` for, so ignore ids you do not know. 
 
 ### Parameters
 
@@ -4167,7 +4601,7 @@ Name | Type | Description  | Required | Notes
 > on_review_new(webhook_payload_review_new)
 Review new event
 
-A new review was posted on a connected Google Business Profile account, in real time through Pub/Sub. 
+A new review was posted on a connected Google Business Profile account (in real time through Pub/Sub) or Facebook Page (from the Page ratings webhook).  On Facebook the review is read from the Page, so it carries the reviewer photo, `recommendationType` and `replies`. While Facebook does not list the new review yet, it comes from the webhook alone, without a photo. 
 
 ### Parameters
 
@@ -4227,7 +4661,7 @@ Name | Type | Description  | Required | Notes
 > on_review_updated(webhook_payload_review_updated)
 Review updated event
 
-A Google Business Profile review changed: the reviewer edited it, or its reply was added, edited or removed.  ### Reply through the API  A reply sent through the Zernio API fires the event immediately. The periodic check then reports it again with the full review payload, so expect a second delivery.  ### Replies written in Google  Google sends no notification for replies written in its interface. The periodic check detects them, usually within 6 hours for reviews updated in the last 30 days, about 7 days for older.  ### Checks  Only teams with a webhook subscribed to `review.updated` are checked. A removed reply, through the API or in Google, fires from the periodic check with `review.hasReply` set to `false`.  ### Payload notes  Same shape as `review.new`. When a reply is present, `review.hasReply` is `true` and `review.reply` is populated. 
+A review changed: the reviewer edited it, or its reply was added, edited or removed. The sections below describe Google Business Profile unless they say Facebook.  ### Reply through the API  A reply sent through the Zernio API fires the event immediately. The periodic check then reports it again with the full review payload, so expect a second delivery.  ### Replies written in Google  Google sends no notification for replies written in its interface. The periodic check detects them, usually within 6 hours for reviews updated in the last 30 days, about 7 days for older.  ### Checks  Only teams with a webhook subscribed to `review.updated` are checked. A removed reply, through the API or in Google, fires from the periodic check with `review.hasReply` set to `false`.  ### Facebook Pages  Fires when the reviewer edits their review and when anyone adds, edits or removes a comment on it (the Page's replies and the reviewer's answers alike), with the review read live from the Page.  `review.replies` carries the whole thread.  It fires only when the review as sent changed (the reviewer photo, a signed URL, does not count), and its id names that change, so a retried delivery keeps its id. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.  ### Payload notes  Same shape as `review.new`. When a reply is present, `review.hasReply` is `true` and `review.reply` is populated. 
 
 ### Parameters
 
@@ -4377,7 +4811,7 @@ Name | Type | Description  | Required | Notes
 > on_support_run_completed(webhook_payload_support_run)
 Support Assistant finished event
 
-A support run finished with an answer, or handed the question to a person.  ### Payload notes  `run.status` is `completed`, or `needs_human` when Ana handed the question to a person. `run.answer` holds the answer; `run.stopReason` says why it stopped (`answered` or `human_review`, among others). 
+A support run finished with an answer, or handed the question to a person.  ### Payload notes  `run.status` is `completed`, or `needs_human` when the Support Assistant handed the question to a person. `run.answer` holds the answer; `run.stopReason` says why it stopped (`answered` or `human_review`, among others). 
 
 ### Parameters
 

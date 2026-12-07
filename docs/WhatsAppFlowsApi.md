@@ -85,7 +85,7 @@ Name | Type | Description  | Required | Notes
 
 ## deprecate_whats_app_flow
 
-> models::UpdateYoutubeDefaultPlaylist200Response deprecate_whats_app_flow(flow_id, delete_whatsapp_business_username_request)
+> models::UpdateYoutubeDefaultPlaylist200Response deprecate_whats_app_flow(flow_id, send_typing_indicator_request)
 Deprecate flow
 
 Deprecate a PUBLISHED flow. This is irreversible. Deprecated flows cannot be sent or opened, but existing active sessions may continue until they complete. 
@@ -96,7 +96,7 @@ Deprecate a PUBLISHED flow. This is irreversible. Deprecated flows cannot be sen
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **flow_id** | **String** | Flow ID | [required] |
-**delete_whatsapp_business_username_request** | [**DeleteWhatsappBusinessUsernameRequest**](DeleteWhatsappBusinessUsernameRequest.md) |  | [required] |
+**send_typing_indicator_request** | [**SendTypingIndicatorRequest**](SendTypingIndicatorRequest.md) |  | [required] |
 
 ### Return type
 
@@ -244,7 +244,7 @@ Name | Type | Description  | Required | Notes
 > models::ListWhatsAppFlowResponses200Response list_whats_app_flow_responses(account_id, flow_id, limit)
 List flow responses
 
-List the responses customers submitted when completing a flow (parsed from the nfm_reply messages received via webhook), newest first.  Scope to a single flow with `flowId`. It matches responses whose flow_token carries the `<flowId>:` prefix that Zernio stamps on auto-generated tokens at send time.  Responses sent with a custom integrator-supplied flow_token are not attributed to a flow. 
+List the responses customers submitted when completing a flow (parsed from the nfm_reply messages received via webhook), newest first.  Scope to a single flow with `flowId`. It matches responses whose flow_token carries the `<flowId>:` prefix that Zernio stamps on auto-generated tokens at send time.  A custom integrator-supplied flow_token is attributed only when it starts with the same `<flowId>:` prefix. 
 
 ### Parameters
 
@@ -334,7 +334,7 @@ Name | Type | Description  | Required | Notes
 
 ## publish_whats_app_flow
 
-> models::UpdateYoutubeDefaultPlaylist200Response publish_whats_app_flow(flow_id, delete_whatsapp_business_username_request)
+> models::UpdateYoutubeDefaultPlaylist200Response publish_whats_app_flow(flow_id, send_typing_indicator_request)
 Publish flow
 
 Publish a DRAFT flow. This is irreversible. Once published, the flow and its JSON become immutable and the flow can be sent to users. To update a published flow, create a new flow (optionally cloning this one via cloneFlowId). 
@@ -345,7 +345,7 @@ Publish a DRAFT flow. This is irreversible. Once published, the flow and its JSO
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **flow_id** | **String** | Flow ID | [required] |
-**delete_whatsapp_business_username_request** | [**DeleteWhatsappBusinessUsernameRequest**](DeleteWhatsappBusinessUsernameRequest.md) |  | [required] |
+**send_typing_indicator_request** | [**SendTypingIndicatorRequest**](SendTypingIndicatorRequest.md) |  | [required] |
 
 ### Return type
 

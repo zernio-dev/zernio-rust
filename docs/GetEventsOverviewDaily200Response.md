@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **pixel_missed** | Option<[**Vec<models::GetEventsOverviewDaily200ResponsePixelMissedInner>**](GetEventsOverviewDaily200ResponsePixelMissedInner.md)> | For each platform sent to in the period, the website conversions of people who allowed ad cookies (bots left out) and how many its browser pixel missed, which Zernio sent from its server. Most missed first; `null` without a tracked website in scope. | [optional]
 **breakdown** | Option<[**models::GetEventsOverviewDaily200ResponseBreakdown**](GetEventsOverviewDaily200ResponseBreakdown.md)> |  | [optional]
 **previous** | Option<[**models::GetEventsOverviewDaily200ResponsePrevious**](GetEventsOverviewDaily200ResponsePrevious.md)> |  | [optional]
+**duplicates_removed** | Option<[**models::GetEventsOverviewDaily200ResponseDuplicatesRemoved**](GetEventsOverviewDaily200ResponseDuplicatesRemoved.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

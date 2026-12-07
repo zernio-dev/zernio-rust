@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **evaluated_at** | **String** |  | 
-**today** | [**String**](String.md) | The ad account's calendar date the windows were resolved against. | 
+**today** | **String** | The ad account's calendar date the windows were resolved against. | 
 **timezone** | **String** | IANA timezone of the ad account. | 
 **timezone_assumed** | **bool** | True when the ad account has no known timezone and UTC was assumed. | 
 **currency** | Option<**String**> |  | 

@@ -110,7 +110,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_google_business_place_action
 
-> models::UpdateGoogleBusinessPlaceAction200Response update_google_business_place_action(account_id, update_google_business_place_action_request, location_id)
+> models::CreateGoogleBusinessPlaceAction200Response update_google_business_place_action(account_id, update_google_business_place_action_request, location_id)
 Update action link
 
 Updates a place action link (change URL or action type). Only the fields included in the request body will be updated. 
@@ -126,7 +126,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::UpdateGoogleBusinessPlaceAction200Response**](updateGoogleBusinessPlaceAction_200_response.md)
+[**models::CreateGoogleBusinessPlaceAction200Response**](createGoogleBusinessPlaceAction_200_response.md)
 
 ### Authorization
 

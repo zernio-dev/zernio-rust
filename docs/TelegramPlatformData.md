@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **disable_web_page_preview** | Option<**bool**> | Disable link preview generation for URLs in the message | [optional]
 **disable_notification** | Option<**bool**> | Send the message silently (users will receive notification without sound) | [optional]
 **protect_content** | Option<**bool**> | Protect message content from forwarding and saving | [optional]
+**message_thread_id** | Option<**i32**> | Forum topic (message thread) id to post into, in a supergroup with topics. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

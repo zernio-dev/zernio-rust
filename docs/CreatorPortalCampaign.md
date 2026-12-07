@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **max_post_age_minutes** | Option<**i32**> | A post must be submitted within this many minutes of publishing. Null means any age. Either way, only posts published after the campaign started are accepted. | 
 **hold_days** | **i32** | Days approved earnings stay owed before they become payable. | 
 **tracking_days** | **i32** | Days each submitted post is tracked for views. | 
+**tracking_from** | **TrackingFrom** | When those days start for each post: `submission`, when it is submitted, or `publish`, when the post went live. (enum: submission, publish) | 
 **max_accounts_per_participant** | Option<**i32**> | How many connected accounts can submit posts. Null means no limit. | 
 **join_approval** | **JoinApproval** | manual: a creator who joins through the open link waits `pending` until the campaign team accepts them. (enum: auto, manual) | 
 **require_draft_approval** | **bool** | The creator uploads a draft for review first, and submits the live post for an approved draft. | 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **timezone** | **String** |  | 
 **start** | **String** |  | 
 **end** | **String** |  | 
-**exdates** | Option<[**Vec<String>**](String.md)> | Dates to exclude. | [optional]
+**exdates** | Option<**Vec<String>**> | Dates to exclude. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**platform** | Option<**Platform**> |  (enum: googleads) | [optional]
-**adjustments_received** | Option<**i32**> | Adjustments accepted by Google. | [optional]
+**platform** | Option<**Platform**> |  (enum: googleads, impact, microsoftads) | [optional]
+**adjustments_received** | Option<**i32**> | Adjustments accepted by the platform. | [optional]
 **adjustments_failed** | Option<**i32**> | Adjustments rejected (see failures). | [optional]
 **failures** | Option<[**Vec<models::AdjustConversions200ResponseFailuresInner>**](AdjustConversions200ResponseFailuresInner.md)> |  | [optional]
 **trace_id** | Option<**String**> |  | [optional]

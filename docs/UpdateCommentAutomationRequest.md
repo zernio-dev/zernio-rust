@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **post_title** | Option<**String**> | Post content snippet for display. Moves as a unit with platformPostId and postId (see platformPostId). | [optional]
 **dm_message** | Option<**String**> |  | [optional]
 **buttons** | Option<[**Vec<models::DmButton>**](DmButton.md)> | Inline DM buttons (1-3). Pass [] to clear all buttons. | [optional]
-**template** | Option<[**models::CommentAutomationTemplate**](CommentAutomationTemplate.md)> |  | [optional]
+**template** | Option<[**models::CommentAutomationTemplate**](CommentAutomationTemplate.md)> | Product card sent instead of the plain dmMessage bubble. Pass null to clear it and fall back to dmMessage. Mutually exclusive with buttons, including with the buttons already stored on the automation. | [optional]
 **comment_reply** | Option<**String**> | On LinkedIn, mention with `@[Name](urn:li:person:ID)` or `@[Name](urn:li:organization:ID)`, getting the URN from `GET /v1/accounts/{accountId}/linkedin-mentions`. The name must match the person's or Page's LinkedIn name exactly, or the mention renders as plain text. Profile or company URL mentions are not resolved here and are sent as plain text. | [optional]
 **dm_message_variations** | Option<**Vec<String>**> | Alternate DM texts for random rotation (see create). Pass [] to clear. | [optional]
 **comment_reply_variations** | Option<**Vec<String>**> | Alternate public replies for random rotation. Pass [] to clear.  LinkedIn mentions follow the commentReply rules. | [optional]
