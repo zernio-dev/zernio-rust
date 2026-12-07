@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**steps** | Option<**Vec<String>**> | Each touch as its kind, or `kind:platform` when it named a campaign. | [optional]
+**steps** | Option<**Vec<String>**> | Each touch as its kind, `kind:platform` when it named a campaign, or `ai_assistant:<assistant>` for a visit an AI assistant sent (`ai_assistant:chatgpt`). | [optional]
 **conversions** | Option<**i32**> |  | [optional]
 **sales** | Option<**i32**> | How many were purchases. | [optional]
 **revenue** | Option<**f64**> | The value of the purchases, as sent. | [optional]

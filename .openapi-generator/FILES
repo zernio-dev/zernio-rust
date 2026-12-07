@@ -1565,6 +1565,7 @@ docs/ErrorResponseDetailsUnconfirmedWrite.md
 docs/ErrorResponseProviderError.md
 docs/EstimateAdReach200Response.md
 docs/EstimateAdReachRequest.md
+docs/EventAgent.md
 docs/EventAutomationCheck.md
 docs/EventAutomationCheckSubject.md
 docs/EventAutomationDefinition.md
@@ -1623,6 +1624,7 @@ docs/FoodMenuLabel.md
 docs/FoodMenuSection.md
 docs/ForwardEmailRequest.md
 docs/ForwardingRule.md
+docs/ForwardingRuleAgentPolicy.md
 docs/ForwardingRuleEventValue.md
 docs/ForwardingRuleValueCondition.md
 docs/ForwardingRuleValueOverride.md
@@ -1881,6 +1883,8 @@ docs/GetEventsOverview200ResponseWebsite.md
 docs/GetEventsOverview200ResponseWebsiteStepsInner.md
 docs/GetEventsOverviewDaily200Response.md
 docs/GetEventsOverviewDaily200ResponseBreakdown.md
+docs/GetEventsOverviewDaily200ResponseBreakdownAssistantsInner.md
+docs/GetEventsOverviewDaily200ResponseBreakdownAssistantsInnerCreditValue.md
 docs/GetEventsOverviewDaily200ResponseBreakdownCampaignsInner.md
 docs/GetEventsOverviewDaily200ResponseBreakdownEventsInner.md
 docs/GetEventsOverviewDaily200ResponseBreakdownSourcesInner.md
@@ -6291,6 +6295,7 @@ src/models/error_response_details_unconfirmed_write.rs
 src/models/error_response_provider_error.rs
 src/models/estimate_ad_reach_200_response.rs
 src/models/estimate_ad_reach_request.rs
+src/models/event_agent.rs
 src/models/event_automation_check.rs
 src/models/event_automation_check_subject.rs
 src/models/event_automation_definition.rs
@@ -6347,6 +6352,7 @@ src/models/food_menu_label.rs
 src/models/food_menu_section.rs
 src/models/forward_email_request.rs
 src/models/forwarding_rule.rs
+src/models/forwarding_rule_agent_policy.rs
 src/models/forwarding_rule_event_value.rs
 src/models/forwarding_rule_value_condition.rs
 src/models/forwarding_rule_value_override.rs
@@ -6605,6 +6611,8 @@ src/models/get_events_overview_200_response_website.rs
 src/models/get_events_overview_200_response_website_steps_inner.rs
 src/models/get_events_overview_daily_200_response.rs
 src/models/get_events_overview_daily_200_response_breakdown.rs
+src/models/get_events_overview_daily_200_response_breakdown_assistants_inner.rs
+src/models/get_events_overview_daily_200_response_breakdown_assistants_inner_credit_value.rs
 src/models/get_events_overview_daily_200_response_breakdown_campaigns_inner.rs
 src/models/get_events_overview_daily_200_response_breakdown_events_inner.rs
 src/models/get_events_overview_daily_200_response_breakdown_sources_inner.rs

@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **server_side_verified** | Option<**bool**> | The Zernio site tag on the page belongs to an account whose destination for this platform accepted the site's events in the last 7 days. | [optional]
 **server_tool** | Option<**String**> | A third-party server-side tool installed on the site that may already send this platform's events (Elevar, Littledata, Stape), when its status is `likely`. Which platforms the tool feeds is not visible from the page. | [optional]
 **status** | **Status** | `good`: server-side. `warn`: browser-only (the leak). `missing`: not tracked. `not-firing`: installed but sent nothing during a full visit. `configured`: only in a Google Tag Manager container and not seen firing on a visit where silence proves nothing, so not counted as tracked. (enum: good, warn, missing, not-firing, configured) | 
-**estimated_loss_browser_only** | **f64** | Share of conversions typically lost when this platform runs browser-only, 0-1. | 
+**estimated_loss_browser_only** | **f64** | Deprecated: shown on no report, kept so existing integrations keep working. A per-network share, 0-1, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead. | 
 **note** | **String** | Short explanation of the finding. | 
 **ids** | Option<**Vec<String>**> | Pixel or tag ids found for this platform. | [optional]
 **events** | Option<**Vec<String>**> | Standard events called in the page or its tag-manager containers. | [optional]
