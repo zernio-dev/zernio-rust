@@ -4,20 +4,53 @@ All URIs are relative to *https://zernio.com/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**bulk_delete_posts**](PostsApi.md#bulk_delete_posts) | **DELETE** /v1/posts/bulk-delete | Delete posts in bulk
 [**bulk_upload_posts**](PostsApi.md#bulk_upload_posts) | **POST** /v1/posts/bulk-upload | Bulk upload from CSV
 [**create_post**](PostsApi.md#create_post) | **POST** /v1/posts | Create post
 [**delete_post**](PostsApi.md#delete_post) | **DELETE** /v1/posts/{postId} | Delete post
 [**edit_post**](PostsApi.md#edit_post) | **POST** /v1/posts/{postId}/edit | Edit published post
 [**get_post**](PostsApi.md#get_post) | **GET** /v1/posts/{postId} | Get post
+[**hide_post**](PostsApi.md#hide_post) | **POST** /v1/posts/{postId}/hide | Hide post
 [**list_posts**](PostsApi.md#list_posts) | **GET** /v1/posts | List posts
 [**pin_post**](PostsApi.md#pin_post) | **POST** /v1/posts/{postId}/pin | Pin post
 [**retry_post**](PostsApi.md#retry_post) | **POST** /v1/posts/{postId}/retry | Retry failed post
 [**review_post**](PostsApi.md#review_post) | **POST** /v1/posts/{postId}/review | Approve or reject a post
+[**set_post_comments_enabled**](PostsApi.md#set_post_comments_enabled) | **POST** /v1/posts/{postId}/comments-enabled | Turn comments on or off
 [**unpin_post**](PostsApi.md#unpin_post) | **POST** /v1/posts/{postId}/unpin | Unpin post
 [**unpublish_post**](PostsApi.md#unpublish_post) | **POST** /v1/posts/{postId}/unpublish | Unpublish post
 [**update_post**](PostsApi.md#update_post) | **PUT** /v1/posts/{postId} | Update post
 [**update_post_metadata**](PostsApi.md#update_post_metadata) | **POST** /v1/posts/{postId}/update-metadata | Update post metadata
 
+
+
+## bulk_delete_posts
+
+> models::BulkDeletePosts200Response bulk_delete_posts(bulk_delete_posts_request)
+Delete posts in bulk
+
+Deletes several posts in one call, chosen by ID or by filter.  - `postIds`: up to 100 post IDs. - `filters`: the same filters as `GET /v1/posts` (`status`, `platform`, `profileId`, `createdBy`, `dateFrom`, `dateTo`, `timezone`). Up to 500 matching posts are deleted per call; call again until the answer's counts are 0. Hidden posts are not matched.  When both are sent, `filters` wins.  Posts in any status other than `published` are deleted, with the same refunds and side effects as `DELETE /v1/posts/{postId}`. Published posts are not deleted: they are hidden from your post list (as `POST /v1/posts/{postId}/hide` does) and stay live on the platforms. Use `POST /v1/posts/{postId}/unpublish` to remove them from a platform.  The call is all or nothing on access: when any matched post is outside what the caller may delete, nothing is deleted and the answer is 400 with the IDs sorted into `unauthorizedPosts`, `publishedPosts` and `validPosts`. A profile-scoped API key must reach every account of every matched post. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**bulk_delete_posts_request** | [**BulkDeletePostsRequest**](BulkDeletePostsRequest.md) |  | [required] |
+
+### Return type
+
+[**models::BulkDeletePosts200Response**](bulkDeletePosts_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## bulk_upload_posts
@@ -174,6 +207,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## hide_post
+
+> models::HidePost200Response hide_post(post_id)
+Hide post
+
+Hides a post from your Zernio post list and calendar. Works in any status, published included. Nothing changes on the platforms: a published post stays live. To remove it from a platform, use `POST /v1/posts/{postId}/unpublish`; to remove a post that is not published, use `DELETE /v1/posts/{postId}`.  `GET /v1/posts` leaves hidden posts out unless `includeHidden=true`. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**post_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::HidePost200Response**](hidePost_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## list_posts
 
 > models::PostsListResponse list_posts(page, limit, offset, cursor, fields, view, updated_since, external_id, source, status, platform, profile_id, created_by, from_date, to_date, date_from, date_to, include_hidden, search, tags, sort_by, account_id)
@@ -196,7 +259,7 @@ Name | Type | Description  | Required | Notes
 **external_id** | Option<**String**> | Only posts whose `externalId` equals this value exactly (case-sensitive). Returns every matching post, since `externalId` is not unique.  Combines with the other filters. Not available with `source=external`.  Values stored in `metadata` cannot be filtered: set `externalId` on create or update to look a post up by your own id.  |  |
 **source** | Option<**String**> | Which collection to read. `zernio` (default) returns posts authored through Zernio. `external` returns posts synced from the platform (existing/historical posts that were published outside Zernio). Combine with `accountId` and paginate via `page`/`limit` to walk the full synced history (we keep up to the last ~12 months per account). |  |[default to zernio]
 **status** | Option<**String**> |  |  |
-**platform** | Option<**String**> |  |  |
+**platform** | Option<**String**> | Filter posts to those with at least one destination on one of these platforms. Send one platform or a comma-separated list. Unknown platform names are ignored; when none is known the list is empty. |  |
 **profile_id** | Option<**String**> | Filter posts to a specific profile (24-char hex ObjectId), including drafts filed under it without platforms. Omit it, or send `all` or an empty value, to list posts across every profile. |  |
 **created_by** | Option<**String**> | Filter posts to those created by a specific team user (24-char hex ObjectId). |  |
 **from_date** | Option<**String**> | Zero-padded YYYY-MM-DD, or a full ISO 8601 datetime. An empty value means no date filter; any other malformed value returns 400. The same name the other date-window filters use (ads, analytics). |  |
@@ -292,7 +355,7 @@ Name | Type | Description  | Required | Notes
 > models::PostGetResponse review_post(post_id, review_post_request)
 Approve or reject a post
 
-Approves or rejects a post saved with `requiresApproval: true` (status `pending_approval`). `approve` schedules the post for its `scheduledFor` and fires the `post.scheduled` webhook. When that time has already passed, the post publishes within a couple of minutes. `reject` returns the post to `draft`. Returns 409 when the post is not `pending_approval`. 
+Approves or rejects a post saved with `requiresApproval: true` (status `pending_approval`). `approve` schedules the post for its `scheduledFor` and fires the `post.scheduled` webhook. When that time has already passed, the post publishes within a couple of minutes. `reject` returns the post to `draft`.  Team members who can approve a post get one email every 15 minutes listing the posts sent for their approval.  The decision, the optional `comment`, the reviewer's user id and the time are kept on the post as `metadata.review`. Returns 409 when the post is not `pending_approval`.  Any team member who can write in one of the post's profiles may review it, and so may an `approver` (a role that can only see and review posts in its profiles). A `viewer` cannot. 
 
 ### Parameters
 
@@ -305,6 +368,37 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::PostGetResponse**](PostGetResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## set_post_comments_enabled
+
+> models::SetPostCommentsEnabledResponse set_post_comments_enabled(post_id, set_post_comments_enabled_request)
+Turn comments on or off
+
+Turns comments on or off on a published Instagram post, Reel or carousel, after publishing. Works for accounts connected through Instagram Login and through Facebook Login.  Only Instagram posts are supported; any other platform answers 400 `platform_not_supported`. To turn comments off at publish time instead, send `commentsEnabled: false` in the Instagram platform options when creating the post. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**post_id** | **String** |  | [required] |
+**set_post_comments_enabled_request** | [**SetPostCommentsEnabledRequest**](SetPostCommentsEnabledRequest.md) |  | [required] |
+
+### Return type
+
+[**models::SetPostCommentsEnabledResponse**](SetPostCommentsEnabledResponse.md)
 
 ### Authorization
 

@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **last_message** | Option<**String**> |  | [optional]
 **last_message_at** | Option<**String**> |  | [optional]
 **updated_time** | Option<**String**> |  | [optional]
-**participants** | Option<[**Vec<models::UpdateFacebookPage200ResponseSelectedPage>**](UpdateFacebookPage200ResponseSelectedPage.md)> |  | [optional]
+**participants** | Option<[**Vec<models::ConnectTradeDeskAdsPartner200ResponseAdvertisersInner>**](ConnectTradeDeskAdsPartner200ResponseAdvertisersInner.md)> |  | [optional]
 **instagram_profile** | Option<[**models::ListInboxConversations200ResponseDataInnerInstagramProfile**](ListInboxConversations200ResponseDataInnerInstagramProfile.md)> |  | [optional]
 **metadata** | Option<[**models::InboxConversationAdMetadata**](InboxConversationAdMetadata.md)> |  | [optional]
 **ad_attribution** | Option<[**models::ConversationAdAttribution**](ConversationAdAttribution.md)> |  | [optional]

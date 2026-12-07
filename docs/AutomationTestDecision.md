@@ -1,0 +1,15 @@
+# AutomationTestDecision
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**would_run** | **bool** |  | 
+**reason** | Option<**String**> | Why it would not run: keyword_miss, keyword_excluded, other_post, trigger_miss, not_first_message, account_not_listened, filter_miss, no_match, subject_not_matched, post_not_matched, no_accounts, no_subscribed_channel, unsubscribed, already_enrolled, runs_paused, paused or draft. | [optional]
+**matched** | [**Vec<models::AutomationTestDecisionMatchedInner>**](AutomationTestDecisionMatchedInner.md) | What the sample met, such as a keyword, a filter condition, the trigger, a post or an ad. | 
+**planned_steps** | [**Vec<models::AutomationTestDecisionPlannedStepsInner>**](AutomationTestDecisionPlannedStepsInner.md) | The steps it would take, in order. A flow lists its first steps up to the first branch. | 
+**next_run_at** | Option<**String**> | A scheduled automation's next check. | [optional]
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

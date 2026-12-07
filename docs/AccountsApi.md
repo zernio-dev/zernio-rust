@@ -10,44 +10,52 @@ Method | HTTP request | Description
 [**get_account_posts**](AccountsApi.md#get_account_posts) | **GET** /v1/accounts/{accountId}/posts | List posts published on the platform
 [**get_all_accounts_health**](AccountsApi.md#get_all_accounts_health) | **GET** /v1/accounts/health | Check accounts health
 [**get_bluesky_settings**](AccountsApi.md#get_bluesky_settings) | **GET** /v1/accounts/{accountId}/bluesky-settings | Get Bluesky account settings
+[**get_chargebee_settings**](AccountsApi.md#get_chargebee_settings) | **GET** /v1/accounts/{accountId}/chargebee-settings | Get Chargebee sales settings
 [**get_follower_stats**](AccountsApi.md#get_follower_stats) | **GET** /v1/accounts/follower-stats | Get follower stats
-[**get_gohighlevel_funnel_tracking**](AccountsApi.md#get_gohighlevel_funnel_tracking) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get HighLevel funnel tracking
-[**get_gohighlevel_settings**](AccountsApi.md#get_gohighlevel_settings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get HighLevel account settings
+[**get_gohighlevel_funnel_tracking**](AccountsApi.md#get_gohighlevel_funnel_tracking) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get LeadConnector funnel tracking
+[**get_gohighlevel_settings**](AccountsApi.md#get_gohighlevel_settings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get LeadConnector account settings
 [**get_hub_spot_settings**](AccountsApi.md#get_hub_spot_settings) | **GET** /v1/accounts/{accountId}/hubspot-settings | Get HubSpot account settings
 [**get_instagram_follow_status**](AccountsApi.md#get_instagram_follow_status) | **GET** /v1/accounts/{accountId}/follow-status/{userId} | Check whether an Instagram user follows the account
+[**get_paddle_settings**](AccountsApi.md#get_paddle_settings) | **GET** /v1/accounts/{accountId}/paddle-settings | Get Paddle sales settings
 [**get_salesforce_settings**](AccountsApi.md#get_salesforce_settings) | **GET** /v1/accounts/{accountId}/salesforce-settings | Get Salesforce account settings
 [**get_slack_settings**](AccountsApi.md#get_slack_settings) | **GET** /v1/accounts/{accountId}/slack-settings | Get Slack account settings
+[**get_store_settings**](AccountsApi.md#get_store_settings) | **GET** /v1/accounts/{accountId}/store-settings | Get Shopify or WooCommerce store settings
 [**get_stripe_settings**](AccountsApi.md#get_stripe_settings) | **GET** /v1/accounts/{accountId}/stripe-settings | Get Stripe account settings
 [**get_tik_tok_creator_info**](AccountsApi.md#get_tik_tok_creator_info) | **GET** /v1/accounts/{accountId}/tiktok/creator-info | Get TikTok creator info
+[**get_whop_settings**](AccountsApi.md#get_whop_settings) | **GET** /v1/accounts/{accountId}/whop-settings | Get Whop sales settings
 [**grant_business_partner**](AccountsApi.md#grant_business_partner) | **POST** /v1/accounts/{accountId}/business-partners | Share the Page with a partner business
 [**list_accounts**](AccountsApi.md#list_accounts) | **GET** /v1/accounts | List accounts
 [**list_business_partners**](AccountsApi.md#list_business_partners) | **GET** /v1/accounts/{accountId}/business-partners | List partner businesses of the Page
-[**list_gohighlevel_audience_syncs**](AccountsApi.md#list_gohighlevel_audience_syncs) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List HighLevel tag audience syncs
+[**list_gohighlevel_audience_syncs**](AccountsApi.md#list_gohighlevel_audience_syncs) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List LeadConnector tag audience syncs
 [**list_hub_spot_contact_properties**](AccountsApi.md#list_hub_spot_contact_properties) | **GET** /v1/accounts/{accountId}/hubspot-settings/contact-properties | List HubSpot contact properties
 [**list_tik_tok_commercial_music**](AccountsApi.md#list_tik_tok_commercial_music) | **GET** /v1/accounts/{accountId}/tiktok/commercial-music | List trending commercial music
 [**move_account_to_profile**](AccountsApi.md#move_account_to_profile) | **PATCH** /v1/accounts/{accountId} | Move account to another profile
 [**revoke_business_partner**](AccountsApi.md#revoke_business_partner) | **DELETE** /v1/accounts/{accountId}/business-partners | Revoke a partner business from the Page
 [**search_tik_tok_locations**](AccountsApi.md#search_tik_tok_locations) | **GET** /v1/accounts/{accountId}/tiktok/locations | Search TikTok location tags
-[**send_gohighlevel_past_won_deals**](AccountsApi.md#send_gohighlevel_past_won_deals) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past HighLevel won deals as conversions
-[**start_gohighlevel_audience_sync**](AccountsApi.md#start_gohighlevel_audience_sync) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a HighLevel tag to ad audiences
-[**stop_gohighlevel_audience_sync**](AccountsApi.md#stop_gohighlevel_audience_sync) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a HighLevel tag audience sync
+[**send_gohighlevel_past_won_deals**](AccountsApi.md#send_gohighlevel_past_won_deals) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past LeadConnector won deals as conversions
+[**start_gohighlevel_audience_sync**](AccountsApi.md#start_gohighlevel_audience_sync) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a LeadConnector tag to ad audiences
+[**stop_gohighlevel_audience_sync**](AccountsApi.md#stop_gohighlevel_audience_sync) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a LeadConnector tag audience sync
 [**update_account**](AccountsApi.md#update_account) | **PUT** /v1/accounts/{accountId} | Update account
 [**update_bluesky_settings**](AccountsApi.md#update_bluesky_settings) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings
-[**update_gohighlevel_settings**](AccountsApi.md#update_gohighlevel_settings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings
+[**update_chargebee_settings**](AccountsApi.md#update_chargebee_settings) | **PATCH** /v1/accounts/{accountId}/chargebee-settings | Update Chargebee sales settings
+[**update_gohighlevel_settings**](AccountsApi.md#update_gohighlevel_settings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update LeadConnector account settings
 [**update_hub_spot_settings**](AccountsApi.md#update_hub_spot_settings) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings
+[**update_paddle_settings**](AccountsApi.md#update_paddle_settings) | **PATCH** /v1/accounts/{accountId}/paddle-settings | Update Paddle sales settings
 [**update_salesforce_settings**](AccountsApi.md#update_salesforce_settings) | **PATCH** /v1/accounts/{accountId}/salesforce-settings | Update Salesforce account settings
 [**update_slack_settings**](AccountsApi.md#update_slack_settings) | **PATCH** /v1/accounts/{accountId}/slack-settings | Update Slack account settings
+[**update_store_settings**](AccountsApi.md#update_store_settings) | **PATCH** /v1/accounts/{accountId}/store-settings | Update Shopify or WooCommerce store settings
 [**update_stripe_settings**](AccountsApi.md#update_stripe_settings) | **PATCH** /v1/accounts/{accountId}/stripe-settings | Update Stripe account settings
-[**verify_gohighlevel_funnel_tracking**](AccountsApi.md#verify_gohighlevel_funnel_tracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a HighLevel funnel page
+[**update_whop_settings**](AccountsApi.md#update_whop_settings) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings
+[**verify_gohighlevel_funnel_tracking**](AccountsApi.md#verify_gohighlevel_funnel_tracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a LeadConnector funnel page
 
 
 
 ## delete_account
 
-> models::DeleteAccountGroup200Response delete_account(account_id)
+> models::DeleteAccount200Response delete_account(account_id, purge)
 Disconnect account
 
-Disconnects and removes a connected account, and fires account.disconnected with disconnectionType intentional.  The account is kept for a 1h grace window. Reconnecting the same account within it restores it with the same accountId and its scheduled posts. After that it is deleted permanently.  Repeating the call for an account already disconnected returns 404, the account stays in its 1h grace window and the disconnect is not re-run.
+Disconnects and removes a connected account, and fires account.disconnected with disconnectionType intentional.  The account is kept for a 1h grace window, 7 days for a WhatsApp Business app number that Meta had already disconnected (after a phone move, for example). After that it is deleted permanently and its remaining scheduled posts are cancelled.  Reconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.  Repeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run. With `purge=true` the repeat deletes that account at once instead.  A WhatsApp Business app (coexistence) number is kept for 30 days with its synced chat history, because Meta shares a number's history only once. Connecting the same number again in the same workspace within that time, on any profile, brings the account back with its history.  The response then carries `warning` with code `whatsapp_history_retained`. Another workspace that connects the number gets a new account and never sees this history, which is deleted when the 30 days end.  Pass `purge=true` to skip the grace window and the 30 days: the account, its chat history and the rest of its data are deleted at once, and `gracePeriodEndsAt` is absent. Deleting the Zernio user also deletes everything at once.
 
 ### Parameters
 
@@ -55,10 +63,11 @@ Disconnects and removes a connected account, and fires account.disconnected with
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** |  | [required] |
+**purge** | Option<**bool**> | Delete the account and all its data now, including the chat history of a WhatsApp Business app number, instead of keeping it through the grace window. Only true or false is accepted. |  |[default to false]
 
 ### Return type
 
-[**models::DeleteAccountGroup200Response**](deleteAccountGroup_200_response.md)
+[**models::DeleteAccount200Response**](deleteAccount_200_response.md)
 
 ### Authorization
 
@@ -107,7 +116,7 @@ Name | Type | Description  | Required | Notes
 > models::GetAccountHealth200Response get_account_health(account_id)
 Check account health
 
-Returns detailed health info for a specific account including token status, permissions, and recommendations.  A failing or stalled analytics sync (see `analyticsSync`) raises a healthy account to at least `warning`.  An account the platform has restricted or banned is `error`, with the platform's reason in `issues` and a recommendation that says reconnecting does not lift it.  ### Facebook, Instagram and Threads  The token is also probed live. A probe Meta refuses with a dead-token error sets `tokenStatus.valid` to `false` and names Meta's code, subcode and fbtrace in `issues`.  The exception: if an analytics sync succeeded with that token in the last six hours, the token stays `valid` and `issues` reports the probe as inconclusive, since Meta answers a transient 190 to live tokens now and then.  Neither verdict disconnects the account. That happens only when a real operation fails, and `account.disconnected` is sent.  ### WhatsApp  The response also includes `platformConnection`, a live probe of the Meta link behind the channel (the same read as `GET /v1/whatsapp/number-info`).  The OAuth token can be perfectly valid while Meta refuses to serve the phone-number object (for example after a phone-side coexistence disconnect). So `tokenStatus` alone is not a liveness signal for WhatsApp.  - When the Meta link is dead, `platformConnection.status` is `disconnected` and the overall `status` is `error`. - When Meta reports that the number's inbound message webhook does not reach Zernio, or subscribing the number's WhatsApp Business Account to Zernio's webhooks failed at connect, `platformConnection.inboundWebhookSubscribed` is `false`, an entry is added to `issues`, and the overall `status` is at least `warning`. - When `platformConnection.phoneStatus` is anything other than `CONNECTED`, an entry is added to `issues` and the overall `status` is at least `warning`; `BANNED` makes it `error`. `disconnectReason` stays null, since reconnecting does not lift a Meta status. - When Meta reports `platformConnection.canSendMessage` as `BLOCKED` (for example a payment-method error on the WhatsApp Business Account), an entry is added to `issues` with Meta's own reason, the recommendation is Meta's suggested fix, and the overall `status` is at least `warning`. `LIMITED` does not change `status`. Reconnecting does not lift it.  ### LINE  The response also includes `lineWebhook`, a live read of the channel's webhook settings at LINE. It is one LINE call per request, given up after a few seconds, and skipped while the account is inactive or needs reconnecting.  If LINE rejects the channel credentials during that read, the account is flagged for reconnection and the overall `status` is `error`.  - `active: false` means Webhooks are turned off in LINE Official Account Manager, so LINE sends nothing to Zernio. An entry is added to `issues` with the fix (Settings > Response settings > Webhooks) and the overall `status` is at least `warning`. - `destination` is `other` when the channel's webhook URL points at another integration, `another_zernio_account` when the same channel is connected to another Zernio account that now receives its events, and `missing` when none is set. Each adds an entry to `issues` and makes the overall `status` at least `warning`. - Both are `null` when LINE could not be read; nothing is added to `issues` then.  ### Standalone ads connections (`googleads`, `redditads`, `microsoftads`)  A connection that cannot serve requests until a fresh OAuth repairs it adds an entry to `issues`. It also adds a recommendation to call `GET /v1/connect/{platform}/ads`, whose `authUrl` reconnects the same account.  On `redditads` this is a connection authorized before Zernio needed a Reddit permission it now uses (for example `adsconversions`). Reddit refuses those requests until the user reconnects and allows every permission on Reddit's consent screen. 
+Returns detailed health info for a specific account including token status, permissions, and recommendations.  A failing or stalled analytics sync (see `analyticsSync`) raises a healthy account to at least `warning`.  An X account whose analytics is off has `analyticsOff` with the reason. It never changes `status`: `analyticsSync` then keeps the date of the last read.  An account the platform has restricted or banned is `error`, with the platform's reason in `issues` and a recommendation that says reconnecting does not lift it.  ### Facebook, Instagram and Threads  The token is also probed live. A probe Meta refuses with a dead-token error sets `tokenStatus.valid` to `false` and names Meta's code, subcode and fbtrace in `issues`.  The exception: if an analytics sync succeeded with that token in the last six hours, the token stays `valid` and `issues` reports the probe as inconclusive, since Meta answers a transient 190 to live tokens now and then.  Neither verdict disconnects the account. That happens only when a real operation fails, and `account.disconnected` is sent.  ### WhatsApp  The response also includes `platformConnection`, a live probe of the Meta link behind the channel (the same read as `GET /v1/whatsapp/number-info`).  The OAuth token can be perfectly valid while Meta refuses to serve the phone-number object (for example after a phone-side coexistence disconnect). So `tokenStatus` alone is not a liveness signal for WhatsApp.  - When the Meta link is dead, `platformConnection.status` is `disconnected` and the overall `status` is `error`. - When Meta reports that the number's inbound message webhook does not reach Zernio, or subscribing the number's WhatsApp Business Account to Zernio's webhooks failed at connect, `platformConnection.inboundWebhookSubscribed` is `false`, an entry is added to `issues`, and the overall `status` is at least `warning`. - When the hourly check saw Meta route the number through a WhatsApp Business Account Zernio cannot access (another provider took the number), `platformConnection.movedToAnotherProvider` is `true` and `inboundWebhookSubscribed` is `false`. - When `platformConnection.movedToAnotherProvider` is `true`, the issue says the number is now connected to another provider in Meta, the recommendation is to reconnect it in Zernio, and the overall `status` is `error`. - When `platformConnection.phoneStatus` is anything other than `CONNECTED`, an entry is added to `issues` and the overall `status` is at least `warning`; `BANNED` makes it `error`. `disconnectReason` stays null, since reconnecting does not lift a Meta status. - When Meta reports `platformConnection.canSendMessage` as `BLOCKED` (for example a payment-method error on the WhatsApp Business Account), an entry is added to `issues` with Meta's own reason, the recommendation is Meta's suggested fix, and the overall `status` is at least `warning`. `LIMITED` does not change `status`. Reconnecting does not lift it. - When sends to one country keep failing with error 130497 (3 failures within 7 days, none delivered there since), an entry naming the country is added to `issues` and `status` is at least `warning`. The recommendation says how Meta lifts it. A delivered send there clears it. - `coexistenceHistorySync` reports the latest chat history request of a coexistence number. Meta shares a number's chat history only once until the number is disconnected inside the WhatsApp Business app. - When Meta refused because an earlier connection already used it (Meta error 135000, or 4 after rapid reconnects) and this account holds no imported history, `coexistenceHistorySync.status` is `already_synced` and an entry is added to `issues`. It never changes the overall `status`. - The recommendation then gives the steps that get a new import: disconnect inside the WhatsApp Business app (Settings > Account > Business Platform), then connect the number again. Removing the account in Zernio and connecting it again does not.  ### LINE  The response also includes `lineWebhook`, a live read of the channel's webhook settings at LINE. It is one LINE call per request, given up after a few seconds, and skipped while the account is inactive or needs reconnecting.  If LINE rejects the channel credentials during that read, the account is flagged for reconnection and the overall `status` is `error`.  - `active: false` means Webhooks are turned off in LINE Official Account Manager, so LINE sends nothing to Zernio. An entry is added to `issues` with the fix (Settings > Response settings > Webhooks) and the overall `status` is at least `warning`. - `destination` is `other` when the channel's webhook URL points at another integration, `another_zernio_account` when the same channel is connected to another Zernio account that now receives its events, and `missing` when none is set. Each adds an entry to `issues` and makes the overall `status` at least `warning`. - Both are `null` when LINE could not be read; nothing is added to `issues` then.  ### Standalone ads connections (`googleads`, `redditads`, `microsoftads`)  A connection that cannot serve requests until a fresh OAuth repairs it adds an entry to `issues`. It also adds a recommendation to call `GET /v1/connect/{platform}/ads`, whose `authUrl` reconnects the same account.  On `redditads` this is a connection authorized before Zernio needed a Reddit permission it now uses (for example `adsconversions`). Reddit refuses those requests until the user reconnects and allows every permission on Reddit's consent screen. 
 
 ### Parameters
 
@@ -169,7 +178,7 @@ Name | Type | Description  | Required | Notes
 > models::GetAllAccountsHealth200Response get_all_accounts_health(profile_id, platform, status)
 Check accounts health
 
-Returns health status of all connected accounts including token validity, permissions, and issues needing attention. A failing or stalled analytics sync (see `analyticsSync`) raises a healthy account to at least warning.  An account the platform has restricted or banned (for example a WhatsApp number Meta reports as BANNED) is `error`, with the platform's reason in `issues`. `needsReconnect` stays false, since reconnecting does not lift it. 
+Returns health status of all connected accounts including token validity, permissions, and issues needing attention. A failing or stalled analytics sync (see `analyticsSync`) raises a healthy account to at least warning.  An X account whose analytics is off has `analyticsOff` with the reason. It never changes `status`: `analyticsSync` then keeps the date of the last read.  An account the platform has restricted or banned (for example a WhatsApp number Meta reports as BANNED) is `error`, with the platform's reason in `issues`. `needsReconnect` stays false, since reconnecting does not lift it.  A WhatsApp number whose incoming messages stopped reaching Zernio (seen by the hourly check of the number at Meta) adds an entry to `issues` and is at least `warning`.  When Meta routes the number through a WhatsApp Business Account Zernio cannot access (another provider took it), it is `error` and the issue says to reconnect the number in Zernio. 
 
 ### Parameters
 
@@ -226,12 +235,42 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_chargebee_settings
+
+> models::GetPaddleSettings200Response get_chargebee_settings(account_id)
+Get Chargebee sales settings
+
+Read whether a connected Chargebee account's sales go to the ad platforms, and since when.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::GetPaddleSettings200Response**](getPaddleSettings_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_follower_stats
 
 > models::FollowerStatsResponse get_follower_stats(account_ids, profile_id, from_date, to_date, granularity, limit, cursor)
 Get follower stats
 
-Returns follower count history and growth metrics for connected accounts. Requires analytics add-on subscription. Follower counts are refreshed once per day.  ### Limits  - At most 25 accounts per request: up to 25 `accountIds`, or a page of accounts. More than 25 `accountIds` returns 400. - Without `accountIds`, the response is the first page of 25 accounts even when `limit` and `cursor` are omitted. Pass `pagination.nextCursor` back as `cursor` for the next one. - When that default page cuts the list, the response also carries a `warning` and the headers `X-Result-Truncated: true` and `X-Result-Limit: 25`. - At most 1 year between `fromDate` and `toDate`. A longer range is cut to the year before `toDate`: `dateRange.from` shows where the data starts and the response carries a `warning`.  The newer way to read this is `GET /v1/metrics/accounts` with `metrics=followers,followersGrowth` and the granularity you need. 
+Returns follower count history and growth metrics for connected accounts. Requires analytics access. Follower counts are refreshed once per day.  ### Limits  - At most 25 accounts per request: up to 25 `accountIds`, or a page of accounts. More than 25 `accountIds` returns 400. - Without `accountIds`, the response is the first page of 25 accounts even when `limit` and `cursor` are omitted. Pass `pagination.nextCursor` back as `cursor` for the next one. - When that default page cuts the list, the response also carries a `warning` and the headers `X-Result-Truncated: true` and `X-Result-Limit: 25`. - At most 1 year between `fromDate` and `toDate`. A longer range is cut to the year before `toDate`: `dateRange.from` shows where the data starts and the response carries a `warning`.  The newer way to read this is `GET /v1/metrics/accounts` with `metrics=followers,followersGrowth` and the granularity you need. 
 
 ### Parameters
 
@@ -265,16 +304,16 @@ Name | Type | Description  | Required | Notes
 ## get_gohighlevel_funnel_tracking
 
 > models::GohighlevelFunnelTracking get_gohighlevel_funnel_tracking(account_id)
-Get HighLevel funnel tracking
+Get LeadConnector funnel tracking
 
-Get the Zernio tag for a connected HighLevel sub-account's funnels and websites, created on the first call, and the line to paste into each funnel's tracking code (the funnel's Settings, then Head tracking code).  Each funnel and website says whether it already carries the tag, and `live` whether the tag has sent its first visit. Visits on tagged pages tie ad clicks to the leads and sales HighLevel records.
+Get the Zernio tag for a connected LeadConnector sub-account's funnels and websites, created on the first call, and the line to paste into each funnel's tracking code (the funnel's Settings, then Head tracking code).  Each funnel and website says whether it already carries the tag, and `live` whether the tag has sent its first visit. Visits on tagged pages tie ad clicks to the leads and sales LeadConnector records.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**account_id** | **String** | The HighLevel account id from `listAccounts`. | [required] |
+**account_id** | **String** | The LeadConnector account id from `listAccounts`. | [required] |
 
 ### Return type
 
@@ -295,9 +334,9 @@ Name | Type | Description  | Required | Notes
 ## get_gohighlevel_settings
 
 > models::GetGohighlevelSettings200Response get_gohighlevel_settings(account_id)
-Get HighLevel account settings
+Get LeadConnector account settings
 
-Read a connected HighLevel sub-account and what Zernio relays from it and writes back to it.
+Read a connected LeadConnector sub-account and what Zernio relays from it and writes back to it.
 
 ### Parameters
 
@@ -366,11 +405,41 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** | Instagram account ID | [required] |
 **user_id** | **String** | Instagram-scoped user id (IGSID) from a webhook payload | [required] |
-**refresh** | Option<**bool**> | Bypass the cache and re-query Meta |  |
+**refresh** | Option<**bool**> | Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live. |  |
 
 ### Return type
 
 [**models::GetInstagramFollowStatus200Response**](getInstagramFollowStatus_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_paddle_settings
+
+> models::GetPaddleSettings200Response get_paddle_settings(account_id)
+Get Paddle sales settings
+
+Read whether a connected Paddle account's sales go to the ad platforms, and since when.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::GetPaddleSettings200Response**](getPaddleSettings_200_response.md)
 
 ### Authorization
 
@@ -431,6 +500,36 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::GetSlackSettings200Response**](getSlackSettings_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_store_settings
+
+> models::GetStoreSettings200Response get_store_settings(account_id)
+Get Shopify or WooCommerce store settings
+
+Read whether a connected Shopify store's or WordPress (WooCommerce) site's orders go to the ad platforms.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::GetStoreSettings200Response**](getStoreSettings_200_response.md)
 
 ### Authorization
 
@@ -505,6 +604,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_whop_settings
+
+> models::GetPaddleSettings200Response get_whop_settings(account_id)
+Get Whop sales settings
+
+Read whether a connected Whop account's sales go to the ad platforms, and since when. The account is the Whop connection (platform `whopads`).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::GetPaddleSettings200Response**](getPaddleSettings_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## grant_business_partner
 
 > models::GrantBusinessPartner200Response grant_business_partner(account_id, grant_business_partner_request)
@@ -541,7 +670,7 @@ Name | Type | Description  | Required | Notes
 > models::AccountsListResponse list_accounts(profile_id, platform, status, search, category, sort, order, include_over_limit, exclude_hidden, platforms, ad_account_rows, include_creator_accounts, include_sandbox, include_status_counts, page, limit, cursor, profile_ids, per_profile)
 List accounts
 
-Returns connected accounts. Only includes accounts within the plan limit by default. Follower data requires analytics add-on.  ### Pagination  Server-side pagination is optional. When omitted, the dashboard gets every account, while an API key or OAuth app gets at most 500: the first cursor page, ordered by account id.  When that cap cuts the list, the response carries `warning` and `pagination.nextCursor`, plus the `X-Result-Truncated: true` and `X-Result-Limit: 500` headers. Pass `nextCursor` back as `cursor` (with `limit`) to list the rest.  - Cursor paging: send `limit` alone for the first page, then pass `pagination.nextCursor` back as `cursor` until it is null. Pages are ordered by account id, so accounts added or removed between calls never shift a page. Cannot be combined with `page`, `sort` or `perProfile`. - Offset paging: send `page` and `limit` together. Out-of-range page/limit values are rejected with 400 rather than silently clamped. 
+Returns connected accounts. Only includes accounts within the plan limit by default. Follower data requires analytics access.  ### Pagination  Server-side pagination is optional. When omitted, the dashboard gets every account, while an API key or OAuth app gets at most 500: the first cursor page, ordered by account id.  When that cap cuts the list, the response carries `warning` and `pagination.nextCursor`, plus the `X-Result-Truncated: true` and `X-Result-Limit: 500` headers. Pass `nextCursor` back as `cursor` (with `limit`) to list the rest.  - Cursor paging: send `limit` alone for the first page, then pass `pagination.nextCursor` back as `cursor` until it is null. Pages are ordered by account id, so accounts added or removed between calls never shift a page. Cannot be combined with `page`, `sort` or `perProfile`. - Offset paging: send `page` and `limit` together. Out-of-range page/limit values are rejected with 400 rather than silently clamped. 
 
 ### Parameters
 
@@ -617,16 +746,16 @@ Name | Type | Description  | Required | Notes
 ## list_gohighlevel_audience_syncs
 
 > models::GohighlevelAudienceSyncOverview list_gohighlevel_audience_syncs(account_id)
-List HighLevel tag audience syncs
+List LeadConnector tag audience syncs
 
-List the tags of a connected HighLevel sub-account that Zernio keeps as customer list audiences on Meta and Reddit ad accounts, the ad accounts a tag can sync to (`targetChoices`), and the sub-account's tags. Pass a `targetChoices` entry to `startGohighlevelAudienceSync` to start a sync.
+List the tags of a connected LeadConnector sub-account that Zernio keeps as customer list audiences on Meta and Reddit ad accounts, the ad accounts a tag can sync to (`targetChoices`), and the sub-account's tags. Pass a `targetChoices` entry to `startGohighlevelAudienceSync` to start a sync.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**account_id** | **String** | The HighLevel account id from `listAccounts`. | [required] |
+**account_id** | **String** | The LeadConnector account id from `listAccounts`. | [required] |
 
 ### Return type
 
@@ -710,7 +839,7 @@ Name | Type | Description  | Required | Notes
 > models::MoveAccountToProfile200Response move_account_to_profile(account_id, move_account_to_profile_request)
 Move account to another profile
 
-Moves a connected account to a different profile owned by the same user. The target profile must belong to the same user as the account.  For API keys restricted to specific profiles, BOTH the source account's current profile AND the target profile must be in the key's allowed set. Calls with a target profile outside the key's scope return 403. 
+Moves a connected account to a different profile of the same team (in the active workspace, when the request has one). The target profile can be any profile of that team, not only one created by the account's owner.  For API keys restricted to specific profiles, BOTH the source account's current profile AND the target profile must be in the key's allowed set. Calls with a target profile outside the key's scope return 403. 
 
 ### Parameters
 
@@ -801,16 +930,16 @@ Name | Type | Description  | Required | Notes
 ## send_gohighlevel_past_won_deals
 
 > models::SendGohighlevelPastWonDeals200Response send_gohighlevel_past_won_deals(account_id)
-Send past HighLevel won deals as conversions
+Send past LeadConnector won deals as conversions
 
-Send the opportunities a connected HighLevel sub-account won in the last 90 days through the conversion relay. Each is stored as a Purchase conversion and forwarded to the profile's ad platforms when `reportToAds` is on.  Each call sends up to 50 and skips deals Zernio already holds, so calling again goes on with the rest. `remaining` says how many are left. A deal that fails is picked again on the next call, so stop when a call sends none.  Returns `relay_off` when the conversion relay is off (`updateGohighlevelSettings`). Needs a read-write key.
+Send the opportunities a connected LeadConnector sub-account won in the last 90 days through the conversion relay. Each is stored as a Purchase conversion and forwarded to the profile's ad platforms when `reportToAds` is on.  Each call sends up to 50 and skips deals Zernio already holds, so calling again goes on with the rest. `remaining` says how many are left. A deal that fails is picked again on the next call, so stop when a call sends none.  Returns `relay_off` when the conversion relay is off (`updateGohighlevelSettings`). Needs a read-write key.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**account_id** | **String** | The HighLevel account id from `listAccounts`. | [required] |
+**account_id** | **String** | The LeadConnector account id from `listAccounts`. | [required] |
 
 ### Return type
 
@@ -831,16 +960,16 @@ Name | Type | Description  | Required | Notes
 ## start_gohighlevel_audience_sync
 
 > models::StartGohighlevelAudienceSync201Response start_gohighlevel_audience_sync(account_id, start_gohighlevel_audience_sync_request)
-Sync a HighLevel tag to ad audiences
+Sync a LeadConnector tag to ad audiences
 
-Keep every HighLevel contact with a tag as a customer list audience on one or more Meta or Reddit ad accounts of the profile. Take `targets` from `targetChoices` of `listGohighlevelAudienceSyncs`.  Zernio creates one audience per ad account and fills it within a few minutes. A contact joins or leaves as soon as the tag is added to or removed from it, and every 6 hours Zernio re-reads the tag. Emails and phones are hashed before upload.  A tag syncs once per sub-account; stop it to change its ad accounts. Needs a read-write key.
+Keep every LeadConnector contact with a tag as a customer list audience on one or more Meta or Reddit ad accounts of the profile. Take `targets` from `targetChoices` of `listGohighlevelAudienceSyncs`.  Zernio creates one audience per ad account and fills it within a few minutes. A contact joins or leaves as soon as the tag is added to or removed from it, and every 6 hours Zernio re-reads the tag. Emails and phones are hashed before upload.  A tag syncs once per sub-account; stop it to change its ad accounts. Needs a read-write key.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**account_id** | **String** | The HighLevel account id from `listAccounts`. | [required] |
+**account_id** | **String** | The LeadConnector account id from `listAccounts`. | [required] |
 **start_gohighlevel_audience_sync_request** | [**StartGohighlevelAudienceSyncRequest**](StartGohighlevelAudienceSyncRequest.md) |  | [required] |
 
 ### Return type
@@ -862,7 +991,7 @@ Name | Type | Description  | Required | Notes
 ## stop_gohighlevel_audience_sync
 
 > models::DeleteAccountGroup200Response stop_gohighlevel_audience_sync(account_id, sync_id)
-Stop a HighLevel tag audience sync
+Stop a LeadConnector tag audience sync
 
 Stop keeping a tag in sync. Its audiences stay on the ad accounts with their current members, so running ads keep their targeting; delete an audience with `deleteAdAudience`. Needs a read-write key.
 
@@ -871,7 +1000,7 @@ Stop keeping a tag in sync. Its audiences stay on the ad accounts with their cur
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**account_id** | **String** | The HighLevel account id from `listAccounts`. | [required] |
+**account_id** | **String** | The LeadConnector account id from `listAccounts`. | [required] |
 **sync_id** | **String** | The sync id from `listGohighlevelAudienceSyncs`. | [required] |
 
 ### Return type
@@ -952,12 +1081,43 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## update_chargebee_settings
+
+> models::UpdatePaddleSettings200Response update_chargebee_settings(account_id, update_chargebee_settings_request)
+Update Chargebee sales settings
+
+Turn sending a Chargebee account's sales to the ad platforms on or off. Sales are always stored and counted in campaign results; this only decides whether they are also forwarded.  Turning it on sends only sales paid from then on: one-off sales as `Purchase` and a subscription's first payment as `Subscribe`. Renewals and refunds are never sent.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** |  | [required] |
+**update_chargebee_settings_request** | [**UpdateChargebeeSettingsRequest**](UpdateChargebeeSettingsRequest.md) |  | [required] |
+
+### Return type
+
+[**models::UpdatePaddleSettings200Response**](updatePaddleSettings_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## update_gohighlevel_settings
 
 > models::UpdateGohighlevelSettings200Response update_gohighlevel_settings(account_id, update_gohighlevel_settings_request)
-Update HighLevel account settings
+Update LeadConnector account settings
 
-Turn the conversion relay, the write-back to HighLevel contacts, forwarding to the profile's ad platforms, contact sync, conversation logging, delivery marks or the ad lead sync on or off for a connected HighLevel sub-account. Send at least one field; omitted fields keep their value. Settings survive reconnecting the same sub-account.
+Turn the conversion relay, the write-back to LeadConnector contacts, forwarding to the profile's ad platforms, contact sync, conversation logging, delivery marks or the ad lead sync on or off for a connected LeadConnector sub-account. Send at least one field; omitted fields keep their value. Settings survive reconnecting the same sub-account.
 
 ### Parameters
 
@@ -1001,6 +1161,37 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::UpdateHubSpotSettings200Response**](updateHubSpotSettings_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_paddle_settings
+
+> models::UpdatePaddleSettings200Response update_paddle_settings(account_id, update_paddle_settings_request)
+Update Paddle sales settings
+
+Turn sending a Paddle account's sales to the ad platforms on or off. Sales are always stored and counted in campaign results; this only decides whether they are also forwarded.  Turning it on sends only sales paid from then on: one-off sales as `Purchase` and a subscription's first payment as `Subscribe`. Renewals and refunds are never sent.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** |  | [required] |
+**update_paddle_settings_request** | [**UpdatePaddleSettingsRequest**](UpdatePaddleSettingsRequest.md) |  | [required] |
+
+### Return type
+
+[**models::UpdatePaddleSettings200Response**](updatePaddleSettings_200_response.md)
 
 ### Authorization
 
@@ -1076,6 +1267,37 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## update_store_settings
+
+> models::UpdateStoreSettings200Response update_store_settings(account_id, update_store_settings_request)
+Update Shopify or WooCommerce store settings
+
+Turn sending a store's paid orders to the ad platforms on or off. Orders are always stored and counted in campaign results; this only decides whether they are also forwarded. Meta and TikTok get them only from a forwarding rule whose sources list the store (`shopify` or `woocommerce`).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** |  | [required] |
+**update_store_settings_request** | [**UpdateStoreSettingsRequest**](UpdateStoreSettingsRequest.md) |  | [required] |
+
+### Return type
+
+[**models::UpdateStoreSettings200Response**](updateStoreSettings_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## update_stripe_settings
 
 > models::UpdateStripeSettings200Response update_stripe_settings(account_id, update_stripe_settings_request)
@@ -1107,10 +1329,41 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## update_whop_settings
+
+> models::UpdatePaddleSettings200Response update_whop_settings(account_id, update_whop_settings_request)
+Update Whop sales settings
+
+Turn sending a Whop account's sales to the ad platforms on or off. Sales are always stored and counted in campaign results; this only decides whether they are also forwarded.  Turning it on sends only sales paid from then on: one-off sales as `Purchase` and a subscription's first payment as `Subscribe`. Renewals and refunds are never sent.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** |  | [required] |
+**update_whop_settings_request** | [**UpdateWhopSettingsRequest**](UpdateWhopSettingsRequest.md) |  | [required] |
+
+### Return type
+
+[**models::UpdatePaddleSettings200Response**](updatePaddleSettings_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## verify_gohighlevel_funnel_tracking
 
 > models::GohighlevelFunnelTracking verify_gohighlevel_funnel_tracking(account_id, verify_gohighlevel_funnel_tracking_request)
-Check the Zernio tag on a HighLevel funnel page
+Check the Zernio tag on a LeadConnector funnel page
 
 Load a live funnel or website page and report whether it carries the sub-account's Zernio tag. A page that does adds its domain to the tag's domains, so visits there are tied to the contacts who fill its forms.  Returns the same funnel tracking state as `getGohighlevelFunnelTracking`, with `verified` set. Needs a read-write key.
 
@@ -1119,7 +1372,7 @@ Load a live funnel or website page and report whether it carries the sub-account
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**account_id** | **String** | The HighLevel account id from `listAccounts`. | [required] |
+**account_id** | **String** | The LeadConnector account id from `listAccounts`. | [required] |
 **verify_gohighlevel_funnel_tracking_request** | [**VerifyGohighlevelFunnelTrackingRequest**](VerifyGohighlevelFunnelTrackingRequest.md) |  | [required] |
 
 ### Return type

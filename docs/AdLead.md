@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **ad_id** | Option<**String**> |  | [optional]
 **adset_id** | Option<**String**> |  | [optional]
 **campaign_id** | Option<**String**> | On LinkedIn, this is the LinkedIn Campaign id, which corresponds to platformAdSetId on GET /v1/ads (LinkedIn's Campaign Group is Zernio's campaign). | [optional]
+**publisher_platform** | Option<**PublisherPlatform**> | Meta leads only: where the lead was submitted, read from the platform field of Meta's lead (`fb` or `ig`). Null for other networks, for leads stored before 2026-12-03, and when Meta does not return it. (enum: facebook, instagram, ) | [optional]
 **is_organic** | Option<**bool**> |  | [optional]
 **created_time** | Option<**String**> | ISO 8601. | [optional]
 **fields** | Option<**std::collections::HashMap<String, String>**> | Question key → answer. On LinkedIn, the key is the lowercased predefinedField, else the question name, else the numeric questionId; multiple-choice values are option labels (unlike Meta, which returns the option key). | [optional]

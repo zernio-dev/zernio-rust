@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **starts_at** | Option<**String**> |  | 
 **ends_at** | Option<**String**> | No new submissions after this time; the campaign closes once every tracking window had its final read. | 
 **tracking_days** | **i32** | How long each submitted post is tracked. | 
+**tracking_from** | **TrackingFrom** | Where each post's `trackingDays` start: `submission` (the default) or `publish`, when the post went live. (enum: submission, publish) | 
 **hold_days** | **i32** | Days approved earnings are held before they become payable. | 
 **max_post_age_minutes** | Option<**i32**> | A post older than this many minutes when submitted is refused. Null (the default) accepts any age. Either way, a post published before the campaign started (`startsAt`, or `activatedAt` without one) is refused. | 
 **activated_at** | Option<**String**> | When the campaign was first activated. Without `startsAt`, posts must be published after this moment. | 
@@ -33,6 +34,9 @@ Name | Type | Description | Notes
 **store_account_id** | Option<**String**> | The connected store (Shopify or WooCommerce) whose orders pay commission and whose products creators can ask as samples. Null when the campaign has neither. | 
 **sample_products** | [**Vec<models::CreatorCampaignSampleProduct>**](CreatorCampaignSampleProduct.md) | Products creators can ask a free sample of. | 
 **sample_content_due_days** | **i32** | Days after a sample is approved before a creator with no post since shows as owing content (`contentOwed`). | 
+**creator_return_origins** | **Vec<String>** | Origins (`https://brand.com`) the creator portal endpoints may send a creator back to with `returnUrl`. | 
+**hosted_join_page** | **bool** | False when you run your own creator area: our join pages then only point creators to `creatorPortalUrl`. | 
+**creator_portal_url** | Option<**String**> | Your creator area, linked from our join pages while `hostedJoinPage` is false. | 
 **created_at** | **String** |  | 
 **updated_at** | **String** |  | 
 **has_open_invite** | **bool** | True once an open invite link was created. The link itself is returned only when it is created. | 
@@ -46,6 +50,7 @@ Name | Type | Description | Notes
 **pending_participant_count** | **i32** | Creators who asked to join through the open link and wait for a decision. Not counted in `participantCount`. | 
 **draft_counts** | [**models::CampaignDraftCounts**](CampaignDraftCounts.md) |  | 
 **sample_counts** | [**models::CampaignSampleCounts**](CampaignSampleCounts.md) |  | 
+**pay_terms** | Option<[**models::CreatorCampaignPayTerms**](CreatorCampaignPayTerms.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

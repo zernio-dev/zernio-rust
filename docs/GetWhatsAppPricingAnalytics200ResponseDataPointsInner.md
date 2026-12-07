@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **pricing_type** | Option<**String**> | Set when dimensions includes PRICING_TYPE. | 
 **pricing_category** | Option<**String**> | Set when dimensions includes PRICING_CATEGORY. | 
 **volume** | Option<**i32**> | Messages delivered. | 
-**cost** | Option<**f64**> | Approximate charge, in the currency of the WABA's payment method. | 
+**cost** | Option<**f64**> | Approximate charge, in the currency given by `currency`. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

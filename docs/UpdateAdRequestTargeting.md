@@ -12,8 +12,9 @@ Name | Type | Description | Notes
 **countries** | Option<**Vec<String>**> | ISO 3166-1 alpha-2 codes. On Google this is the FULL new country set for the campaign (same contract as `locations`); on LinkedIn it replaces the campaign's geo criteria. | [optional]
 **locations** | Option<[**models::UpdateAdRequestTargetingLocations**](UpdateAdRequestTargetingLocations.md)> |  | [optional]
 **languages** | Option<**Vec<String>**> | Google only. The FULL new language set for the campaign, as Google language codes (ISO 639-1, plus variants such as `zh_CN`). An unknown code returns 400. | [optional]
-**interests** | Option<[**Vec<models::UpdateAdRequestTargetingInterestsInner>**](UpdateAdRequestTargetingInterestsInner.md)> | Interest objects from /v1/ads/interests. Each must include id and name. | [optional]
-**advantage_audience** | Option<**AdvantageAudience**> | Meta only. Omit to preserve the existing setting on update. 0 = disabled, 1 = enabled. (enum: 0, 1) | [optional]
+**interests** | Option<[**Vec<models::UpdateAdRequestTargetingInterestsInner>**](UpdateAdRequestTargetingInterestsInner.md)> | Interests from GET /v1/ads/targeting/search, as `{ id, name? }` or a bare id. Empty or null clears them. A malformed entry returns 400. | [optional]
+**behaviors** | Option<[**Vec<models::UpdateAdRequestTargetingInterestsInner>**](UpdateAdRequestTargetingInterestsInner.md)> | Behaviors from GET /v1/ads/targeting/search, as `{ id, name? }` or a bare id. Empty or null clears them. A malformed entry returns 400. | [optional]
+**advantage_audience** | Option<[**models::UpdateAdRequestTargetingAdvantageAudience**](UpdateAdRequestTargetingAdvantageAudience.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

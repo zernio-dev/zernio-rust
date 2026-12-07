@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **cost_per_conversion** | Option<**f64**> |  | [optional]
 **purchase_value** | Option<**f64**> |  | [optional]
 **roas** | Option<**f64**> |  | [optional]
-**conversions_by_type** | Option<**std::collections::HashMap<String, f64>**> | `conversions` split by what was counted (Meta action_type or Google conversion action name). | [optional]
+**conversions_by_type** | Option<**std::collections::HashMap<String, f64>**> | `conversions` split by what was counted (Meta action_type, Google conversion action name or Microsoft Ads conversion goal name). Reddit lists every standard event (`purchase`, `lead`, `sign_up`, `add_to_cart`, `add_to_wishlist`, `page_visit`, `view_content`, `search`, `custom`), each click-through plus view-through, so only the key event's entry is part of `conversions`. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

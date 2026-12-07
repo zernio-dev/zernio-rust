@@ -4,6 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**template_name** | Option<**String**> | WhatsApp template sends only. Name of the approved template that was sent. | [optional]
+**template_language** | Option<**String**> | WhatsApp template sends only. Language code of the approved template that was sent. | [optional]
+**template_header** | Option<[**models::WebhookPayloadMessageSentMetadataTemplateHeader**](WebhookPayloadMessageSentMetadataTemplateHeader.md)> |  | [optional]
+**template_footer** | Option<**String**> | WhatsApp template sends only. Footer text of the template. Absent when the template has no footer, and on bulk, broadcast and automation sends. | [optional]
+**template_buttons** | Option<[**Vec<models::WebhookPayloadMessageSentMetadataTemplateButtonsInner>**](WebhookPayloadMessageSentMetadataTemplateButtonsInner.md)> | WhatsApp template sends only. The approved buttons as the recipient saw them, with a dynamic URL filled with the value the send gave. Never carries a coupon code, OTP or flow value.  Absent when the template has no top-level buttons (carousel card buttons are not included), and on bulk, broadcast and automation sends.  | [optional]
+**unsupported** | Option<[**models::WebhookPayloadMessageSentMetadataUnsupported**](WebhookPayloadMessageSentMetadataUnsupported.md)> |  | [optional]
+**no_renderable_content** | Option<**bool**> | Instagram and Facebook Messenger only. Set when the sent message carries nothing an integrator can render: a `template` attachment with no text and no parseable content, a story reply with neither text nor attachments, or Meta's `is_unsupported` flag. Absence means not flagged, never checked and renderable. | [optional]
+**story_reply** | Option<[**models::WebhookPayloadMessageSentMetadataStoryReply**](WebhookPayloadMessageSentMetadataStoryReply.md)> |  | [optional]
 **meta_interactive** | Option<**std::collections::HashMap<String, serde_json::Value>**> | Instagram/Facebook only. The buttons, quickReplies and/or template this outgoing message carried, as sent (tracked urls included when link tracking wrapped a button). Absent when the send carried none. | [optional]
 **location** | Option<[**models::WebhookPayloadMessageSentMetadataLocation**](WebhookPayloadMessageSentMetadataLocation.md)> |  | [optional]
 **contacts** | Option<**Vec<std::collections::HashMap<String, serde_json::Value>>**> | WhatsApp only. The contact cards this message carries. The message `text` is only the emoji preview (`👤 <name>`); the cards live here.  - API sends: the `contacts` array exactly as given to the inbox send API (`name`, `phones[].phone` / `type`, `emails[]`). - Coexistence echoes of a card shared from the WhatsApp Business app: Meta's shape (`phones[].wa_id`, `vcard`).  | [optional]

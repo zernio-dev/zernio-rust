@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **platform_campaign_id** | Option<**String**> |  | [optional]
-**platform** | Option<**Platform**> |  (enum: facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit, microsoft) | [optional]
+**platform** | Option<**Platform**> |  (enum: facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit, microsoft, amazon) | [optional]
 **campaign_name** | Option<**String**> |  | [optional]
 **status** | Option<[**models::AdStatus**](AdStatus.md)> | Delivery status derived from child ad statuses. Distinct from `reviewStatus`. | [optional]
 **review_status** | Option<[**models::AdReviewStatus**](AdReviewStatus.md)> |  | [optional]
@@ -34,8 +34,10 @@ Name | Type | Description | Notes
 **roas_average_floor** | Option<**f64**> | Representative ROAS floor from the top-spending ad set. Decimal multiplier (2.0 = 2.0x). | [optional]
 **promoted_object** | Option<[**models::AdTreeCampaignPromotedObject**](AdTreeCampaignPromotedObject.md)> |  | [optional]
 **special_ad_categories** | Option<**Vec<String>**> | Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. [\"HOUSING\"]. Absent when none was declared or the campaign was created outside Zernio. | [optional]
-**earliest_ad** | Option<**String**> |  | [optional]
-**latest_ad** | Option<**String**> |  | [optional]
+**_id** | Option<**String**> | Only on a campaign with no ads (`includeEmpty`): its `platformCampaignId`. | [optional]
+**goal** | Option<**String**> | Only on a campaign with no ads (`includeEmpty`): the normalized goal of its Meta objective, when it maps to one. | [optional]
+**earliest_ad** | Option<**String**> | Creation time of the oldest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none. | [optional]
+**latest_ad** | Option<**String**> | Creation time of the newest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

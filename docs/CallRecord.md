@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **ended_at** | Option<**String**> |  | [optional]
 **transferred_at** | Option<**String**> | When the call was blind-transferred (POST /v1/voice/calls/{id}/transfer). | [optional]
 **duration_seconds** | Option<**i32**> |  | [optional]
-**end_reason** | Option<**EndReason**> |  (enum: hangup, no_answer, rejected, error) | [optional]
+**end_reason** | Option<**EndReason**> | Why the call ended. `rejected`: the other party declined or was busy. `meta_rejected`: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls. (enum: hangup, no_answer, rejected, meta_rejected, error) | [optional]
 **hangup_cause** | Option<**String**> | Raw carrier hangup cause behind endReason (e.g. normal_clearing, not_found, time_limit). The actual motive when endReason is a coarse bucket. | [optional]
 **sip_hangup_cause** | Option<**String**> | SIP response code that ended the call, when SIP-signalled (e.g. '403', '488'). The real failure reason for SIP legs. | [optional]
 **call_errors** | Option<[**Vec<models::CallRecordCallErrorsInner>**](CallRecordCallErrorsInner.md)> | Per-call failure log (dial failed, bridge failed, recording error). | [optional]

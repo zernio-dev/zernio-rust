@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **period** | Option<[**models::UsageMeteringPeriod**](UsageMeteringPeriod.md)> |  | [optional]
 **tax** | Option<[**models::UsageMeteringTax**](UsageMeteringTax.md)> |  | [optional]
 **attribution** | Option<[**models::UsageMeteringAttribution**](UsageMeteringAttribution.md)> |  | [optional]
+**incomplete** | Option<**bool**> | Check it before rebilling. Present and true when a read behind the split failed: a group's spend can then be lower than the real one (it is `unattributed` in a full breakdown, missing from a view of some profiles or accounts). Retry in a minute. | [optional]
 **scope** | Option<[**models::UsageMeteringScope**](UsageMeteringScope.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

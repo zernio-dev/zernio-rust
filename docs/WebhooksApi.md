@@ -6,6 +6,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_webhook_settings**](WebhooksApi.md#create_webhook_settings) | **POST** /v1/webhooks/settings | Create webhook
 [**delete_webhook_settings**](WebhooksApi.md#delete_webhook_settings) | **DELETE** /v1/webhooks/settings | Delete webhook
+[**get_webhook_delivery_stats**](WebhooksApi.md#get_webhook_delivery_stats) | **GET** /v1/webhooks/logs/stats | Get delivery stats per webhook
+[**get_webhook_log_facets**](WebhooksApi.md#get_webhook_log_facets) | **GET** /v1/webhooks/logs/facets | Count webhook deliveries by status and event
+[**get_webhook_log_histogram**](WebhooksApi.md#get_webhook_log_histogram) | **GET** /v1/webhooks/logs/histogram | Count webhook deliveries over time
 [**get_webhook_logs**](WebhooksApi.md#get_webhook_logs) | **GET** /v1/webhooks/logs | List webhook delivery logs
 [**get_webhook_settings**](WebhooksApi.md#get_webhook_settings) | **GET** /v1/webhooks/settings | List webhooks
 [**redeliver_webhook_event**](WebhooksApi.md#redeliver_webhook_event) | **POST** /v1/webhooks/logs/redeliver | Redeliver a webhook event
@@ -62,6 +65,101 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::UpdateYoutubeDefaultPlaylist200Response**](updateYoutubeDefaultPlaylist_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_webhook_delivery_stats
+
+> models::GetWebhookDeliveryStats200Response get_webhook_delivery_stats(days)
+Get delivery stats per webhook
+
+For each webhook subscription with deliveries in the last `days` days: how many deliveries were attempted, how many failed, and when the last one was. Use it to spot a subscription whose endpoint keeps failing.  Only the account owner or a full-access team member (and their full-access API keys) can call this. A profile-scoped or handed-over API key, or any other team member, gets 403. In a workspace, only the workspace's webhooks are listed. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**days** | Option<**i32**> | Number of days to look back |  |[default to 7]
+
+### Return type
+
+[**models::GetWebhookDeliveryStats200Response**](getWebhookDeliveryStats_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_webhook_log_facets
+
+> models::GetWebhookLogFacets200Response get_webhook_log_facets(webhook_id, days)
+Count webhook deliveries by status and event
+
+Counts the recorded webhook deliveries of the last `days` days per delivery status and per event type, plus the average and 95th-percentile response time of your endpoints. Pass `webhookId` to count one subscription's deliveries.  The counts ignore the `status` and `event` filters of `GET /v1/webhooks/logs`, so they stay the same while you narrow the list with them.  Only the account owner or a full-access team member (and their full-access API keys) can call this. A profile-scoped or handed-over API key, or any other team member, gets 403. In a workspace, only the workspace's webhooks are counted; a `webhookId` outside the workspace counts nothing. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_id** | Option<**String**> | Filter by webhook configuration ID |  |
+**days** | Option<**i32**> | Number of days to look back |  |[default to 7]
+
+### Return type
+
+[**models::GetWebhookLogFacets200Response**](getWebhookLogFacets_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_webhook_log_histogram
+
+> models::GetWebhookLogHistogram200Response get_webhook_log_histogram(status, event, webhook_id, days, bucket_seconds)
+Count webhook deliveries over time
+
+Recorded webhook deliveries of the last `days` days in time buckets of `bucketSeconds`, oldest first, with how many failed. Buckets with no deliveries are included with zero counts.  Only the account owner or a full-access team member (and their full-access API keys) can call this. A profile-scoped or handed-over API key, or any other team member, gets 403. In a workspace, only the workspace's webhooks are counted. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**status** | Option<**String**> | Filter by delivery outcome |  |
+**event** | Option<**String**> | Filter by event type (e.g. post.published) |  |
+**webhook_id** | Option<**String**> | Filter by webhook configuration ID |  |
+**days** | Option<**i32**> | Number of days to look back |  |[default to 7]
+**bucket_seconds** | Option<**i32**> | Bucket width in seconds (60 to 86400; 3600 is hourly, 86400 daily) |  |[default to 3600]
+
+### Return type
+
+[**models::GetWebhookLogHistogram200Response**](getWebhookLogHistogram_200_response.md)
 
 ### Authorization
 

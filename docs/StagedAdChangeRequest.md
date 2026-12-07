@@ -1,0 +1,15 @@
+# StagedAdChangeRequest
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**operation** | **Operation** | The operationId of the staged write. Every write in this list accepts `stage: true` in its body, or `?stage=true` when it has no body. (enum: addAccountCallAssets, addAccountCallouts, addAccountSitelinks, addAccountStructuredSnippets, addAdKeywords, applyGoogleRecommendations, archiveLeadForm, assignAdAccountUser, assignPageUser, attachAdGroupAssets, attachAdLabel, attachCampaignAssets, boostPost, bulkUpdateAdCampaignStatus, createAdAudience, createAdCreative, createAdLabel, createAdNegativeKeywordList, createBidStrategy, createCallAd, createConversionAction, createCtwaAd, createCustomConversionGoal, createGoogleAssetGroup, createHighDemandPeriod, createLeadForm, createMessagingAd, createSharedBudget, createValueRuleSet, deleteAd, deleteAdAudience, deleteAdCampaign, deleteAdCreative, deleteAdNegativeKeywordList, deleteAdSet, deleteAdVideo, deleteValueRuleSet, detachAdLabel, dismissGoogleRecommendations, duplicateAd, duplicateAdCampaign, duplicateAdSet, editAdNegativeKeywordListKeywords, editCampaignNegativeKeywordLists, editCampaignNegativeKeywords, editGoogleAssetGroupAssets, inviteAdAccountToManager, inviteAdAccountUser, removeAccountCallAsset, removeAccountCallout, removeAccountSitelink, removeAccountStructuredSnippet, removeAdAccountUser, removeAdGroupAssets, removeAdKeyword, removeAdLabel, removeCampaignAssets, removeCustomConversionGoal, removeGoogleAssetGroup, removePageUser, replaceAdAudienceCompanies, replaceAdNegativeKeywordListKeywords, replaceCampaignNegativeKeywordLists, replaceCampaignNegativeKeywords, replaceGoogleListingGroupFilters, revokeAdAccountUserInvitation, setPartnershipAdPermission, setUpAdAccountBilling, updateAccountCallAssets, updateAccountCallouts, updateAccountSitelinks, updateAccountStructuredSnippets, updateAdAccount, updateAdAccountManagerLink, updateAdAudience, updateAdConversionGoals, updateAdCreative, updateAdGroupAssets, updateAdKeyword, updateAdLabel, updateAdNegativeKeywordList, updateAdTrackingTags, updateBidStrategy, updateCampaignAdSchedule, updateCampaignAssets, updateCampaignConversionGoals, updateConversionAction, updateCustomConversionGoal, updateGoogleAssetGroup, updateValueRuleSet, withdrawAdAccountUserInvitationApproval) | 
+**method** | **Method** |  (enum: POST, PUT, PATCH, DELETE) | 
+**path** | **String** | The path of the write, for example /v1/ads/keywords. | 
+**params** | Option<**std::collections::HashMap<String, String>**> | The path values of the staged request, by the names in `path`. | [optional]
+**query** | Option<[**std::collections::HashMap<String, models::StagedAdChangeRequestQueryValue>**](StagedAdChangeRequestQueryValue.md)> | The query values of the staged request, without `stage`. A key that was sent more than once holds every value, in the order sent. | [optional]
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

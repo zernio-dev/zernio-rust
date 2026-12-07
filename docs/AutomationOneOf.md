@@ -20,6 +20,9 @@ Name | Type | Description | Notes
 **created_at** | **String** |  | 
 **updated_at** | **String** |  | 
 **template** | Option<[**models::AutomationRecordTemplate**](AutomationRecordTemplate.md)> |  | [optional]
+**graph** | Option<[**models::AutomationGraph**](AutomationGraph.md)> |  | [optional]
+**timezone** | Option<**String**> | The IANA timezone `trigger.times` and `trigger.quietHours` run in. `UTC` when the ad account has no stored timezone. Null when the trigger has neither (an interval alone). | 
+**timezone_source** | Option<**TimezoneSource**> | `ad_account` when `timezone` is the ad account's own timezone, `default_utc` when the ad account has none stored so the schedule runs in UTC. Null with a null `timezone`. (enum: ad_account, default_utc, ) | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

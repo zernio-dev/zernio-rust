@@ -4,12 +4,14 @@ All URIs are relative to *https://zernio.com/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**block_facebook_user**](AccountSettingsApi.md#block_facebook_user) | **POST** /v1/accounts/{accountId}/facebook-blocked-users | Block a person on a Facebook Page
 [**delete_instagram_ice_breakers**](AccountSettingsApi.md#delete_instagram_ice_breakers) | **DELETE** /v1/accounts/{accountId}/instagram-ice-breakers | Delete IG ice breakers
 [**delete_messenger_get_started**](AccountSettingsApi.md#delete_messenger_get_started) | **DELETE** /v1/accounts/{accountId}/messenger-get-started | Delete FB Get Started button
 [**delete_messenger_greeting**](AccountSettingsApi.md#delete_messenger_greeting) | **DELETE** /v1/accounts/{accountId}/messenger-greeting | Delete FB greeting text
 [**delete_messenger_ice_breakers**](AccountSettingsApi.md#delete_messenger_ice_breakers) | **DELETE** /v1/accounts/{accountId}/messenger-ice-breakers | Delete FB ice breakers
 [**delete_messenger_menu**](AccountSettingsApi.md#delete_messenger_menu) | **DELETE** /v1/accounts/{accountId}/messenger-menu | Delete persistent menu
 [**delete_telegram_commands**](AccountSettingsApi.md#delete_telegram_commands) | **DELETE** /v1/accounts/{accountId}/telegram-commands | Delete TG bot commands
+[**get_facebook_page_images**](AccountSettingsApi.md#get_facebook_page_images) | **GET** /v1/accounts/{accountId}/facebook-page-images | Get a Facebook Page's profile picture and cover
 [**get_facebook_page_info**](AccountSettingsApi.md#get_facebook_page_info) | **GET** /v1/accounts/{accountId}/facebook-page-info | Get a Facebook Page's public info
 [**get_instagram_ice_breakers**](AccountSettingsApi.md#get_instagram_ice_breakers) | **GET** /v1/accounts/{accountId}/instagram-ice-breakers | Get IG ice breakers
 [**get_messenger_get_started**](AccountSettingsApi.md#get_messenger_get_started) | **GET** /v1/accounts/{accountId}/messenger-get-started | Get FB Get Started button
@@ -18,14 +20,49 @@ Method | HTTP request | Description
 [**get_messenger_menu**](AccountSettingsApi.md#get_messenger_menu) | **GET** /v1/accounts/{accountId}/messenger-menu | Get persistent menu
 [**get_telegram_commands**](AccountSettingsApi.md#get_telegram_commands) | **GET** /v1/accounts/{accountId}/telegram-commands | Get TG bot commands
 [**get_wechat_server_config**](AccountSettingsApi.md#get_wechat_server_config) | **GET** /v1/accounts/{accountId}/wechat-server-config | Get WeChat server config
+[**list_facebook_albums**](AccountSettingsApi.md#list_facebook_albums) | **GET** /v1/accounts/{accountId}/facebook-albums | List a Facebook Page's photo albums
+[**list_facebook_blocked_users**](AccountSettingsApi.md#list_facebook_blocked_users) | **GET** /v1/accounts/{accountId}/facebook-blocked-users | List the people blocked on a Facebook Page
 [**set_instagram_ice_breakers**](AccountSettingsApi.md#set_instagram_ice_breakers) | **PUT** /v1/accounts/{accountId}/instagram-ice-breakers | Set IG ice breakers
 [**set_messenger_get_started**](AccountSettingsApi.md#set_messenger_get_started) | **PUT** /v1/accounts/{accountId}/messenger-get-started | Set FB Get Started button
 [**set_messenger_greeting**](AccountSettingsApi.md#set_messenger_greeting) | **PUT** /v1/accounts/{accountId}/messenger-greeting | Set FB greeting text
 [**set_messenger_ice_breakers**](AccountSettingsApi.md#set_messenger_ice_breakers) | **PUT** /v1/accounts/{accountId}/messenger-ice-breakers | Set FB ice breakers
 [**set_messenger_menu**](AccountSettingsApi.md#set_messenger_menu) | **PUT** /v1/accounts/{accountId}/messenger-menu | Set persistent menu
 [**set_telegram_commands**](AccountSettingsApi.md#set_telegram_commands) | **PUT** /v1/accounts/{accountId}/telegram-commands | Set TG bot commands
+[**unblock_facebook_user**](AccountSettingsApi.md#unblock_facebook_user) | **DELETE** /v1/accounts/{accountId}/facebook-blocked-users | Unblock a person on a Facebook Page
+[**update_facebook_page_images**](AccountSettingsApi.md#update_facebook_page_images) | **PATCH** /v1/accounts/{accountId}/facebook-page-images | Set a Facebook Page's profile picture or cover
 [**update_facebook_page_info**](AccountSettingsApi.md#update_facebook_page_info) | **PATCH** /v1/accounts/{accountId}/facebook-page-info | Update a Facebook Page's public info
 
+
+
+## block_facebook_user
+
+> models::BlockFacebookUser200Response block_facebook_user(account_id, facebook_blocked_user_ref)
+Block a person on a Facebook Page
+
+Blocks one person on the Page selected on a `facebook` account. Send `psid` for a Messenger contact (the participant id of a Facebook inbox conversation) or `userId` for a page-scoped user id or a Page id, never both.  `blocked` is Meta's answer for the id. Meta refuses to block someone again too soon after unblocking them, and caps how many people a Page can block: both come back as `platform_api_error`. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ID of a connected Facebook account. | [required] |
+**facebook_blocked_user_ref** | [**FacebookBlockedUserRef**](FacebookBlockedUserRef.md) |  | [required] |
+
+### Return type
+
+[**models::BlockFacebookUser200Response**](blockFacebookUser_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## delete_instagram_ice_breakers
@@ -195,6 +232,36 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
  (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_facebook_page_images
+
+> models::FacebookPageImages get_facebook_page_images(account_id)
+Get a Facebook Page's profile picture and cover
+
+Returns the profile picture and cover photo of the Page selected on a `facebook` account, as Meta returns them from the Page node. Image URLs are temporary Facebook CDN links. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ID of a connected Facebook account. | [required] |
+
+### Return type
+
+[**models::FacebookPageImages**](FacebookPageImages.md)
 
 ### Authorization
 
@@ -448,6 +515,70 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## list_facebook_albums
+
+> models::ListFacebookAlbums200Response list_facebook_albums(account_id, limit, cursor)
+List a Facebook Page's photo albums
+
+Returns the photo albums of the Page selected on a `facebook` account, as Meta returns them from the Page's `albums` edge.  Cursor-paginated: pass `nextCursor` from the previous response as `cursor` to read the next page. `nextCursor` is null when there are no more pages. Meta does not say whether a page is the last one, so the final page can come back empty with `nextCursor` null. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ID of a connected Facebook account. | [required] |
+**limit** | Option<**i32**> | Page size. |  |[default to 25]
+**cursor** | Option<**String**> | The `nextCursor` of the previous page. |  |
+
+### Return type
+
+[**models::ListFacebookAlbums200Response**](listFacebookAlbums_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_facebook_blocked_users
+
+> models::ListFacebookBlockedUsers200Response list_facebook_blocked_users(account_id, limit, cursor)
+List the people blocked on a Facebook Page
+
+Returns the people blocked on the Page selected on a `facebook` account, as Meta returns them from the Page's `blocked` edge.  Cursor-paginated: pass `nextCursor` from the previous response as `cursor` to read the next page. `nextCursor` is null when there are no more pages. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ID of a connected Facebook account. | [required] |
+**limit** | Option<**i32**> | Page size. |  |[default to 25]
+**cursor** | Option<**String**> | The `nextCursor` of the previous page. |  |
+
+### Return type
+
+[**models::ListFacebookBlockedUsers200Response**](listFacebookBlockedUsers_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## set_instagram_ice_breakers
 
 > set_instagram_ice_breakers(account_id, set_instagram_ice_breakers_request)
@@ -621,6 +752,69 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
  (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## unblock_facebook_user
+
+> models::UnblockFacebookUser200Response unblock_facebook_user(account_id, psid, user_id)
+Unblock a person on a Facebook Page
+
+Unblocks one person on the Page selected on a `facebook` account. Pass `psid` for a Messenger contact or `userId` for a page-scoped user id or a Page id, never both. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ID of a connected Facebook account. | [required] |
+**psid** | Option<**String**> | Page-scoped id of a Messenger contact. Set this or `userId`. |  |
+**user_id** | Option<**String**> | A page-scoped Facebook user id or a Page id. Set this or `psid`. |  |
+
+### Return type
+
+[**models::UnblockFacebookUser200Response**](unblockFacebookUser_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_facebook_page_images
+
+> models::FacebookPageImages update_facebook_page_images(account_id, update_facebook_page_images_request)
+Set a Facebook Page's profile picture or cover
+
+Sets the profile picture, the cover photo, or both, of the Page selected on a `facebook` account from public image URLs that Meta downloads. The cover is uploaded as an unpublished Page photo, then set as the cover.  Returns the images read back from Meta. The picture is set first, so a refused cover leaves the new picture in place. Meta refusals come back as `platform_api_error`. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | **String** | The ID of a connected Facebook account. | [required] |
+**update_facebook_page_images_request** | [**UpdateFacebookPageImagesRequest**](UpdateFacebookPageImagesRequest.md) |  | [required] |
+
+### Return type
+
+[**models::FacebookPageImages**](FacebookPageImages.md)
 
 ### Authorization
 

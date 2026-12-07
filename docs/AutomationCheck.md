@@ -5,6 +5,7 @@
 | Name | Description |
 |---- | -----|
 | AdRuleAutomationCheck | One check, shaped by the automation&#39;s kind. |
+| CommentAutomationCheck | One check, shaped by the automation&#39;s kind. |
 | EventAutomationCheck | One check, shaped by the automation&#39;s kind. |
 | ScheduledAutomationCheck | One check, shaped by the automation&#39;s kind. |
 

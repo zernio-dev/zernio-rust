@@ -14,8 +14,9 @@ Name | Type | Description | Notes
 **lifetime_budget** | Option<**f64**> | Lifetime budget in whole units of `currency` (Meta `lifetime_budget`; TikTok `budget` under BUDGET_MODE_TOTAL). | [optional]
 **budget_mode** | Option<**String**> | TikTok only: `budget_mode` as TikTok reports it (BUDGET_MODE_DAY, BUDGET_MODE_DYNAMIC_DAILY_BUDGET, BUDGET_MODE_TOTAL, BUDGET_MODE_INFINITE). | [optional]
 **budget_remaining** | Option<**f64**> | Meta `budget_remaining` in whole units of `currency`. Null when the campaign has no budget of its own, and always on TikTok. | [optional]
-**spend_cap** | Option<**f64**> | Campaign spending limit (Meta `spend_cap`) in whole units of `currency`. Null when none is set, and always on TikTok. | [optional]
-**bid_strategy** | Option<**String**> | Meta `bid_strategy`, set on campaigns with a campaign budget. Null on TikTok. | [optional]
+**spend_cap** | Option<**f64**> | Campaign spending limit in whole units of `currency` (Meta `spend_cap`; Pinterest's spend cap on a campaign without campaign budget optimization). Null when none is set, and always on TikTok. | [optional]
+**bid_strategy** | Option<**String**> | Meta `bid_strategy`, set on campaigns with a campaign budget. Null on TikTok and Pinterest. | [optional]
+**schedule** | Option<[**models::GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule**](GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

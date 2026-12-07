@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **name** | Option<**String**> |  | [optional]
 **email** | Option<**String**> | Only returned to a dashboard session. Omitted for API keys. | [optional]
 **image** | Option<**String**> |  | [optional]
-**role** | Option<**String**> | One of owner, admin, billing_admin, member or viewer. Always owner when isRoot is true. | [optional]
+**role** | Option<**String**> | One of owner, admin, billing_admin, member, viewer or approver. Always owner when isRoot is true. | [optional]
 **is_root** | Option<**bool**> | True when the user owns the account, false when they were invited to it. | [optional]
 **invited_by** | Option<**String**> | Id of the user who invited this user. Null when isRoot is true. | [optional]
 **invited_to_profile** | Option<**String**> | Only present when isRoot is false. | [optional]
