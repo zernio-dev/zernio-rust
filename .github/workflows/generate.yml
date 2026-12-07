@@ -47,6 +47,15 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
+      - name: Add swap for the generated crate
+        run: |
+          sudo swapoff -a
+          sudo fallocate -l 16G /mnt/rust-swapfile
+          sudo chmod 600 /mnt/rust-swapfile
+          sudo mkswap /mnt/rust-swapfile
+          sudo swapon /mnt/rust-swapfile
+          free -h
+
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
