@@ -1,3 +1,5 @@
+#![cfg(feature = "v2")]
+
 use std::collections::HashSet;
 
 use zernio::v2::apis::accounts_api::{list_accounts, ListAccountsParams};

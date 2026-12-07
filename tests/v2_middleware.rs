@@ -1,3 +1,5 @@
+#![cfg(feature = "v2")]
+
 mod v2_support;
 
 use v2_support::{CannedResponse, MockServer};

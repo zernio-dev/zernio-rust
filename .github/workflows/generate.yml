@@ -160,7 +160,7 @@ jobs:
         env:
           OPENAPI_GENERATOR_JAR: ${{ runner.temp }}/openapi-generator-cli-7.23.0.jar
         run: |
-          if ! (scripts/generate-v2.sh "$RUNNER_TEMP/openapi-v2.sdk.json" && cargo fmt && cargo build && cargo test --lib v2::); then
+          if ! (scripts/generate-v2.sh "$RUNNER_TEMP/openapi-v2.sdk.json" && cargo fmt && cargo build --no-default-features --features rustls,v2 && cargo test --no-default-features --features rustls,v2); then
             echo "::warning::v2 generation, build or tests failed, keeping the committed src/v2 code"
             git checkout -- src/v2
             git clean -fdq src/v2

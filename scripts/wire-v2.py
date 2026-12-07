@@ -13,6 +13,10 @@ V2_DEPENDENCIES = {
     "serde_with": '{ version = "^3.8", default-features = false, features = ["base64", "std", "macros"] }',
     "serde_repr": '"^0.1"',
 }
+MODULE_FEATURES = {
+    "v1": "[]",
+    "v2": "[]",
+}
 V2_DEV_DEPENDENCIES = {
     "tokio": '{ version = "^1.46.0", features = ["macros", "rt-multi-thread", "net", "io-util"] }',
 }
@@ -35,19 +39,42 @@ def add_table_entries(manifest, table, entries):
     return manifest[:start] + section + manifest[end:]
 
 
+def add_default_feature(manifest, feature):
+    match = re.search(r"^default = \[(.*)\]$", manifest, flags=re.MULTILINE)
+    if not match:
+        sys.exit("Cargo.toml has no default feature list")
+    features = [item.strip() for item in match.group(1).split(",") if item.strip()]
+    if f'"{feature}"' not in features:
+        features.append(f'"{feature}"')
+    return manifest[: match.start()] + f"default = [{', '.join(features)}]" + manifest[match.end() :]
+
+
 def wire_manifest():
     path = root / "Cargo.toml"
     manifest = path.read_text()
     manifest = add_table_entries(manifest, "dependencies", V2_DEPENDENCIES)
+    manifest = add_table_entries(manifest, "features", MODULE_FEATURES)
+    manifest = add_default_feature(manifest, "v1")
     manifest = add_table_entries(manifest, "dev-dependencies", V2_DEV_DEPENDENCIES)
     path.write_text(manifest)
+
+
+def gate_module(source, module, feature):
+    gated = f'#[cfg(feature = "{feature}")]\npub mod {module};'
+    if gated in source:
+        return source
+    if re.search(rf"^pub mod {module};$", source, flags=re.MULTILINE):
+        return re.sub(rf"^pub mod {module};$", gated, source, count=1, flags=re.MULTILINE)
+    return source.rstrip("\n") + "\n" + gated + "\n"
 
 
 def wire_lib():
     path = root / "src" / "lib.rs"
     source = path.read_text()
-    if not re.search(r"^pub mod v2;$", source, flags=re.MULTILINE):
-        path.write_text(source.rstrip("\n") + "\npub mod v2;\n")
+    source = gate_module(source, "apis", "v1")
+    source = gate_module(source, "models", "v1")
+    source = gate_module(source, "v2", "v2")
+    path.write_text(source)
 
 
 def wire_readme():

@@ -50,6 +50,17 @@ zernio = "*"
 
 The crate also ships a client for the Zernio API v2 as the `zernio::v2` module, generated from https://zernio.com/openapi-v2.sdk.json. The v1 client above is unchanged.
 
+### Install
+
+The v1 client is the default feature `v1`; v2 is the feature `v2`. Each is a large amount of generated code, so enable only the one you use:
+
+```toml
+[dependencies]
+zernio = { version = "0.1", default-features = false, features = ["rustls", "v2"] }
+```
+
+Use `features = ["v2"]` without `default-features = false` to get v1 and v2 together.
+
 ### Create the v2 client
 
 ```rust

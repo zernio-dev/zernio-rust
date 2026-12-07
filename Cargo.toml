@@ -23,9 +23,11 @@ anyhow = "^1.0"
 http = "^1.0"
 
 [features]
-default = ["rustls"]
+default = ["rustls", "v1"]
 native-tls = ["reqwest/native-tls"]
 rustls = ["reqwest/rustls"]
+v1 = []
+v2 = []
 
 [dev-dependencies]
 tokio = { version = "^1.46.0", features = ["macros", "rt-multi-thread", "net", "io-util"] }
