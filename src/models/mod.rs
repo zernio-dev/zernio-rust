@@ -6208,6 +6208,8 @@ pub mod owned_phone_number_profile_id;
 pub use self::owned_phone_number_profile_id::OwnedPhoneNumberProfileId;
 pub mod owned_phone_number_profile_id_one_of;
 pub use self::owned_phone_number_profile_id_one_of::OwnedPhoneNumberProfileIdOneOf;
+pub mod owned_phone_number_sms_inbound_while_off;
+pub use self::owned_phone_number_sms_inbound_while_off::OwnedPhoneNumberSmsInboundWhileOff;
 pub mod pagination;
 pub use self::pagination::Pagination;
 pub mod pause_workflow_200_response;

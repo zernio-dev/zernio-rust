@@ -83,14 +83,14 @@ Name | Type | Description  | Required | Notes
 > models::DeleteAccountGroup200Response delete_ad_audience(audience_id, stage)
 Delete custom audience
 
-Removes a custom audience from its ad platform (archiving it where the platform does not delete).  Removes the audience on its ad platform, then deletes the Zernio record.  ### By platform  - Deleted: Meta, Google, TikTok, LinkedIn list and engagement segments, X, Reddit, Snapchat and Microsoft Ads. - Archived (how those platforms remove them): Pinterest audiences and LinkedIn `website_retargeting` segments. - Local only: `saved_targeting` audiences exist only on Zernio, so only the local record is removed.  Google Ads does not allow removing lookalike lists through its API, so those return 422 `FEATURE_NOT_AVAILABLE`.  ### Failures and retries  If the platform refuses, the error is returned and the Zernio record is kept, so a retry is safe. An audience the platform no longer has counts as removed. 
+Removes a custom audience from its ad platform (archiving it where the platform does not delete).  Removes the audience on its ad platform, then deletes the Zernio record.  ### By platform  - Deleted: Meta, Google, TikTok, LinkedIn list and engagement segments, X, Reddit, Snapchat and Microsoft Ads. - Archived (how those platforms remove them): Pinterest audiences and LinkedIn `website_retargeting` segments. - Local only: `saved_targeting` audiences exist only on Zernio, so only the local record is removed.  Google Ads does not allow removing lookalike lists through its API, so those return 422 `FEATURE_NOT_AVAILABLE`. A list Google keeps read-only (a Google system list, or a list another account shares with this one) returns the same 422.  A Google list made in Google Ads is deleted the same way: list its ad account (GET /v1/ads/audiences) and send its `id` or its Google list id.  With `stage: true`, the staged change shows the audience's live name, so the person who confirms sees which list goes.  ### Failures and retries  If the platform refuses, the error is returned and the Zernio record is kept, so a retry is safe. An audience the platform no longer has counts as removed. 
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**audience_id** | **String** |  | [required] |
+**audience_id** | **String** | The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account. | [required] |
 **stage** | Option<**bool**> | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. |  |
 
 ### Return type
@@ -114,14 +114,14 @@ Name | Type | Description  | Required | Notes
 > models::GetAdAudience200Response get_ad_audience(audience_id)
 Get audience details
 
-Shows a custom audience's details, including its latest data from the ad platform when available.  Returns the local audience record and fresh data from Meta (if available). 
+Shows a custom audience's details, including its latest data from the ad platform when available.  Returns the Zernio audience record and fresh data from the ad platform where Zernio reads it (Meta, Google Ads, Microsoft Ads and Snapchat). 
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**audience_id** | **String** | The Zernio audience id (the id field of GET /v1/ads/audiences), not the platform segment id. | [required] |
+**audience_id** | **String** | The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account. | [required] |
 
 ### Return type
 
@@ -176,7 +176,7 @@ Name | Type | Description  | Required | Notes
 > models::ListAdAudiences200Response list_ad_audiences(account_id, ad_account_id, platform, r#type)
 List custom audiences
 
-Lists the custom audiences in an ad account so you can reuse them for targeting.  Supports Meta, Google, TikTok, Pinterest, LinkedIn, X, Reddit, Snapchat and Microsoft Ads.  On Reddit, `size` is the lower bound of Reddit's matched-users range, and `status` is `too_small` while the list has matched fewer than 1,000 people. 
+Lists the custom audiences in an ad account so you can reuse them for targeting.  Supports Meta, Google, TikTok, Pinterest, LinkedIn, X, Reddit, Snapchat and Microsoft Ads.  On Reddit, `size` is the lower bound of Reddit's matched-users range, and `status` is `too_small` while the list has matched fewer than 1,000 people.  On Google Ads, every user list the account can change has an `id`, also a list made in Google Ads. The first listing stores it in Zernio, so GET, PUT and DELETE /v1/ads/audiences/{audienceId} take it.  `platformAudienceId` is the Google list id, the id campaign targeting takes (`audienceInclude`, `audienceExclude`), and those routes take it too.  A list Google keeps read-only (a Google system list, or a list another account shares with this one) has `id: null`.  The exception is a list Zernio stored under another ad account of the same connection (made under a manager and shared into this customer): it has that row's `id`, and a write through it changes the list in the ad account that owns it. 
 
 ### Parameters
 
@@ -304,14 +304,14 @@ Name | Type | Description  | Required | Notes
 > models::CreateAdAudience201Response update_ad_audience(audience_id, update_ad_audience_request)
 Update an audience
 
-Renames or redescribes an audience, or replaces a saved targeting audience's rules; platform audience rules cannot change.  ### `saved_targeting` audiences  They accept `name`, `description`, and `spec`. `spec` is a full replacement (no merge), Zernio-only, with no platform call.  Ads already created from a saved_targeting audience are unaffected: they snapshot the targeting at creation.  ### Platform audiences (uploaded/website/lookalike)  - They accept `name` and `description` only, updated on the platform first and then mirrored locally. - Their rules are immutable, so `spec` returns 400 for them. - Platform audience updates are Meta-only for now (other platforms return 501). 
+Renames or redescribes an audience, or replaces a saved targeting audience's rules; platform audience rules cannot change.  ### `saved_targeting` audiences  They accept `name`, `description`, and `spec`. `spec` is a full replacement (no merge), Zernio-only, with no platform call.  Ads already created from a saved_targeting audience are unaffected: they snapshot the targeting at creation.  ### Platform audiences (uploaded/website/lookalike)  - They accept `name` and `description` only, updated on the platform first and then mirrored locally. - Their rules are immutable, so `spec` returns 400 for them. - Meta and Google Ads update them; other platforms return 501.  ### Google Ads user lists  - A list made in Google Ads is updated the same way: list its ad account (GET /v1/ads/audiences) and send its `id` or its Google list id. - A name another list of the account already uses returns 400 on `name`. - A list Google keeps read-only (a Google system list, a list another account shares with this one, a lookalike list) returns 422 `feature_not_available`.  With `stage: true`, the staged change shows the audience's live name and description as the values the update replaces. 
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**audience_id** | **String** |  | [required] |
+**audience_id** | **String** | The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account. | [required] |
 **update_ad_audience_request** | [**UpdateAdAudienceRequest**](UpdateAdAudienceRequest.md) |  | [required] |
 
 ### Return type

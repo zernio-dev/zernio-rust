@@ -33,7 +33,7 @@ Name | Type | Description | Notes
 **bid_amount** | Option<**f64**> | Representative bid from the top-spending ad set (whole currency units). Meta: populated when bidStrategy is LOWEST_COST_WITH_BID_CAP or COST_CAP. LinkedIn: the campaign unitCost, ungated, where 0 is a real delivery-stopping value. | [optional]
 **roas_average_floor** | Option<**f64**> | Representative ROAS floor from the top-spending ad set. Decimal multiplier (2.0 = 2.0x). | [optional]
 **promoted_object** | Option<[**models::AdTreeCampaignPromotedObject**](AdTreeCampaignPromotedObject.md)> |  | [optional]
-**special_ad_categories** | Option<**Vec<String>**> | Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. [\"HOUSING\"]. Absent when none was declared or the campaign was created outside Zernio. | [optional]
+**special_ad_categories** | Option<**Vec<String>**> | Meta only: the special ad categories the campaign declares, e.g. [\"HOUSING\"], as the sync last read them from Meta (for campaigns created anywhere), or from the ad that created it before the first sync. Absent when none is declared. | [optional]
 **_id** | Option<**String**> | Only on a campaign with no ads (`includeEmpty`): its `platformCampaignId`. | [optional]
 **goal** | Option<**String**> | Only on a campaign with no ads (`includeEmpty`): the normalized goal of its Meta objective, when it maps to one. | [optional]
 **earliest_ad** | Option<**String**> | Creation time of the oldest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none. | [optional]
