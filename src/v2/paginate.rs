@@ -67,11 +67,11 @@ mod tests {
     use super::*;
     use std::cell::RefCell;
 
-    fn page(items: &[u32], next_cursor: Option<&str>, has_more: bool) -> CursorPage<u32> {
+    fn page(items: &[u32], next_cursor: Option<&str>) -> CursorPage<u32> {
         CursorPage {
             items: items.to_vec(),
             next_cursor: next_cursor.map(str::to_owned),
-            has_more,
+            has_more: next_cursor.is_some(),
         }
     }
 
@@ -82,9 +82,9 @@ mod tests {
             requested.borrow_mut().push(cursor.clone());
             async move {
                 Ok::<_, String>(match cursor.as_deref() {
-                    None => page(&[1, 2], Some("c1"), true),
-                    Some("c1") => page(&[3, 4], Some("c2"), true),
-                    _ => page(&[5], None, false),
+                    None => page(&[1, 2], Some("c1")),
+                    Some("c1") => page(&[3, 4], Some("c2")),
+                    _ => page(&[5], None),
                 })
             }
         });
@@ -100,7 +100,7 @@ mod tests {
         let calls = RefCell::new(0);
         let walk = CursorWalk::new(|_cursor: Option<String>| {
             *calls.borrow_mut() += 1;
-            async { Ok::<_, String>(page(&[1], Some("same"), true)) }
+            async { Ok::<_, String>(page(&[1], Some("same"))) }
         });
         assert_eq!(walk.collect_all().await.unwrap(), vec![1, 1]);
         assert_eq!(*calls.borrow(), 2);

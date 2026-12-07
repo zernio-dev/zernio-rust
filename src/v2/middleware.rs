@@ -2,7 +2,7 @@ use reqwest::header::{HeaderName, HeaderValue};
 use reqwest::{Request, Response};
 use reqwest_middleware::{Middleware, Next};
 
-use super::error::ZernioV2Error;
+use super::error::{ResponseParts, ZernioV2Error};
 use super::operations::find_operation;
 
 const IDEMPOTENCY_KEY: HeaderName = HeaderName::from_static("idempotency-key");
@@ -62,5 +62,9 @@ async fn error_from_response(response: Response) -> ZernioV2Error {
     let status = response.status();
     let headers = response.headers().clone();
     let body = response.bytes().await.unwrap_or_default();
-    ZernioV2Error::from_response_parts(status, &headers, &body)
+    ZernioV2Error::from_response_parts(ResponseParts {
+        status,
+        headers: &headers,
+        body: &body,
+    })
 }

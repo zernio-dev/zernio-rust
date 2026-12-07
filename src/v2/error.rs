@@ -51,8 +51,25 @@ struct EnvelopeFields {
     doc_url: Option<String>,
 }
 
+#[derive(Debug, Clone, Copy)]
+pub struct ResponseParts<'a> {
+    pub status: StatusCode,
+    pub headers: &'a HeaderMap,
+    pub body: &'a [u8],
+}
+
+struct ResponseOrigin {
+    status: StatusCode,
+    header_request_id: Option<String>,
+}
+
 impl ZernioV2Error {
-    pub fn from_response_parts(status: StatusCode, headers: &HeaderMap, body: &[u8]) -> Self {
+    pub fn from_response_parts(parts: ResponseParts<'_>) -> Self {
+        let ResponseParts {
+            status,
+            headers,
+            body,
+        } = parts;
         let header_request_id = headers
             .get("x-request-id")
             .and_then(|value| value.to_str().ok())
@@ -63,17 +80,21 @@ impl ZernioV2Error {
         let fields = raw_error
             .clone()
             .and_then(|value| serde_json::from_value::<EnvelopeFields>(value).ok());
+        let origin = ResponseOrigin {
+            status,
+            header_request_id,
+        };
         match fields {
-            Some(fields) => Self::from_envelope(status, fields, header_request_id),
-            None => Self::without_envelope(status, raw_error, header_request_id),
+            Some(fields) => Self::from_envelope(origin, fields),
+            None => Self::without_envelope(origin, raw_error),
         }
     }
 
-    fn from_envelope(
-        status: StatusCode,
-        fields: EnvelopeFields,
-        header_request_id: Option<String>,
-    ) -> Self {
+    fn from_envelope(origin: ResponseOrigin, fields: EnvelopeFields) -> Self {
+        let ResponseOrigin {
+            status,
+            header_request_id,
+        } = origin;
         ZernioV2Error {
             status: status.as_u16(),
             code: fields.code,
@@ -91,11 +112,11 @@ impl ZernioV2Error {
         }
     }
 
-    fn without_envelope(
-        status: StatusCode,
-        raw_error: Option<serde_json::Value>,
-        header_request_id: Option<String>,
-    ) -> Self {
+    fn without_envelope(origin: ResponseOrigin, raw_error: Option<serde_json::Value>) -> Self {
+        let ResponseOrigin {
+            status,
+            header_request_id,
+        } = origin;
         let message = match raw_error {
             Some(serde_json::Value::String(text)) => text,
             _ => format!(
@@ -174,11 +195,11 @@ impl ZernioV2Error {
     }
 
     fn from_generated_response<T>(response: apis::ResponseContent<T>) -> Self {
-        Self::from_response_parts(
-            response.status,
-            &HeaderMap::new(),
-            response.content.as_bytes(),
-        )
+        Self::from_response_parts(ResponseParts {
+            status: response.status,
+            headers: &HeaderMap::new(),
+            body: response.content.as_bytes(),
+        })
     }
 }
 
@@ -236,11 +257,11 @@ mod tests {
     #[test]
     fn parses_every_envelope_field() {
         let body = br#"{"error":{"code":"invalid_request","type":"invalid_request_error","message":"Unknown field","param":"notAField","issues":[{"path":"notAField","code":"unrecognized_keys","message":"Unrecognized key"}],"accepted":["limit","cursor"],"details":{"scope":"minute"},"requestId":"req_body","retryable":true,"docUrl":"https://docs.zernio.com/errors#invalid_request"}}"#;
-        let error = ZernioV2Error::from_response_parts(
-            StatusCode::BAD_REQUEST,
-            &headers_with_request_id("req_header"),
+        let error = ZernioV2Error::from_response_parts(ResponseParts {
+            status: StatusCode::BAD_REQUEST,
+            headers: &headers_with_request_id("req_header"),
             body,
-        );
+        });
         assert_eq!(error.status, 400);
         assert_eq!(error.code, "invalid_request");
         assert_eq!(error.error_type, "invalid_request_error");
@@ -263,22 +284,22 @@ mod tests {
     #[test]
     fn falls_back_to_the_request_id_header() {
         let body = br#"{"error":{"code":"not_found","type":"invalid_request_error","message":"No such post"}}"#;
-        let error = ZernioV2Error::from_response_parts(
-            StatusCode::NOT_FOUND,
-            &headers_with_request_id("req_header"),
+        let error = ZernioV2Error::from_response_parts(ResponseParts {
+            status: StatusCode::NOT_FOUND,
+            headers: &headers_with_request_id("req_header"),
             body,
-        );
+        });
         assert_eq!(error.request_id.as_deref(), Some("req_header"));
         assert!(!error.retryable);
     }
 
     #[test]
     fn a_body_without_envelope_gets_an_http_code() {
-        let error = ZernioV2Error::from_response_parts(
-            StatusCode::BAD_GATEWAY,
-            &headers_with_request_id("req_gateway"),
-            b"<html>bad gateway</html>",
-        );
+        let error = ZernioV2Error::from_response_parts(ResponseParts {
+            status: StatusCode::BAD_GATEWAY,
+            headers: &headers_with_request_id("req_gateway"),
+            body: b"<html>bad gateway</html>",
+        });
         assert_eq!(error.status, 502);
         assert_eq!(error.code, "http_502");
         assert_eq!(error.error_type, "api_error");
@@ -288,11 +309,11 @@ mod tests {
 
     #[test]
     fn a_string_error_becomes_the_message() {
-        let error = ZernioV2Error::from_response_parts(
-            StatusCode::UNAUTHORIZED,
-            &HeaderMap::new(),
-            br#"{"error":"Invalid API key"}"#,
-        );
+        let error = ZernioV2Error::from_response_parts(ResponseParts {
+            status: StatusCode::UNAUTHORIZED,
+            headers: &HeaderMap::new(),
+            body: br#"{"error":"Invalid API key"}"#,
+        });
         assert_eq!(error.code, "http_401");
         assert_eq!(error.message, "Invalid API key");
         assert_eq!(error.request_id, None);
@@ -300,11 +321,11 @@ mod tests {
 
     #[test]
     fn display_names_status_code_and_request() {
-        let error = ZernioV2Error::from_response_parts(
-            StatusCode::CONFLICT,
-            &headers_with_request_id("req_1"),
-            br#"{"error":{"code":"duplicate_content","type":"conflict_error","message":"Already posted"}}"#,
-        );
+        let error = ZernioV2Error::from_response_parts(ResponseParts {
+            status: StatusCode::CONFLICT,
+            headers: &headers_with_request_id("req_1"),
+            body: br#"{"error":{"code":"duplicate_content","type":"conflict_error","message":"Already posted"}}"#,
+        });
         assert_eq!(
             error.to_string(),
             "zernio v2: HTTP 409 duplicate_content: Already posted [request req_1]"

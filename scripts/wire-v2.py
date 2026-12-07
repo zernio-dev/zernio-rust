@@ -5,24 +5,24 @@ import sys
 root = pathlib.Path(__file__).resolve().parent.parent
 
 V2_DEPENDENCIES = {
-    "reqwest-middleware": '{ version = "^0.5", features = ["json", "multipart", "query", "form"] }',
-    "async-trait": '"^0.1"',
-    "anyhow": '"^1.0"',
-    "http": '"^1.0"',
+    "reqwest-middleware": '{ version = "^0.5", features = ["json", "multipart", "query", "form"], optional = true }',
+    "async-trait": '{ version = "^0.1", optional = true }',
+    "anyhow": '{ version = "^1.0", optional = true }',
+    "http": '{ version = "^1.0", optional = true }',
     "uuid": '{ version = "^1.8", features = ["serde", "v4"] }',
     "serde_with": '{ version = "^3.8", default-features = false, features = ["base64", "std", "macros"] }',
     "serde_repr": '"^0.1"',
 }
 MODULE_FEATURES = {
     "v1": "[]",
-    "v2": "[]",
+    "v2": '["dep:reqwest-middleware", "dep:async-trait", "dep:anyhow", "dep:http"]',
 }
 V2_DEV_DEPENDENCIES = {
     "tokio": '{ version = "^1.46.0", features = ["macros", "rt-multi-thread", "net", "io-util"] }',
 }
 
 
-def add_table_entries(manifest, table, entries):
+def add_table_entries(manifest, *, table, entries):
     header = f"[{table}]"
     if header not in manifest:
         manifest = manifest.rstrip("\n") + f"\n\n{header}\n"
@@ -52,14 +52,14 @@ def add_default_feature(manifest, feature):
 def wire_manifest():
     path = root / "Cargo.toml"
     manifest = path.read_text()
-    manifest = add_table_entries(manifest, "dependencies", V2_DEPENDENCIES)
-    manifest = add_table_entries(manifest, "features", MODULE_FEATURES)
+    manifest = add_table_entries(manifest, table="dependencies", entries=V2_DEPENDENCIES)
+    manifest = add_table_entries(manifest, table="features", entries=MODULE_FEATURES)
     manifest = add_default_feature(manifest, "v1")
-    manifest = add_table_entries(manifest, "dev-dependencies", V2_DEV_DEPENDENCIES)
+    manifest = add_table_entries(manifest, table="dev-dependencies", entries=V2_DEV_DEPENDENCIES)
     path.write_text(manifest)
 
 
-def gate_module(source, module, feature):
+def gate_module(source, *, module, feature):
     gated = f'#[cfg(feature = "{feature}")]\npub mod {module};'
     if gated in source:
         return source
@@ -71,9 +71,9 @@ def gate_module(source, module, feature):
 def wire_lib():
     path = root / "src" / "lib.rs"
     source = path.read_text()
-    source = gate_module(source, "apis", "v1")
-    source = gate_module(source, "models", "v1")
-    source = gate_module(source, "v2", "v2")
+    source = gate_module(source, module="apis", feature="v1")
+    source = gate_module(source, module="models", feature="v1")
+    source = gate_module(source, module="v2", feature="v2")
     path.write_text(source)
 
 

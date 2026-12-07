@@ -48,7 +48,7 @@ zernio = "*"
 
 ## v2
 
-The crate also ships a client for the Zernio API v2 as the `zernio::v2` module, generated from https://zernio.com/openapi-v2.sdk.json. The v1 client above is unchanged.
+The crate also ships a client for the Zernio API v2 as the `zernio::v2` module, generated from https://zernio.com/openapi-v2.sdk.json. The v1 client (`zernio::apis` and `zernio::models`) keeps its paths and stays in the default features; 0.1.0 regenerates it with openapi-generator 7.23.0, which renames or merges some of its types and moves it to reqwest 0.13.
 
 ### Install
 
@@ -59,7 +59,7 @@ The v1 client is the default feature `v1`; v2 is the feature `v2`. Each is a lar
 zernio = { version = "0.1", default-features = false, features = ["rustls", "v2"] }
 ```
 
-Use `features = ["v2"]` without `default-features = false` to get v1 and v2 together.
+Use `features = ["v2"]` without `default-features = false` to get v1 and v2 together. With `default-features = false`, add `"v1"` to keep `zernio::apis` and `zernio::models`.
 
 ### Create the v2 client
 

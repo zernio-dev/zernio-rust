@@ -42,3 +42,9 @@ jobs:
 
       - name: Run v2 tests
         run: cargo test --no-default-features --features rustls,v2
+
+      - name: Check the packaged crate size
+        run: |
+          cargo package --no-verify
+          ls -l target/package/*.crate
+          test "$(stat -c %s target/package/zernio-*.crate)" -lt 10485760

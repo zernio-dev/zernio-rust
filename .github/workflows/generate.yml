@@ -157,20 +157,16 @@ jobs:
             echo "fetched=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Download openapi-generator 7.23.0 for v2
-        if: steps.v2spec.outputs.fetched == 'true'
-        run: |
-          curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors --retry-max-time 600 --max-time 180 \
-            -o "$RUNNER_TEMP/openapi-generator-cli-7.23.0.jar" \
-            "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.23.0/openapi-generator-cli-7.23.0.jar"
-
       - name: Generate v2 SDK
         if: steps.v2spec.outputs.fetched == 'true'
         env:
           OPENAPI_GENERATOR_JAR: ${{ runner.temp }}/openapi-generator-cli-7.23.0.jar
         run: |
-          if ! (scripts/generate-v2.sh "$RUNNER_TEMP/openapi-v2.sdk.json" && cargo fmt && cargo build --no-default-features --features rustls,v2 && cargo test --no-default-features --features rustls,v2); then
-            echo "::warning::v2 generation, build or tests failed, keeping the committed src/v2 code"
+          if ! (curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors --retry-max-time 600 --max-time 180 \
+                  -o "$OPENAPI_GENERATOR_JAR" \
+                  "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.23.0/openapi-generator-cli-7.23.0.jar" \
+                && scripts/generate-v2.sh "$RUNNER_TEMP/openapi-v2.sdk.json" && cargo fmt && cargo build --no-default-features --features rustls,v2 && cargo test --no-default-features --features rustls,v2); then
+            echo "::warning::v2 jar download, generation, build or tests failed, keeping the committed src/v2 code"
             git checkout -- src/v2
             git clean -fdq src/v2
           fi

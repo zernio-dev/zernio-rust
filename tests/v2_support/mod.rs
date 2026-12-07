@@ -37,10 +37,13 @@ impl MockServer {
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let address = listener.local_addr().unwrap();
         let requests = Arc::new(Mutex::new(Vec::new()));
-        let recorded = Arc::clone(&requests);
+        let script = ServerScript {
+            response,
+            recorded: Arc::clone(&requests),
+        };
         tokio::spawn(async move {
             while let Ok((stream, _)) = listener.accept().await {
-                answer(stream, &response, &recorded).await;
+                script.answer(stream).await;
             }
         });
         MockServer {
@@ -54,31 +57,35 @@ impl MockServer {
     }
 }
 
-async fn answer(
-    mut stream: TcpStream,
-    response: &CannedResponse,
-    recorded: &Mutex<Vec<RecordedRequest>>,
-) {
-    let head = read_head(&mut stream).await;
-    let request = parse_head(&head);
-    let content_length: usize = request
-        .header("content-length")
-        .and_then(|value| value.parse().ok())
-        .unwrap_or(0);
-    let mut body = vec![0u8; content_length];
-    stream.read_exact(&mut body).await.unwrap();
-    recorded.lock().unwrap().push(request);
-    let mut reply = format!("HTTP/1.1 {}\r\n", response.status_line);
-    for (name, value) in &response.headers {
-        reply.push_str(&format!("{name}: {value}\r\n"));
+struct ServerScript {
+    response: CannedResponse,
+    recorded: Arc<Mutex<Vec<RecordedRequest>>>,
+}
+
+impl ServerScript {
+    async fn answer(&self, mut stream: TcpStream) {
+        let response = &self.response;
+        let head = read_head(&mut stream).await;
+        let request = parse_head(&head);
+        let content_length: usize = request
+            .header("content-length")
+            .and_then(|value| value.parse().ok())
+            .unwrap_or(0);
+        let mut body = vec![0u8; content_length];
+        stream.read_exact(&mut body).await.unwrap();
+        self.recorded.lock().unwrap().push(request);
+        let mut reply = format!("HTTP/1.1 {}\r\n", response.status_line);
+        for (name, value) in &response.headers {
+            reply.push_str(&format!("{name}: {value}\r\n"));
+        }
+        reply.push_str(&format!(
+            "content-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{}",
+            response.body.len(),
+            response.body
+        ));
+        stream.write_all(reply.as_bytes()).await.unwrap();
+        stream.shutdown().await.ok();
     }
-    reply.push_str(&format!(
-        "content-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{}",
-        response.body.len(),
-        response.body
-    ));
-    stream.write_all(reply.as_bytes()).await.unwrap();
-    stream.shutdown().await.ok();
 }
 
 async fn read_head(stream: &mut TcpStream) -> String {
