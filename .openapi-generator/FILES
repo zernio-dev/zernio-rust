@@ -3922,6 +3922,8 @@ docs/UpdateAdAccount200ResponseUrlTracking.md
 docs/UpdateAdAccountManagerLinkRequest.md
 docs/UpdateAdAccountRequest.md
 docs/UpdateAdAudienceRequest.md
+docs/UpdateAdAudienceRequestCombinedListRulesInner.md
+docs/UpdateAdAudienceRequestUrlContains.md
 docs/UpdateAdCampaign200Response.md
 docs/UpdateAdCampaignRequest.md
 docs/UpdateAdCampaignRequestBudget.md
@@ -8611,6 +8613,8 @@ src/models/update_ad_account_200_response_url_tracking.rs
 src/models/update_ad_account_manager_link_request.rs
 src/models/update_ad_account_request.rs
 src/models/update_ad_audience_request.rs
+src/models/update_ad_audience_request_combined_list_rules_inner.rs
+src/models/update_ad_audience_request_url_contains.rs
 src/models/update_ad_campaign_200_response.rs
 src/models/update_ad_campaign_request.rs
 src/models/update_ad_campaign_request_budget.rs
