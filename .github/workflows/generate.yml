@@ -127,6 +127,14 @@ jobs:
           committed=$(git show HEAD:Cargo.toml | grep -m1 '^version = ')
           sed -i "0,/^version = .*/s//${committed}/" Cargo.toml
 
+      # The generator defaults to "OpenAPI-Generator/<spec version>/rust", which makes
+      # SDK traffic unattributable. Send zernio-rust/<crate version> like the other SDKs.
+      # CARGO_PKG_VERSION is resolved at compile time, so it is the published version.
+      - name: Set SDK User-Agent
+        run: |
+          sed -i 's|Some("OpenAPI-Generator/[^"]*/rust"\.to_owned())|Some(concat!("zernio-rust/", env!("CARGO_PKG_VERSION")).to_owned())|' src/apis/configuration.rs
+          grep -q 'concat!("zernio-rust/", env!("CARGO_PKG_VERSION"))' src/apis/configuration.rs
+
       - name: Format code
         run: cargo fmt || true
 

@@ -37,7 +37,7 @@ impl Default for Configuration {
     fn default() -> Self {
         Configuration {
             base_path: "https://zernio.com/api".to_owned(),
-            user_agent: Some("OpenAPI-Generator/1.20261208.161329/rust".to_owned()),
+            user_agent: Some(concat!("zernio-rust/", env!("CARGO_PKG_VERSION")).to_owned()),
             client: reqwest::Client::new(),
             basic_auth: None,
             oauth_access_token: None,
