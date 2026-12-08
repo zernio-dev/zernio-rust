@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **custom_events** | Option<[**Vec<models::TrackingSiteCustomEventsInner>**](TrackingSiteCustomEventsInner.md)> | The site's own event names, each recorded as `as` and, when `conversion` is true, stored and forwarded as a conversion. | [optional]
 **capture_leads** | Option<**bool**> | A submitted form with an email or phone becomes a lead, besides its Lead conversion. | [optional]
 **capture_widgets** | Option<**bool**> | The tag turns a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`. | [optional]
+**links_only** | Option<**bool**> | The site only uses Zernio tracking links and needs no tag: its install is not checked and setup reminders stop. | [optional]
 **pixels** | Option<[**Vec<models::TrackingSitePixel>**](TrackingSitePixel.md)> | The ad pixels the tag loads itself. In the EEA, UK and Switzerland none loads before the visitor accepts on the site's consent banner; elsewhere `consentMode` decides. | [optional]
 **consent_mode_bridge** | Option<**bool**> | The tag writes the answer on the site's consent banner into Google Consent Mode v2: denied by default in the EEA, UK and Switzerland, then updated. On for sites created from November 2026. | [optional]
 **checks** | Option<[**Vec<models::TrackingSiteChecksInner>**](TrackingSiteChecksInner.md)> | One per setup step: `script` for the install, then one per ad account the site sends to, keyed by its platform and ids. | [optional]

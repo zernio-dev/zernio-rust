@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **custom_events** | Option<[**Vec<models::UpdateTrackingSiteRequestCustomEventsInner>**](UpdateTrackingSiteRequestCustomEventsInner.md)> | Up to 50, names unique ignoring case. `null` or `[]` removes them. | [optional]
 **capture_leads** | Option<**bool**> | Turn a submitted form with an email or phone into a lead, besides its Lead conversion. | [optional]
 **capture_widgets** | Option<**bool**> | Turn a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`. | [optional]
+**links_only** | Option<**bool**> | The site only uses Zernio tracking links and needs no tag: stops the install check and setup reminders. `false` waits for the tag again. | [optional]
 **custom_hostname** | Option<**String**> | A subdomain of one of the site's domains, never the domain itself. `null` removes it. | [optional]
 **proxy_path** | Option<**String**> | The path your server forwards to the collector, such as `/zt`. `null` removes it. | [optional]
 **google_tag_ids** | Option<**Vec<String>**> | Google tag ids such as `GTM-XXXXXXX`, `G-XXXXXXXXXX` or `AW-XXXXXXXXXX`, up to 10. `null` or `[]` removes them. | [optional]
