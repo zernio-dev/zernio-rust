@@ -3841,6 +3841,7 @@ docs/TrackingLinkStatsDestinationsInner.md
 docs/TrackingLinkStatsRevenueInner.md
 docs/TrackingLinksApi.md
 docs/TrackingSite.md
+docs/TrackingSiteAdAccountsInner.md
 docs/TrackingSiteChecksInner.md
 docs/TrackingSiteConsentMode.md
 docs/TrackingSiteCustomEventsInner.md
@@ -4568,6 +4569,7 @@ docs/WebhookPayloadSequenceEnrollment.md
 docs/WebhookPayloadSupportRun.md
 docs/WebhookPayloadTest.md
 docs/WebhookPayloadTrackingSite.md
+docs/WebhookPayloadTrackingSiteStatusChanged.md
 docs/WebhookPayloadWhatsAppAccountAlertReceived.md
 docs/WebhookPayloadWhatsAppAccountAlertReceivedAlert.md
 docs/WebhookPayloadWhatsAppAccountNameStatusUpdated.md
@@ -8538,6 +8540,7 @@ src/models/tracking_link_stats.rs
 src/models/tracking_link_stats_destinations_inner.rs
 src/models/tracking_link_stats_revenue_inner.rs
 src/models/tracking_site.rs
+src/models/tracking_site_ad_accounts_inner.rs
 src/models/tracking_site_checks_inner.rs
 src/models/tracking_site_consent_mode.rs
 src/models/tracking_site_custom_events_inner.rs
@@ -9256,6 +9259,7 @@ src/models/webhook_payload_sequence_enrollment.rs
 src/models/webhook_payload_support_run.rs
 src/models/webhook_payload_test.rs
 src/models/webhook_payload_tracking_site.rs
+src/models/webhook_payload_tracking_site_status_changed.rs
 src/models/webhook_payload_whats_app_account_alert_received.rs
 src/models/webhook_payload_whats_app_account_alert_received_alert.rs
 src/models/webhook_payload_whats_app_account_name_status_updated.rs

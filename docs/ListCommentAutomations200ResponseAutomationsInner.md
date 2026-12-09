@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **trigger** | Option<**Trigger**> |  (enum: comment, live_comment, story_reply, story_mention) | [optional]
 **account_id** | Option<**String**> |  | [optional]
 **platform_post_id** | Option<**String**> |  | [optional]
+**target_type** | Option<**TargetType**> | ad: platformPostId is the Meta ad id the automation answers every post of. (enum: post, ad) | [optional]
 **post_title** | Option<**String**> |  | [optional]
 **post_id** | Option<**String**> |  | [optional]
 **keywords** | Option<**Vec<String>**> |  | [optional]
