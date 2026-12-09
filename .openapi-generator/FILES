@@ -296,6 +296,8 @@ docs/AppLovinAdsPlatformDataBrandInfo.md
 docs/AppLovinAdsPlatformDataTracking.md
 docs/AppealSmsRegistration200Response.md
 docs/AppealSmsRegistrationRequest.md
+docs/AppleAdsCampaignPlatformData.md
+docs/AppleAdsPlatformData.md
 docs/ApplyGoogleRecommendations200Response.md
 docs/ApplyGoogleRecommendationsRequest.md
 docs/ApplyGoogleRecommendationsRequestRecommendationsInner.md
@@ -2435,7 +2437,6 @@ docs/InitiateWhatsAppCallRequest.md
 docs/InlineObject.md
 docs/InlineObject1.md
 docs/InlineObject10.md
-docs/InlineObject10Details.md
 docs/InlineObject2.md
 docs/InlineObject3.md
 docs/InlineObject3Data.md
@@ -2444,6 +2445,7 @@ docs/InlineObject5.md
 docs/InlineObject6.md
 docs/InlineObject7.md
 docs/InlineObject8.md
+docs/InlineObject8Details.md
 docs/InlineObject9.md
 docs/InlineObject9Details.md
 docs/InlineObjectOneOf.md
@@ -3460,6 +3462,7 @@ docs/ReviewPhoneNumberKycPacket200ResponseAdvisoriesInner.md
 docs/ReviewPhoneNumberKycPacketRequest.md
 docs/ReviewPostRequest.md
 docs/ReviewWebhookReview.md
+docs/ReviewWebhookReviewPhotosInner.md
 docs/ReviewWebhookReviewRepliesInner.md
 docs/ReviewWebhookReviewReply.md
 docs/ReviewWebhookReviewReviewer.md
@@ -5051,6 +5054,8 @@ src/models/app_lovin_ads_platform_data_brand_info.rs
 src/models/app_lovin_ads_platform_data_tracking.rs
 src/models/appeal_sms_registration_200_response.rs
 src/models/appeal_sms_registration_request.rs
+src/models/apple_ads_campaign_platform_data.rs
+src/models/apple_ads_platform_data.rs
 src/models/apply_google_recommendations_200_response.rs
 src/models/apply_google_recommendations_request.rs
 src/models/apply_google_recommendations_request_recommendations_inner.rs
@@ -7155,7 +7160,6 @@ src/models/initiate_whats_app_call_request.rs
 src/models/inline_object.rs
 src/models/inline_object_1.rs
 src/models/inline_object_10.rs
-src/models/inline_object_10_details.rs
 src/models/inline_object_2.rs
 src/models/inline_object_3.rs
 src/models/inline_object_3_data.rs
@@ -7164,6 +7168,7 @@ src/models/inline_object_5.rs
 src/models/inline_object_6.rs
 src/models/inline_object_7.rs
 src/models/inline_object_8.rs
+src/models/inline_object_8_details.rs
 src/models/inline_object_9.rs
 src/models/inline_object_9_details.rs
 src/models/inline_object_one_of.rs
@@ -8160,6 +8165,7 @@ src/models/review_phone_number_kyc_packet_200_response_advisories_inner.rs
 src/models/review_phone_number_kyc_packet_request.rs
 src/models/review_post_request.rs
 src/models/review_webhook_review.rs
+src/models/review_webhook_review_photos_inner.rs
 src/models/review_webhook_review_replies_inner.rs
 src/models/review_webhook_review_reply.rs
 src/models/review_webhook_review_reviewer.rs

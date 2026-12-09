@@ -9,7 +9,7 @@ Method | HTTP request | Description
 [**generate_keyword_ideas**](AdInsightsApi.md#generate_keyword_ideas) | **POST** /v1/ads/keywords/ideas | Generate keyword ideas
 [**get_ad_analytics**](AdInsightsApi.md#get_ad_analytics) | **GET** /v1/ads/{adId}/analytics | Get ad analytics
 [**get_ad_insights_report**](AdInsightsApi.md#get_ad_insights_report) | **GET** /v1/ads/insights/reports/{reportRunId} | Poll an async insights report run
-[**get_ads_search_terms**](AdInsightsApi.md#get_ads_search_terms) | **GET** /v1/ads/search-terms | Google Ads search terms report
+[**get_ads_search_terms**](AdInsightsApi.md#get_ads_search_terms) | **GET** /v1/ads/search-terms | Search terms report
 [**get_campaign_analytics**](AdInsightsApi.md#get_campaign_analytics) | **GET** /v1/ads/campaigns/{campaignId}/analytics | Get campaign analytics
 [**get_tik_tok_smart_plus_material_report**](AdInsightsApi.md#get_tik_tok_smart_plus_material_report) | **GET** /v1/ads/tiktok-smart-plus-materials | Per-creative performance inside TikTok Smart+ ads
 [**list_local_services_lead_conversations**](AdInsightsApi.md#list_local_services_lead_conversations) | **GET** /v1/ads/local-services/leads/{leadId}/conversations | List lead conversations
@@ -177,22 +177,22 @@ Name | Type | Description  | Required | Notes
 ## get_ads_search_terms
 
 > models::GetAdsSearchTerms200Response get_ads_search_terms(account_id, ad_account_id, customer_id, from_date, to_date, campaign_id, ad_set_id, ad_group_id, page_token)
-Google Ads search terms report
+Search terms report
 
-Shows the actual Google searches that triggered your ads, with spend and results, so you can spot wasted spend and add negative keywords.  Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.  - Reads Google's `search_term_view`, cached for the quota window. - Defaults to the last 30 days. - Rows are ordered by cost, descending. - Draws on the shared Google Ads operations budget.  The response carries `cachedAt` and `stale`, set when a quota-exhausted call falls back to the last-good copy instead of a live read. 
+Shows the actual searches that triggered your Google Ads or Apple Ads ads, with spend and results, so you can spot wasted spend and add negative keywords.  Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.  Both networks default to the last 30 days.  ### Google Ads  - Reads Google's `search_term_view`, cached for the quota window. - Rows are ordered by cost, descending. - Draws on the shared Google Ads operations budget.  The response carries `cachedAt` and `stale`, set when a quota-exhausted call falls back to the last-good copy instead of a live read.  ### Apple Ads  On an Apple Ads connection the rows are App Store searches from Apple's search term report, read live per campaign and returned in one page: `cachedAt` is null, `stale` false and `paging.nextPageToken` null. `adAccountId` is required.  - `status` is `ADDED` when the keyword that matched the search is the term itself, otherwise `NONE`. - `matchSource` is `TARGETED` (a keyword) or `AUTO` (Search Match). - `clicks` are taps and `conversions` installs. - Apple groups searches too rare to show into a row with no `searchTerm`. 
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**account_id** | **String** | Google ads SocialAccount id. | [required] |
-**ad_account_id** | Option<**String**> | Platform ad account ID (Google customer ID, digits only). Defaults to the account's connected customer. |  |
+**account_id** | **String** | Google Ads or Apple Ads SocialAccount id. | [required] |
+**ad_account_id** | Option<**String**> | Platform ad account ID: the Google customer ID (digits only), which defaults to the account's connected customer, or the Apple Ads ad account ID, required on Apple Ads. |  |
 **customer_id** | Option<**String**> | Alias of adAccountId, kept for existing callers |  |
 **from_date** | Option<**String**> | Defaults to 30 days ago. |  |
 **to_date** | Option<**String**> | Defaults to today. |  |
-**campaign_id** | Option<**String**> | Numeric Google campaign id filter. |  |
-**ad_set_id** | Option<**String**> | Platform ad set ID (Google ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. |  |
+**campaign_id** | Option<**String**> | Numeric campaign id filter. |  |
+**ad_set_id** | Option<**String**> | Platform ad set ID (the ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. |  |
 **ad_group_id** | Option<**String**> | Alias of adSetId, kept for existing callers. |  |
 **page_token** | Option<**String**> | Cursor from paging.nextPageToken of the previous page. |  |
 

@@ -4,8 +4,9 @@
 
 | Name | Description |
 |---- | -----|
-| AmazonAdsCampaignPlatformData | Amazon Ads (required there: the ad product and its campaign settings) and AppLovin (the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here) only, 400 elsewhere. |
-| AppLovinAdsPlatformData | Amazon Ads (required there: the ad product and its campaign settings) and AppLovin (the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here) only, 400 elsewhere. |
+| AmazonAdsCampaignPlatformData | Amazon Ads, AppLovin and Apple Ads only, 400 elsewhere.  - Amazon Ads (required): the ad product and its campaign settings. - AppLovin: the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here. - Apple Ads (required): &#x60;appId&#x60;, the App Store id of the app (&#x60;AppleAdsCampaignPlatformData&#x60;); the ad group fields do not apply here. |
+| AppLovinAdsPlatformData | Amazon Ads, AppLovin and Apple Ads only, 400 elsewhere.  - Amazon Ads (required): the ad product and its campaign settings. - AppLovin: the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here. - Apple Ads (required): &#x60;appId&#x60;, the App Store id of the app (&#x60;AppleAdsCampaignPlatformData&#x60;); the ad group fields do not apply here. |
+| AppleAdsCampaignPlatformData | Amazon Ads, AppLovin and Apple Ads only, 400 elsewhere.  - Amazon Ads (required): the ad product and its campaign settings. - AppLovin: the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here. - Apple Ads (required): &#x60;appId&#x60;, the App Store id of the app (&#x60;AppleAdsCampaignPlatformData&#x60;); the ad group fields do not apply here. |
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
