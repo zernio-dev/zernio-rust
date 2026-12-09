@@ -889,8 +889,8 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **ad_id** | **String** | Internal Zernio ad ID or indexed platform ad ID. | [required] |
 **comment_id** | **String** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | [required] |
-**since** | Option<**String**> | Start date of the comment lookup window. Defaults to 30 days before until. |  |
-**until** | Option<**String**> | End date of the comment lookup window. Defaults to today in UTC. |  |
+**since** | Option<**String**> | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. |  |
+**until** | Option<**String**> | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. |  |
 
 ### Return type
 
@@ -1279,8 +1279,8 @@ Name | Type | Description  | Required | Notes
 **ad_id** | **String** | Internal Zernio ad ID or indexed platform ad/post ID. | [required] |
 **placement** | Option<**String**> | Which side of the ad to return comments for. Omit to default to the Instagram side when present, else Facebook. Returns ad_not_commentable if the ad has no such placement. |  |
 **limit** | Option<**i32**> |  |  |[default to 25]
-**since** | Option<**String**> | TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days. |  |
-**until** | Option<**String**> | TikTok-only end date. Defaults to today in UTC. |  |
+**since** | Option<**String**> | TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it. |  |
+**until** | Option<**String**> | TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it. |  |
 **cursor** | Option<**String**> | Pagination cursor from a previous response. |  |
 
 ### Return type
@@ -1688,8 +1688,8 @@ Name | Type | Description  | Required | Notes
 **ad_id** | **String** | Internal Zernio ad ID or indexed platform ad ID. | [required] |
 **comment_id** | **String** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | [required] |
 **hide_ad_comment_request** | [**HideAdCommentRequest**](HideAdCommentRequest.md) |  | [required] |
-**since** | Option<**String**> | Start date of the comment lookup window. Defaults to 30 days before until. |  |
-**until** | Option<**String**> | End date of the comment lookup window. Defaults to today in UTC. |  |
+**since** | Option<**String**> | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. |  |
+**until** | Option<**String**> | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. |  |
 
 ### Return type
 
@@ -2909,8 +2909,8 @@ Name | Type | Description  | Required | Notes
 **ad_id** | **String** | Internal Zernio ad ID or indexed platform ad ID. | [required] |
 **comment_id** | **String** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | [required] |
 **reply_to_ad_comment_request** | [**ReplyToAdCommentRequest**](ReplyToAdCommentRequest.md) |  | [required] |
-**since** | Option<**String**> | Start date of the comment lookup window. Defaults to 30 days before until. |  |
-**until** | Option<**String**> | End date of the comment lookup window. Defaults to today in UTC. |  |
+**since** | Option<**String**> | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. |  |
+**until** | Option<**String**> | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. |  |
 
 ### Return type
 
