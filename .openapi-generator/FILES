@@ -2740,6 +2740,8 @@ docs/ListContacts200ResponseContactsInner.md
 docs/ListContacts200ResponseFilters.md
 docs/ListConversionActions200Response.md
 docs/ListConversionAuditMonitors200Response.md
+docs/ListConversionDestinations200Response.md
+docs/ListConversionDestinations200ResponseDestinationsInner.md
 docs/ListCreatorCampaigns200Response.md
 docs/ListCrmDeals200Response.md
 docs/ListCrmOwners200Response.md
@@ -4306,6 +4308,7 @@ docs/WebhookAdsAccount.md
 docs/WebhookAdsSyncAccount.md
 docs/WebhookAdsSyncAdAccount.md
 docs/WebhookAutomationRef.md
+docs/WebhookBlogArticle.md
 docs/WebhookEmailTrackedMessage.md
 docs/WebhookEventsApi.md
 docs/WebhookLog.md
@@ -4387,6 +4390,10 @@ docs/WebhookPayloadBillingPublishingBlocked.md
 docs/WebhookPayloadBillingPublishingBlockedBilling.md
 docs/WebhookPayloadBillingPublishingUnblocked.md
 docs/WebhookPayloadBillingPublishingUnblockedBilling.md
+docs/WebhookPayloadBlogArticleFailed.md
+docs/WebhookPayloadBlogArticleFailedFailure.md
+docs/WebhookPayloadBlogArticlePublished.md
+docs/WebhookPayloadBlogArticlePublishedAccount.md
 docs/WebhookPayloadCalendarEvent.md
 docs/WebhookPayloadCalendarEventAccount.md
 docs/WebhookPayloadCalendarEventCalendarEvent.md
@@ -7460,6 +7467,8 @@ src/models/list_contacts_200_response_contacts_inner.rs
 src/models/list_contacts_200_response_filters.rs
 src/models/list_conversion_actions_200_response.rs
 src/models/list_conversion_audit_monitors_200_response.rs
+src/models/list_conversion_destinations_200_response.rs
+src/models/list_conversion_destinations_200_response_destinations_inner.rs
 src/models/list_creator_campaigns_200_response.rs
 src/models/list_crm_deals_200_response.rs
 src/models/list_crm_owners_200_response.rs
@@ -8997,6 +9006,7 @@ src/models/webhook_ads_account.rs
 src/models/webhook_ads_sync_account.rs
 src/models/webhook_ads_sync_ad_account.rs
 src/models/webhook_automation_ref.rs
+src/models/webhook_blog_article.rs
 src/models/webhook_email_tracked_message.rs
 src/models/webhook_log.rs
 src/models/webhook_payload_account_ads_initial_sync_completed.rs
@@ -9077,6 +9087,10 @@ src/models/webhook_payload_billing_publishing_blocked.rs
 src/models/webhook_payload_billing_publishing_blocked_billing.rs
 src/models/webhook_payload_billing_publishing_unblocked.rs
 src/models/webhook_payload_billing_publishing_unblocked_billing.rs
+src/models/webhook_payload_blog_article_failed.rs
+src/models/webhook_payload_blog_article_failed_failure.rs
+src/models/webhook_payload_blog_article_published.rs
+src/models/webhook_payload_blog_article_published_account.rs
 src/models/webhook_payload_calendar_event.rs
 src/models/webhook_payload_calendar_event_account.rs
 src/models/webhook_payload_calendar_event_calendar_event.rs

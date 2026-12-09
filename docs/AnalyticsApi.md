@@ -323,7 +323,7 @@ Conversions and revenue of each Floodlight activity of one Floodlight configurat
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** | Zernio account ID of the Campaign Manager 360 connection. | [required] |
-**floodlight_configuration_id** | **String** | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations. | [required] |
+**floodlight_configuration_id** | **String** | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations, or, for any advertiser including one with no Floodlight activities, its `floodlightConfigurationId` in `meta.advertisers` of GET /v2/tracking/destinations. | [required] |
 **from_date** | Option<**String**> | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. |  |
 **to_date** | Option<**String**> | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. |  |
 
