@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **error** | Option<**String**> |  | [optional]
 **r#type** | Option<**Type**> |  (enum: invalid_request_error) | [optional]
-**code** | Option<**Code**> |  (enum: ambiguous_template) | [optional]
+**code** | Option<**Code**> |  (enum: ambiguous_template, account_parked) | [optional]
 **param** | Option<**Param**> |  (enum: language) | [optional]
 **details** | Option<[**models::GetWhatsAppTemplate409ResponseDetails**](GetWhatsAppTemplate409ResponseDetails.md)> |  | [optional]
 
