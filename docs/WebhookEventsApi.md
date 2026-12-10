@@ -168,6 +168,7 @@ Method | HTTP request | Description
 [**on_verification_failed**](WebhookEventsApi.md#on_verification_failed) | **POST** /verification.failed | Verification failed event
 [**on_webhook_test**](WebhookEventsApi.md#on_webhook_test) | **POST** /webhook.test | Webhook test event
 [**on_whats_app_account_alert_received**](WebhookEventsApi.md#on_whats_app_account_alert_received) | **POST** /whatsapp.account.alert_received | WhatsApp account alert received
+[**on_whats_app_account_health_updated**](WebhookEventsApi.md#on_whats_app_account_health_updated) | **POST** /whatsapp.account.health_updated | WhatsApp number health changed
 [**on_whats_app_account_name_status_updated**](WebhookEventsApi.md#on_whats_app_account_name_status_updated) | **POST** /whatsapp.account.name_status_updated | WhatsApp display-name review outcome event
 [**on_whats_app_account_quality_updated**](WebhookEventsApi.md#on_whats_app_account_quality_updated) | **POST** /whatsapp.account.quality_updated | WhatsApp quality rating or messaging limit changed
 [**on_whats_app_account_status_updated**](WebhookEventsApi.md#on_whats_app_account_status_updated) | **POST** /whatsapp.account.status_updated | WhatsApp Business Account restricted or reinstated
@@ -5092,6 +5093,36 @@ Meta sent an account alert for a connected WhatsApp Business Account.  ### Paylo
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **webhook_payload_whats_app_account_alert_received** | [**WebhookPayloadWhatsAppAccountAlertReceived**](WebhookPayloadWhatsAppAccountAlertReceived.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_whats_app_account_health_updated
+
+> on_whats_app_account_health_updated(webhook_payload_whats_app_account_health_updated)
+WhatsApp number health changed
+
+A connected number's health changed: Meta started or stopped blocking new conversations from it, the reasons for the block changed, its phone status on Meta changed, or incoming messages stopped or started reaching Zernio.  ### When it fires  Meta sends no webhook for these changes, so Zernio reads them from the number. Every number is read about every 16 hours, and a live read of the number's info through the API reads it at once.  The event fires only after the new value is stored, and only when it differs from the value Zernio held. A failed read never fires it.  ### Payload notes  `health.changed` lists which parts changed. Each part carries its current and previous value. `health.sendBlockReasons` and `health.sendBlockSolution` are Meta's words.  ### Delivery  Delivery is at-least-once; dedupe on the event `id`. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_whats_app_account_health_updated** | [**WebhookPayloadWhatsAppAccountHealthUpdated**](WebhookPayloadWhatsAppAccountHealthUpdated.md) |  | [required] |
 
 ### Return type
 
