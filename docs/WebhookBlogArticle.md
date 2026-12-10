@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** | The platform's article id. | 
 **blog_id** | **String** | The blog id of `GET /v2/blogs`: `{accountId}.{platformBlogId}`. | 
-**platform** | **Platform** |  (enum: shopify, wordpress, wix, webflow) | 
+**platform** | **Platform** |  (enum: shopify, wordpress, wix, webflow, webhook) | 
 **title** | **String** |  | 
 **handle** | **String** |  | 
 **url** | Option<**String**> | The live address, when the platform gives one (WordPress, Wix, Webflow). | 
