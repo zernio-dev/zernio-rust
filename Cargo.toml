@@ -1,6 +1,6 @@
 [package]
 name = "zernio"
-version = "0.0.1469"
+version = "0.0.1470"
 authors = ["support@zernio.com"]
 description = "Official Rust client for the Zernio API: posting, DMs and comments inbox, ads, analytics, SMS/WhatsApp/calls and conversions. Docs: https://docs.zernio.com"
 # Override this license by providing a License Object in the OpenAPI.
