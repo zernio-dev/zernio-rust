@@ -125,7 +125,7 @@ jobs:
       - name: Short crate description
         run: |
           sed -i '0,/^description = .*/s//description = "Official Rust client for the Zernio API: posting, DMs and comments inbox, ads, analytics, SMS\/WhatsApp\/calls and conversions. Docs: https:\/\/docs.zernio.com"/' Cargo.toml
-          grep -m1 '^description = ' Cargo.toml
+          grep -q '^description = "Official Rust client' Cargo.toml || { echo 'crate description not replaced'; exit 1; }
 
       # The generator stamps its own package version into Cargo.toml, which made
       # every run look changed and publish a no-op release (2026-09-27: 9 of 12).
