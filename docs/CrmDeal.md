@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **stage** | Option<**String**> | HubSpot stage id (`closedwon`), Salesforce `StageName` (`Closed Won`) or LeadConnector pipeline stage id. A LeadConnector opportunity's won or lost `status` is a native field (`properties=status`). | 
 **amount** | Option<**f64**> |  | 
 **currency** | Option<**String**> | ISO 4217. HubSpot sets it on multi-currency portals only. Salesforce gives the Opportunity's currency on multi-currency orgs, else the org currency read from its Currency Locale. Null on LeadConnector. | 
-**close_date** | Option<[**String**](String.md)> | Null on LeadConnector, whose opportunities have no close date. | 
+**close_date** | Option<**String**> | Null on LeadConnector, whose opportunities have no close date. | 
 **owner_id** | Option<**String**> |  | 
 **contact_ids** | **Vec<String>** | Associated HubSpot contacts, the Opportunity's contact roles (primary first), or the LeadConnector opportunity's contact. | 
 **created_at** | Option<**String**> |  | 

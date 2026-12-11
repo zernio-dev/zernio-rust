@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | Option<[**String**](String.md)> |  | [optional]
+**date** | Option<**String**> |  | [optional]
 **accounts** | Option<**f64**> |  | [optional]
 **numbers** | Option<**f64**> |  | [optional]
 **imessage** | Option<**f64**> | iMessage sender fees. | [optional]

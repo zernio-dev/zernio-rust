@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | Option<[**String**](String.md)> |  | [optional]
+**date** | Option<**String**> |  | [optional]
 **activity_id** | Option<**String**> |  | [optional]
 **activity_name** | Option<**String**> |  | [optional]
 **total_conversions** | Option<**f64**> |  | [optional]

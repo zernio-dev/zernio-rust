@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message** | Option<**String**> |  | [optional]
-**account** | Option<[**models::ConnectWhatsAppEmbeddedSignup200ResponseAccount**](ConnectWhatsAppEmbeddedSignup200ResponseAccount.md)> |  | [optional]
+**account** | Option<[**models::CompleteWhatsAppPhoneSelection200ResponseAccount**](CompleteWhatsAppPhoneSelection200ResponseAccount.md)> |  | [optional]
 **redirect_url** | Option<**String**> | Present only when `redirect_url` was sent; also present on error responses. | [optional]
 **warning** | Option<[**models::WhatsAppConnectWarning**](WhatsAppConnectWarning.md)> |  | [optional]
 

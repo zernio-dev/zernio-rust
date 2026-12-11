@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
 jobs:
   build:
     name: Build and Test
@@ -15,11 +19,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Add swap for the generated crate
+        run: |
+          sudo swapoff -a
+          sudo fallocate -l 16G /mnt/rust-swapfile
+          sudo chmod 600 /mnt/rust-swapfile
+          sudo mkswap /mnt/rust-swapfile
+          sudo swapon /mnt/rust-swapfile
+          free -h
+
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Build
+      - name: Build v1
         run: cargo build
 
-      - name: Run tests
+      - name: Run v1 tests
         run: cargo test
+
+      - name: Build v2
+        run: cargo build --no-default-features --features rustls,v2
+
+      - name: Run v2 tests
+        run: cargo test --no-default-features --features rustls,v2
+
+      - name: Check the packaged crate size
+        run: |
+          cargo package --no-verify
+          ls -l target/package/*.crate
+          test "$(stat -c %s target/package/zernio-*.crate)" -lt 10485760

@@ -5,7 +5,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** | The ad account by Zernio's id (`managedAdAccountId`). | 
-**enrollment_id** | Option<**String**> | The business (application) the account was opened for. | [optional]
 **account_id** | Option<**String**> | The ads account id to use with the other ads endpoints. Null until the account is open. | 
 **platform** | **Platform** |  (enum: metaads, googleads) | 
 **ad_account_id** | Option<**String**> | The ad account id on the network. Null until it is created. | 

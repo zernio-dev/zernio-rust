@@ -4,8 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**enrollment** | Option<[**models::ManagedAdsEnrollment**](ManagedAdsEnrollment.md)> |  | 
-**enrollments** | [**Vec<models::ManagedAdsEnrollment>**](ManagedAdsEnrollment.md) |  | 
+**enrollment** | Option<[**models::ManagedAdsEnrollment**](ManagedAdsEnrollment.md)> | Null until the workspace applies. | 
 **google_verifications** | [**Vec<models::GetManagedAdsEnrollment200ResponseGoogleVerificationsInner>**](GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.md) |  | 
 **prefill** | [**models::GetManagedAdsEnrollment200ResponsePrefill**](GetManagedAdsEnrollment200ResponsePrefill.md) |  | 
 

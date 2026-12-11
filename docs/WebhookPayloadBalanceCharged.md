@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **truncated** | Option<**bool**> | Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text. | [optional]
 **event** | **Event** |  (enum: balance.charged) | 
 **topup** | [**models::WebhookPayloadBalanceChargedTopup**](WebhookPayloadBalanceChargedTopup.md) |  | 
-**balance** | [**models::WebhookPayloadBalanceChargedBalance**](WebhookPayloadBalanceChargedBalance.md) |  | 
+**balance** | [**models::WebhookPayloadBalanceEmptyBalance**](WebhookPayloadBalanceEmptyBalance.md) |  | 
 **timestamp** | **String** | UTC time at which Zernio generated this event. Retries and redeliveries keep the original value. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

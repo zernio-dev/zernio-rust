@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **last_rejected_at** | Option<**String**> | When the carriers last rejected it. | [optional]
 **rejected_before_submission** | Option<**bool**> | Rejected in our review before anything was filed with the carriers (not a carrier rejection; nothing to fix or appeal). | [optional]
 **otp_expired** | Option<**bool**> | Sole proprietor only: the verification code was never entered within 30 days. Start SMS setup again; it revives the same brand with no second brand fee. | [optional]
-**review_request** | Option<[**models::SmsRegistrationReviewRequest**](SmsRegistrationReviewRequest.md)> |  | [optional]
+**review_request** | Option<[**models::SmsRegistrationReviewRequest**](SmsRegistrationReviewRequest.md)> | The same change request as points, when the reviewer wrote it that way; null otherwise. | [optional]
 **trust_score** | Option<**f64**> | Carrier-assigned brand trust score; drives throughput. | [optional]
 **throughput** | Option<[**models::ListSmsRegistrations200ResponseRegistrationsInnerThroughput**](ListSmsRegistrations200ResponseRegistrationsInnerThroughput.md)> |  | [optional]
 

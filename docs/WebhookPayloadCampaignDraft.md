@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **test** | Option<**bool**> | Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do. | [optional]
 **truncated** | Option<**bool**> | Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text. | [optional]
 **event** | **Event** |  (enum: campaign_draft.submitted, campaign_draft.approved, campaign_draft.revision_requested, campaign_draft.rejected) | 
-**campaign** | [**models::BoostPostRequestTargetingInterestsInner**](BoostPostRequestTargetingInterestsInner.md) |  | 
+**campaign** | [**models::ListCampaignResultConversionActions200ResponseConversionActionsInner**](ListCampaignResultConversionActions200ResponseConversionActionsInner.md) |  | 
 **participant** | [**models::WebhookPayloadCampaignSubmissionParticipant**](WebhookPayloadCampaignSubmissionParticipant.md) |  | 
 **creator** | [**models::WebhookPayloadCampaignSubmissionCreator**](WebhookPayloadCampaignSubmissionCreator.md) |  | 
 **draft** | [**models::WebhookPayloadCampaignDraftDraft**](WebhookPayloadCampaignDraftDraft.md) |  | 

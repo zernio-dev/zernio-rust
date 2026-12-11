@@ -170,7 +170,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_tag_new_ads
 
-> models::GetTagNewAds200Response get_tag_new_ads()
+> models::GetCommentLinkTracking200Response get_tag_new_ads()
 Get the Tag new ads setting
 
 Whether new Meta and Google ads created through Zernio carry the Zernio ad tag (`zrn=<platform ad id>` on the landing URL) when the create request does not set `tracking.zernioTag`. Off until you turn it on. 
@@ -181,7 +181,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**models::GetTagNewAds200Response**](getTagNewAds_200_response.md)
+[**models::GetCommentLinkTracking200Response**](getCommentLinkTracking_200_response.md)
 
 ### Authorization
 
@@ -286,7 +286,7 @@ Name | Type | Description  | Required | Notes
 
 ## set_campaign_result_events
 
-> models::SetCampaignResultEvents200Response set_campaign_result_events(set_campaign_result_events_request)
+> models::GetCampaignResultEvents200Response set_campaign_result_events(set_campaign_result_events_request)
 Choose the events that count as campaign results
 
 Sets which stored events are tied to a campaign when they arrive and add to its results.  `Purchase` adds `sales` and `revenue`, `Lead` adds `leads` and `QualifiedLead` adds `qualified_leads`. Any other event adds 1 per event to a metric keyed `event_` plus its name in lowercase, e.g. `event_completeregistration`, which formulas and rules can read.  Events stored before the change keep how they were counted. Send `null` to go back to `Purchase`, `Lead` and `QualifiedLead`. 
@@ -300,7 +300,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::SetCampaignResultEvents200Response**](setCampaignResultEvents_200_response.md)
+[**models::GetCampaignResultEvents200Response**](getCampaignResultEvents_200_response.md)
 
 ### Authorization
 
@@ -377,7 +377,7 @@ Name | Type | Description  | Required | Notes
 
 ## set_tag_new_ads
 
-> models::GetCommentLinkTracking200Response set_tag_new_ads(set_tag_new_ads_request)
+> models::GetCommentLinkTracking200Response set_tag_new_ads(get_comment_link_tracking200_response)
 Turn Tag new ads on or off
 
 With `enabled: true`, every new Meta and Google ad created through `POST /v1/ads/create` carries `zrn=<platform ad id>` on its landing URL, so the conversions it brings are tied to its campaign. A request that sets `tracking.zernioTag` keeps its own choice.  The same rules as `tracking.zernioTag` apply: lead forms, call ads, existing creatives and app promotion are skipped, and a Google ad is tagged only when it inherits no final URL suffix. Existing ads are never changed. 
@@ -387,7 +387,7 @@ With `enabled: true`, every new Meta and Google ad created through `POST /v1/ads
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**set_tag_new_ads_request** | [**SetTagNewAdsRequest**](SetTagNewAdsRequest.md) |  | [required] |
+**get_comment_link_tracking200_response** | [**GetCommentLinkTracking200Response**](GetCommentLinkTracking200Response.md) |  | [required] |
 
 ### Return type
 

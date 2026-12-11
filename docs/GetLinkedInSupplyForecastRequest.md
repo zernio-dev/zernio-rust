@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **account_id** | **String** |  | 
 **ad_account_id** | **String** |  | 
-**spec** | Option<[**models::TargetingSpec**](TargetingSpec.md)> |  | 
+**spec** | Option<[**models::TargetingSpec**](TargetingSpec.md)> | Present (and the only meaningful payload) when `type` is `saved_targeting`. Null for uploaded/derived audience types. | 
 **campaign_type** | Option<**CampaignType**> | Defaults to SPONSORED_UPDATES. (enum: SPONSORED_UPDATES, SPONSORED_INMAILS, DYNAMIC) | [optional]
 **time_range_start** | **i32** | Unix ms. Must be in the future. | 
 **time_range_end** | **i32** | Unix ms. Must be after start and within LinkedIn's max horizon. | 

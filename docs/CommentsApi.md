@@ -124,7 +124,7 @@ Name | Type | Description  | Required | Notes
 
 ## hide_inbox_comment
 
-> models::HideInboxComment200Response hide_inbox_comment(post_id, comment_id, hide_inbox_comment_request)
+> models::HideInboxComment200Response hide_inbox_comment(post_id, comment_id, send_typing_indicator_request)
 Hide comment
 
 Hide a comment on a post. Supported by Facebook, Instagram, Threads, X, and TikTok (accounts connected through the TikTok for Business app). Hidden comments are only visible to the commenter and page admin.  For X, the reply must belong to a conversation started by the authenticated user.  On Threads only top-level replies can be hidden, and hiding one also hides its nested replies. 
@@ -136,7 +136,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **post_id** | **String** |  | [required] |
 **comment_id** | **String** |  | [required] |
-**hide_inbox_comment_request** | [**HideInboxCommentRequest**](HideInboxCommentRequest.md) |  | [required] |
+**send_typing_indicator_request** | [**SendTypingIndicatorRequest**](SendTypingIndicatorRequest.md) |  | [required] |
 
 ### Return type
 
@@ -188,7 +188,7 @@ Name | Type | Description  | Required | Notes
 
 ## like_post
 
-> models::LikePost200Response like_post(post_id, like_post_request)
+> models::LikePost200Response like_post(post_id, like_inbox_comment_request)
 Like post
 
 Like (or react to) a post as a connected account.  ### Platform support  - Supported: LinkedIn, X, Facebook, YouTube, Bluesky, and Instagram (see below). - Threads, TikTok and Pinterest expose no like endpoint in their APIs and return 400. - Reddit returns 400 too, pointing at `POST /v1/accounts/{accountId}/reddit-vote`, which covers upvote, downvote and clear on both posts and comments.  ### Liking as another account  The account does not have to be the one that published the post, which is what makes executive engagement possible: pass an exec's `accountId` and the brand post's ID.  `postId` accepts either a Zernio post ID or the platform's native post ID. A Zernio post ID resolves to the entry for `accountId`, falling back to the post's single entry on the same platform. Two entries on that platform is a 400, so pass the native ID.  ### LinkedIn and YouTube  LinkedIn requires the `w_member_social_feed` / `w_organization_social_feed` scopes, which are not retroactive. Accounts connected before those were requested get a 403 with code `linkedin_reconnect_required` until the user reconnects the account.  YouTube spends 50 quota units per call.  ### Instagram  - Instagram covers feed images, reels and carousels (stories and private-account media are not likeable). - Only an account connected through Facebook Login can be granted `instagram_manage_engagement`. An Instagram Login connection returns a 400 with code `instagram_likes_require_facebook_login`. - An account whose token predates the permission returns a 403 with code `reconnect_required`. - Instagram enforces a burst limit of 50 like or unlike calls per 5 seconds per Instagram account. Exceeding it locks that account out of the like API for an hour, so pace bulk loops. 
@@ -199,7 +199,7 @@ Like (or react to) a post as a connected account.  ### Platform support  - Suppo
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **post_id** | **String** | Zernio post ID or the platform's native post ID | [required] |
-**like_post_request** | [**LikePostRequest**](LikePostRequest.md) |  | [required] |
+**like_inbox_comment_request** | [**LikeInboxCommentRequest**](LikeInboxCommentRequest.md) |  | [required] |
 
 ### Return type
 
@@ -222,7 +222,7 @@ Name | Type | Description  | Required | Notes
 > models::ListInboxComments200Response list_inbox_comments(profile_id, platform, min_comments, since, sort_by, sort_order, limit, view, cursor, account_id)
 List commented posts
 
-Returns posts with comment counts from all connected accounts. Aggregates data across multiple accounts.  ### Caching  Responses are cached for up to 10 minutes, so the feed may lag new comments by that window.  Do not poll this endpoint for real-time updates. Subscribe to the `comment.received` webhook, which fires for every new comment across your posts and carries the post reference needed to keep this list current.  ### Meta ads  For users with ads access (included on usage-based plans; on a legacy plan, switch to usage-based billing), the user's Meta ads (boosted/dark posts) are included too.  There's one row per (ad, placement-with-comments). An ad that runs on both Facebook feed and Instagram feed produces up to two rows, since the Page dark post and the IG media have separate comment threads.  Each ad row is flagged `isAd: true` with `adId` and `placement` (`id` is `{adId}:{placement}`). Filter with `platform`:  - `?platform=metaads`: *only* ad rows. - `facebook`/`instagram`: *organic* posts only (no ads). - Omitted: both.  Fetch a row's thread from GET /v1/ads/{adId}/comments?placement={placement}.  Ad comment counts are read with the Marketing API token (Facebook side) or the connected Instagram account's token (Instagram side). A row whose count can't be read is omitted.  ### Pagination  Pagination walks each account's platform listing. Following `nextCursor` reaches past the first page on Facebook, Instagram, Threads, LinkedIn and YouTube, the platforms that support a server-side date window. On the others the listing stops at its first page.  With `sortOrder=asc` or `sortBy=comments`, the pages cover the newest posts of each account that the first page is drawn from, in the requested order; following `nextCursor` does not reach older posts.  `minComments` is applied to each page after pagination. A page can hold fewer than `limit` posts, even none, while `hasMore` is true; keep following `nextCursor`.  `nextCursor` is opaque: pass it back verbatim, never construct or parse it, its composition may change without notice. Because each page re-queries a live window, results can still shift between requests, so dedupe by `id` on the client.  ### Comment counts  `commentCount` semantics differ by platform:  - YouTube's includes replies. - Facebook's counts top-level comments only. 
+Returns posts with comment counts from all connected accounts. Aggregates data across multiple accounts.  ### Caching  Responses are cached for up to 10 minutes, so the feed may lag new comments by that window.  Do not poll this endpoint for real-time updates. Subscribe to the `comment.received` webhook, which fires for every new comment across your posts and carries the post reference needed to keep this list current.  ### Meta ads  For users with ads access (included on usage-based plans; legacy plans need the Ads add-on), the user's Meta ads (boosted/dark posts) are included too.  There's one row per (ad, placement-with-comments). An ad that runs on both Facebook feed and Instagram feed produces up to two rows, since the Page dark post and the IG media have separate comment threads.  Each ad row is flagged `isAd: true` with `adId` and `placement` (`id` is `{adId}:{placement}`). Filter with `platform`:  - `?platform=metaads`: *only* ad rows. - `facebook`/`instagram`: *organic* posts only (no ads). - Omitted: both.  Fetch a row's thread from GET /v1/ads/{adId}/comments?placement={placement}.  Ad comment counts are read with the Marketing API token (Facebook side) or the connected Instagram account's token (Instagram side). A row whose count can't be read is omitted.  ### Pagination  Pagination walks each account's platform listing. Following `nextCursor` reaches past the first page on Facebook, Instagram, Threads, LinkedIn and YouTube, the platforms that support a server-side date window. On the others the listing stops at its first page.  With `sortOrder=asc` or `sortBy=comments`, the pages cover the newest posts of each account that the first page is drawn from, in the requested order; following `nextCursor` does not reach older posts.  `minComments` is applied to each page after pagination. A page can hold fewer than `limit` posts, even none, while `hasMore` is true; keep following `nextCursor`.  `nextCursor` is opaque: pass it back verbatim, never construct or parse it, its composition may change without notice. Because each page re-queries a live window, results can still shift between requests, so dedupe by `id` on the client.  ### Comment counts  `commentCount` semantics differ by platform:  - YouTube's includes replies. - Facebook's counts top-level comments only. 
 
 ### Parameters
 
@@ -258,7 +258,7 @@ Name | Type | Description  | Required | Notes
 
 ## pin_inbox_comment
 
-> models::PinInboxComment200Response pin_inbox_comment(post_id, comment_id, pin_inbox_comment_request)
+> models::PinInboxComment200Response pin_inbox_comment(post_id, comment_id, send_typing_indicator_request)
 Pin comment
 
 Pin a top-level comment to the top of a post's comment section. TikTok accounts connected through the TikTok for Business app only; every other platform returns 400. 
@@ -270,7 +270,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **post_id** | **String** |  | [required] |
 **comment_id** | **String** |  | [required] |
-**pin_inbox_comment_request** | [**PinInboxCommentRequest**](PinInboxCommentRequest.md) |  | [required] |
+**send_typing_indicator_request** | [**SendTypingIndicatorRequest**](SendTypingIndicatorRequest.md) |  | [required] |
 
 ### Return type
 

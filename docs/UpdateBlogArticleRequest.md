@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **tags** | Option<**Vec<String>**> | Replaces the full tag-name list. WordPress and Wix resolve existing names case-insensitively and create missing tags (Wix allows up to 30). | [optional]
 **author** | Option<**String**> | Shopify author display name, numeric WordPress user id serialized as a string, or Wix site member id. Assigning another WordPress user may require elevated capability. Wix posts without one go to the site's default author. | [optional]
 **excerpt** | Option<**String**> | Short summary shown in blog listings. | [optional]
-**image** | Option<[**models::UpdateBlogArticleRequestImage**](UpdateBlogArticleRequestImage.md)> |  | [optional]
+**image** | Option<[**models::CreateBlogArticleRequestImage**](CreateBlogArticleRequestImage.md)> |  | [optional]
 **seo** | Option<[**models::CreateBlogArticleRequestSeo**](CreateBlogArticleRequestSeo.md)> |  | [optional]
 **is_published** | Option<**bool**> | Set false to move to draft or true to publish. On WordPress and Wix false takes priority over a future publishDate; omission preserves status unless publishDate is sent (edits to a published Wix post go live). | [optional]
 **publish_date** | Option<**String**> | ISO 8601 datetime with offset (or Z). A future date schedules publication natively on the platform. | [optional]

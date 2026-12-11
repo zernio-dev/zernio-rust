@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **sync_issue** | [**models::HubSpotSettingsSyncIssue**](HubSpotSettingsSyncIssue.md) |  | 
 **report_deals** | **bool** | Whether Zernio sends closed-won deals as Purchase events to the profile's event destinations. | 
 **use_deals_as_results** | **bool** | Whether closed-won deals count as sales on the ad campaign that brought their contact, in campaign results and ad rules. | 
-**qualified_leads** | Option<[**models::HubSpotQualifiedLeads**](HubSpotQualifiedLeads.md)> |  | [optional]
+**qualified_leads** | Option<[**models::HubSpotQualifiedLeads**](HubSpotQualifiedLeads.md)> | Which contacts count as qualified leads, or null when it was never set. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

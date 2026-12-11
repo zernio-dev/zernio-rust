@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | [**String**](String.md) | The day, at most 400 days ago. | 
+**date** | **String** | The day, at most 400 days ago. | 
 **campaign_id** | Option<**String**> | The platform campaign id. | [optional]
 **utm_campaign** | Option<**String**> | The `utm_campaign` value on the campaign's ads. | [optional]
 **campaign_name** | Option<**String**> | The campaign's name, matched case-insensitively. | [optional]

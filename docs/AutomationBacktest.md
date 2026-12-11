@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**from** | [**String**](String.md) | The first day replayed, in the ad account timezone. | 
-**to** | [**String**](String.md) | The last day replayed, yesterday in the ad account timezone. | 
+**from** | **String** | The first day replayed, in the ad account timezone. | 
+**to** | **String** | The last day replayed, yesterday in the ad account timezone. | 
 **timezone** | **String** |  | 
 **timezone_assumed** | **bool** | True when the ad account timezone is unknown and UTC was used. | 
 **currency** | Option<**String**> |  | 

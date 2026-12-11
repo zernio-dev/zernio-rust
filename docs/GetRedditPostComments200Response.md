@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**post** | Option<[**models::RedditPost**](RedditPost.md)> |  | [optional]
+**post** | Option<[**models::RedditPost**](RedditPost.md)> | The post header; null when Reddit omits it (deleted post). | [optional]
 **items** | Option<[**Vec<models::RedditComment>**](RedditComment.md)> |  | [optional]
 **more** | Option<**Vec<String>**> | Ids of comments Reddit left out of this page, at any depth. | [optional]
 

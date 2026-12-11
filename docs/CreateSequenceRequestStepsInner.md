@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **order** | **i32** |  | 
 **delay_minutes** | **i32** |  | 
-**message** | Option<[**models::GetBroadcast200ResponseBroadcastMessage**](GetBroadcast200ResponseBroadcastMessage.md)> |  | [optional]
-**template** | Option<[**models::CreateSequenceRequestStepsInnerTemplate**](CreateSequenceRequestStepsInnerTemplate.md)> |  | [optional]
+**message** | Option<[**models::SendInboxMessageRequestInteractiveFooter**](SendInboxMessageRequestInteractiveFooter.md)> |  | [optional]
+**template** | Option<[**models::UpdateBroadcastRequestTemplate**](UpdateBroadcastRequestTemplate.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

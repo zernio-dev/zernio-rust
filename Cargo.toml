@@ -1,6 +1,6 @@
 [package]
 name = "zernio"
-version = "0.0.1470"
+version = "0.1.0"
 authors = ["support@zernio.com"]
 description = "Official Rust client for the Zernio API: posting, DMs and comments inbox, ads, analytics, SMS/WhatsApp/calls and conversions. Docs: https://docs.zernio.com"
 # Override this license by providing a License Object in the OpenAPI.
@@ -16,9 +16,18 @@ url = "^2.5"
 uuid = { version = "^1.8", features = ["serde", "v4"] }
 tokio = { version = "^1.46.0", features = ["fs"] }
 tokio-util = { version = "^0.7", features = ["codec"] }
-reqwest = { version = "^0.12", default-features = false, features = ["json", "multipart", "stream"] }
+reqwest = { version = "^0.13", default-features = false, features = ["json", "multipart", "stream", "query", "form"] }
+reqwest-middleware = { version = "^0.5", features = ["json", "multipart", "query", "form"], optional = true }
+async-trait = { version = "^0.1", optional = true }
+anyhow = { version = "^1.0", optional = true }
+http = { version = "^1.0", optional = true }
 
 [features]
-default = ["rustls-tls"]
+default = ["rustls", "v1"]
 native-tls = ["reqwest/native-tls"]
-rustls-tls = ["reqwest/rustls-tls"]
+rustls = ["reqwest/rustls"]
+v1 = []
+v2 = ["dep:reqwest-middleware", "dep:async-trait", "dep:anyhow", "dep:http"]
+
+[dev-dependencies]
+tokio = { version = "^1.46.0", features = ["macros", "rt-multi-thread", "net", "io-util"] }

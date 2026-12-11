@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **account_id** | **String** | Zernio account ID of the Google Search Console connection. | 
-**from_date** | Option<[**String**](String.md)> |  | [optional]
-**to_date** | Option<[**String**](String.md)> |  | [optional]
+**from_date** | Option<**String**> |  | [optional]
+**to_date** | Option<**String**> |  | [optional]
 **dimensions** | Option<**Vec<Dimensions>**> |  (enum: date, hour, query, page, country, device, searchAppearance, brandedClassification) | [optional]
 **r#type** | Option<**Type**> | Which Google surface to read. Defaults to `web`. `webMultimodal` is Google Lens, Circle to Search and image uploads. (enum: web, image, video, news, discover, googleNews, webMultimodal) | [optional]
 **dimension_filter_groups** | Option<[**Vec<models::QueryGoogleSearchConsoleSearchAnalyticsRequestDimensionFilterGroupsInner>**](QueryGoogleSearchConsoleSearchAnalyticsRequestDimensionFilterGroupsInner.md)> |  | [optional]

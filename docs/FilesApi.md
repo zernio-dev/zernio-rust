@@ -203,7 +203,7 @@ Name | Type | Description  | Required | Notes
 
 ## trash_file
 
-> models::TrashFile200Response trash_file(file_id, account_id)
+> models::TrashEmailMessage200Response trash_file(file_id, account_id)
 Move a file to the trash
 
 Drive trash or the OneDrive recycle bin; nothing is destroyed and the user can restore it on the provider.
@@ -218,7 +218,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TrashFile200Response**](trashFile_200_response.md)
+[**models::TrashEmailMessage200Response**](trashEmailMessage_200_response.md)
 
 ### Authorization
 

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **evaluated_at** | **String** |  | 
-**today** | [**String**](String.md) | Today in the ad account timezone. | 
+**today** | **String** | Today in the ad account timezone. | 
 **timezone** | **String** |  | 
 **timezone_assumed** | **bool** | True when the ad account timezone is unknown and UTC was used. | 
 **currency** | Option<**String**> |  | 

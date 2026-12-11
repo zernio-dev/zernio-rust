@@ -56,7 +56,7 @@ Method | HTTP request | Description
 > models::CreateCreatorCampaign201Response activate_creator_campaign(campaign_id)
 Activate creator campaign
 
-Moves a `draft` or `paused` campaign to `active`, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero; any other starting state answers 409.  On `per_post` and `retainer` campaigns the budget must cover at least one payout (`perApprovedPostCents` or `amountCents`), otherwise 409. 
+Moves a `draft` or `paused` campaign to `active`, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero; any other starting state answers 409. 
 
 ### Parameters
 
@@ -370,7 +370,7 @@ Name | Type | Description  | Required | Notes
 > models::CreateCreatorCampaign201Response create_creator_campaign(create_creator_campaign_request, idempotency_key)
 Create creator campaign
 
-Creates a campaign in `draft`. Creators are paid for verified performance of the posts they submit: Zernio tracks each post through a tracking window, scores its authenticity and records every earning in a ledger. Activate the campaign to start accepting submissions.  On `per_post` and `retainer` economics a budget above zero must cover at least one payout (`perApprovedPostCents` or `amountCents`), otherwise 400 `invalid_field_value`.  Creator campaigns run on usage-based billing; a workspace not on it gets 403 `feature_not_available`. `profileId` must be a profile this key can reach, otherwise 404. 
+Creates a campaign in `draft`. Creators are paid for verified performance of the posts they submit: Zernio tracks each post through a tracking window, scores its authenticity and records every earning in a ledger. Activate the campaign to start accepting submissions.  Creator campaigns run on usage-based billing; a workspace not on it gets 403 `feature_not_available`. `profileId` must be a profile this key can reach, otherwise 404. 
 
 ### Parameters
 
@@ -398,7 +398,7 @@ Name | Type | Description  | Required | Notes
 
 ## decline_campaign_sample
 
-> models::ApproveCampaignSample200Response decline_campaign_sample(campaign_id, sample_id, decline_campaign_sample_request, idempotency_key)
+> models::ApproveCampaignSample200Response decline_campaign_sample(campaign_id, sample_id, reject_campaign_submission_request, idempotency_key)
 Decline campaign sample request
 
 Declines a `pending` sample request with a reason, emails the creator and fires `campaign_sample.declined`. The creator can ask for the same product again. Any other status answers 409. 
@@ -410,7 +410,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **campaign_id** | **String** | Campaign ID. | [required] |
 **sample_id** | **String** | Sample request ID. | [required] |
-**decline_campaign_sample_request** | [**DeclineCampaignSampleRequest**](DeclineCampaignSampleRequest.md) |  | [required] |
+**reject_campaign_submission_request** | [**RejectCampaignSubmissionRequest**](RejectCampaignSubmissionRequest.md) |  | [required] |
 **idempotency_key** | Option<**String**> | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.  |  |
 
 ### Return type

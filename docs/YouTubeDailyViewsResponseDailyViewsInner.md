@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | Option<[**String**](String.md)> |  | [optional]
+**date** | Option<**String**> |  | [optional]
 **views** | Option<**i32**> |  | [optional]
 **estimated_minutes_watched** | Option<**f64**> |  | [optional]
 **average_view_duration** | Option<**f64**> | Average view duration in seconds | [optional]

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **score** | **i32** | 0 to 100, higher is more authentic | 
 **previous_score** | **i32** |  | 
 **confidence** | **f64** | 0 to 1, how much data the score rests on | 
-**reasons** | [**Vec<models::WebhookPayloadPostAuthenticityChangedAuthenticityReasonsInner>**](WebhookPayloadPostAuthenticityChangedAuthenticityReasonsInner.md) |  | 
+**reasons** | [**Vec<models::PostMetricAuthenticityReasonsInner>**](PostMetricAuthenticityReasonsInner.md) |  | 
 **version** | **String** | Scoring model version | 
 **computed_at** | **String** |  | 
 

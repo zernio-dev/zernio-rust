@@ -21,13 +21,10 @@ Name | Type | Description | Notes
 **custom_events** | Option<[**Vec<models::TrackingSiteCustomEventsInner>**](TrackingSiteCustomEventsInner.md)> | The site's own event names, each recorded as `as` and, when `conversion` is true, stored and forwarded as a conversion. | [optional]
 **capture_leads** | Option<**bool**> | A submitted form with an email or phone becomes a lead, besides its Lead conversion. | [optional]
 **capture_widgets** | Option<**bool**> | The tag turns a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`. | [optional]
-**links_only** | Option<**bool**> | The site only uses Zernio tracking links and needs no tag: its install is not checked and setup reminders stop. | [optional]
 **pixels** | Option<[**Vec<models::TrackingSitePixel>**](TrackingSitePixel.md)> | The ad pixels the tag loads itself. In the EEA, UK and Switzerland none loads before the visitor accepts on the site's consent banner; elsewhere `consentMode` decides. | [optional]
 **consent_mode_bridge** | Option<**bool**> | The tag writes the answer on the site's consent banner into Google Consent Mode v2: denied by default in the EEA, UK and Switzerland, then updated. On for sites created from November 2026. | [optional]
 **checks** | Option<[**Vec<models::TrackingSiteChecksInner>**](TrackingSiteChecksInner.md)> | One per setup step: `script` for the install, then one per ad account the site sends to, keyed by its platform and ids. | [optional]
 **setup** | Option<[**models::TrackingSiteSetup**](TrackingSiteSetup.md)> |  | [optional]
-**tracking_status** | Option<**TrackingStatus**> | Whether the site's conversions reach an ad account. The first that applies:  - `tag_not_installed`: the tag has not been seen on the site yet (its `script` check has not passed). - `ready`: the tag was seen, and a forwarding rule sends the site's website events to an ad account on its profile. - `choose_ad_account`: one ad network has several ad accounts on the profile and none is linked: choose the one that gets the conversions. - `no_ad_account_linked`: the tag was seen, but no forwarding rule sends the site's events to an ad account.  Null for a live site Zernio has not evaluated yet (every site is evaluated at least hourly). `tracking_site.status_changed` fires when it changes.  (enum: tag_not_installed, ready, choose_ad_account, no_ad_account_linked, ) | [optional]
-**tracking_status_detail** | Option<**String**> | `trackingStatus` in a sentence, with what to do next. | [optional]
 **created_at** | Option<**String**> |  | [optional]
 **updated_at** | Option<**String**> |  | [optional]
 

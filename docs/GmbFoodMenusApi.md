@@ -42,7 +42,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_google_business_food_menus
 
-> models::UpdateGoogleBusinessFoodMenus200Response update_google_business_food_menus(account_id, update_google_business_food_menus_request, location_id)
+> models::GetGoogleBusinessFoodMenus200Response update_google_business_food_menus(account_id, update_google_business_food_menus_request, location_id)
 Update food menus
 
 Updates food menus for a Google Business Profile location. Send the full menus array. Use updateMask for partial updates.
@@ -58,7 +58,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::UpdateGoogleBusinessFoodMenus200Response**](updateGoogleBusinessFoodMenus_200_response.md)
+[**models::GetGoogleBusinessFoodMenus200Response**](getGoogleBusinessFoodMenus_200_response.md)
 
 ### Authorization
 

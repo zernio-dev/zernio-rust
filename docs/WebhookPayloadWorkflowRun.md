@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **workflow** | [**models::WebhookPayloadWorkflowRunWorkflow**](WebhookPayloadWorkflowRunWorkflow.md) |  | 
 **execution** | [**models::WebhookPayloadWorkflowRunExecution**](WebhookPayloadWorkflowRunExecution.md) |  | 
 **conversation** | [**models::WebhookPayloadWorkflowRunConversation**](WebhookPayloadWorkflowRunConversation.md) |  | 
-**contact** | [**models::WebhookPayloadContactTagContact**](WebhookPayloadContactTagContact.md) |  | 
+**contact** | [**models::WebhookPayloadWorkflowRunConversation**](WebhookPayloadWorkflowRunConversation.md) |  | 
 **trigger** | [**models::WebhookPayloadWorkflowRunTrigger**](WebhookPayloadWorkflowRunTrigger.md) |  | 
 **error** | Option<**String**> | workflow.run.failed only: which node failed and why. | [optional]
 

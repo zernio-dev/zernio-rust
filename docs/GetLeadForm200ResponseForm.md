@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**models::LinkedInLeadFormId**](LinkedInLeadFormId.md) |  | 
+**id** | [**models::UpdateAdSetRequestRegionalRegulationIdentitiesValue**](UpdateAdSetRequestRegionalRegulationIdentitiesValue.md) |  | 
 **name** | **String** |  | 
 **status** | Option<**String**> | One of ACTIVE, ARCHIVED, DELETED or DRAFT. | [optional]
 **locale** | Option<**String**> |  | [optional]

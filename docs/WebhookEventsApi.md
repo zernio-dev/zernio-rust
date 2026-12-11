@@ -39,8 +39,6 @@ Method | HTTP request | Description
 [**on_balance_low**](WebhookEventsApi.md#on_balance_low) | **POST** /balance.low | Balance low event
 [**on_billing_publishing_blocked**](WebhookEventsApi.md#on_billing_publishing_blocked) | **POST** /billing.publishing_blocked | Publishing paused for a failed payment
 [**on_billing_publishing_unblocked**](WebhookEventsApi.md#on_billing_publishing_unblocked) | **POST** /billing.publishing_unblocked | Publishing resumed after payment
-[**on_blog_article_failed**](WebhookEventsApi.md#on_blog_article_failed) | **POST** /blog.article.failed | Blog article failed event
-[**on_blog_article_published**](WebhookEventsApi.md#on_blog_article_published) | **POST** /blog.article.published | Blog article published event
 [**on_branded_calling_identity_action_required**](WebhookEventsApi.md#on_branded_calling_identity_action_required) | **POST** /branded_calling.identity.action_required | Caller identity action required event
 [**on_branded_calling_identity_status_updated**](WebhookEventsApi.md#on_branded_calling_identity_status_updated) | **POST** /branded_calling.identity.status_updated | Caller identity status updated event
 [**on_branded_calling_number_status_updated**](WebhookEventsApi.md#on_branded_calling_number_status_updated) | **POST** /branded_calling.number.status_updated | Branded number status updated event
@@ -163,12 +161,10 @@ Method | HTTP request | Description
 [**on_support_run_completed**](WebhookEventsApi.md#on_support_run_completed) | **POST** /support.run.completed | Support Assistant finished event
 [**on_support_run_failed**](WebhookEventsApi.md#on_support_run_failed) | **POST** /support.run.failed | Support Assistant failed event
 [**on_tracking_site_ready**](WebhookEventsApi.md#on_tracking_site_ready) | **POST** /tracking_site.ready | Tracking site ready event
-[**on_tracking_site_status_changed**](WebhookEventsApi.md#on_tracking_site_status_changed) | **POST** /tracking_site.status_changed | Tracking site status changed event
 [**on_verification_approved**](WebhookEventsApi.md#on_verification_approved) | **POST** /verification.approved | Verification approved event
 [**on_verification_failed**](WebhookEventsApi.md#on_verification_failed) | **POST** /verification.failed | Verification failed event
 [**on_webhook_test**](WebhookEventsApi.md#on_webhook_test) | **POST** /webhook.test | Webhook test event
 [**on_whats_app_account_alert_received**](WebhookEventsApi.md#on_whats_app_account_alert_received) | **POST** /whatsapp.account.alert_received | WhatsApp account alert received
-[**on_whats_app_account_health_updated**](WebhookEventsApi.md#on_whats_app_account_health_updated) | **POST** /whatsapp.account.health_updated | WhatsApp number health changed
 [**on_whats_app_account_name_status_updated**](WebhookEventsApi.md#on_whats_app_account_name_status_updated) | **POST** /whatsapp.account.name_status_updated | WhatsApp display-name review outcome event
 [**on_whats_app_account_quality_updated**](WebhookEventsApi.md#on_whats_app_account_quality_updated) | **POST** /whatsapp.account.quality_updated | WhatsApp quality rating or messaging limit changed
 [**on_whats_app_account_status_updated**](WebhookEventsApi.md#on_whats_app_account_status_updated) | **POST** /whatsapp.account.status_updated | WhatsApp Business Account restricted or reinstated
@@ -1223,66 +1219,6 @@ The account paused by `billing.publishing_blocked` was paid: the API accepts cal
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **webhook_payload_billing_publishing_unblocked** | [**WebhookPayloadBillingPublishingUnblocked**](WebhookPayloadBillingPublishingUnblocked.md) |  | [required] |
-
-### Return type
-
- (empty response body)
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
-## on_blog_article_failed
-
-> on_blog_article_failed(webhook_payload_blog_article_failed)
-Blog article failed event
-
-A blog article scheduled through the API did not go live. `failure.reason` says why: still not published an hour after its publish time (`not_published`), gone from the platform (`not_found`), the platform answering errors (`platform_error`), or the account disconnected (`account_unavailable`).  ### When it fires  On Shopify, WordPress, Wix and Webflow, `not_found` fires as soon as Zernio finds the article missing; the other reasons an hour after the publish time, the margin a WordPress site needs when its WP-Cron runs only on visits.  On a webhook blog (`platform: webhook`), `platform_error` fires when your URL failed every POST for 24 hours, refused the article with a 4xx other than 408 or 429, or now resolves to a private address; the reason is in `failure.message`. `account_unavailable` fires 24 hours after the publish time.  Fires once per publish time: if the article goes live later, no `blog.article.published` follows.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event `id`. 
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**webhook_payload_blog_article_failed** | [**WebhookPayloadBlogArticleFailed**](WebhookPayloadBlogArticleFailed.md) |  | [required] |
-
-### Return type
-
- (empty response body)
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
-## on_blog_article_published
-
-> on_blog_article_published(webhook_payload_blog_article_published)
-Blog article published event
-
-A blog article scheduled through the API (a future `publishDate`, or Shopify's future `publishedAt`) went live on the platform. `article.url` is its live address.  ### When it fires  On Shopify, WordPress, Wix and Webflow, Zernio reads the article on the platform every few minutes from its publish time until it is live, then fires this event once.  - Only articles written through Zernio are followed. - An article published at once (`isPublished: true`, or a past `publishDate`) fires nothing: the create or update answer already confirms it. - An article rescheduled on the platform is followed to its new time; one taken back to draft fires nothing.  On a webhook blog (`platform: webhook`) Zernio sends the article to your URL itself, and this event fires once the URL answered with a 2xx, for every article sent, one with no `publishDate` included. `article.url` is the `url` your endpoint answered, if any.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event `id`. 
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**webhook_payload_blog_article_published** | [**WebhookPayloadBlogArticlePublished**](WebhookPayloadBlogArticlePublished.md) |  | [required] |
 
 ### Return type
 
@@ -4960,36 +4896,6 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## on_tracking_site_status_changed
-
-> on_tracking_site_status_changed(webhook_payload_tracking_site_status_changed)
-Tracking site status changed event
-
-A tracked website's `trackingStatus` changed. `trackingSite` carries the new one, `previousTrackingStatus` the one before.  ### When it fires  Zernio evaluates a site's status:  - when its tag is seen or checked, - when a forwarding rule of its profile is created or deleted (an ad account linked or unlinked), - when an ad account is connected or picked on its profile, - and every hour, for every site.  Only a change fires. A site evaluated for the first time (a new site, or one created before the status existed) fires nothing: read `trackingStatus` from the site itself.  `trackingSite` is the site as `GET /v1/tracking-sites/{siteId}` returns it, without `proxy.secret`.  ### Deduplication  Each change is delivered once, by the evaluation that stored it. Deduplicate on the event `id`. 
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**webhook_payload_tracking_site_status_changed** | [**WebhookPayloadTrackingSiteStatusChanged**](WebhookPayloadTrackingSiteStatusChanged.md) |  | [required] |
-
-### Return type
-
- (empty response body)
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
 ## on_verification_approved
 
 > on_verification_approved(on_verification_approved_request)
@@ -5093,36 +4999,6 @@ Meta sent an account alert for a connected WhatsApp Business Account.  ### Paylo
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **webhook_payload_whats_app_account_alert_received** | [**WebhookPayloadWhatsAppAccountAlertReceived**](WebhookPayloadWhatsAppAccountAlertReceived.md) |  | [required] |
-
-### Return type
-
- (empty response body)
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
-## on_whats_app_account_health_updated
-
-> on_whats_app_account_health_updated(webhook_payload_whats_app_account_health_updated)
-WhatsApp number health changed
-
-A connected number's health changed: Meta started or stopped blocking new conversations from it, the reasons for the block changed, its phone status on Meta changed, or incoming messages stopped or started reaching Zernio.  ### When it fires  Meta sends no webhook for these changes, so Zernio reads them from the number. Every number is read about every 16 hours, and a live read of the number's info through the API reads it at once.  The event fires only after the new value is stored, and only when it differs from the value Zernio held. A failed read never fires it.  ### Payload notes  `health.changed` lists which parts changed. Each part carries its current and previous value. `health.sendBlockReasons` and `health.sendBlockSolution` are Meta's words.  ### Delivery  Delivery is at-least-once; dedupe on the event `id`. 
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**webhook_payload_whats_app_account_health_updated** | [**WebhookPayloadWhatsAppAccountHealthUpdated**](WebhookPayloadWhatsAppAccountHealthUpdated.md) |  | [required] |
 
 ### Return type
 

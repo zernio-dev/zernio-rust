@@ -15,8 +15,8 @@ Name | Type | Description | Notes
 **use_unified_attribution_setting** | Option<**bool**> | Use the ad sets' own attribution settings for action counting. | [optional]
 **filtering** | Option<[**Vec<models::CreateAdInsightsReportRequestFilteringInner>**](CreateAdInsightsReportRequestFilteringInner.md)> | Meta filter objects, applied server-side. | [optional]
 **date_preset** | Option<**String**> | Mutually exclusive with fromDate/toDate. | [optional]
-**from_date** | Option<[**String**](String.md)> |  | [optional]
-**to_date** | Option<[**String**](String.md)> |  | [optional]
+**from_date** | Option<**String**> |  | [optional]
+**to_date** | Option<**String**> |  | [optional]
 **time_increment** | Option<[**models::CreateAdInsightsReportRequestTimeIncrement**](CreateAdInsightsReportRequestTimeIncrement.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

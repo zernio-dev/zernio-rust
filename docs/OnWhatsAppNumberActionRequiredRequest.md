@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **reason** | Option<**String**> |  | [optional]
 **requirements** | Option<[**Vec<models::OnWhatsAppNumberActionRequiredRequestRequirementsInner>**](OnWhatsAppNumberActionRequiredRequestRequirementsInner.md)> | Every requirement on the order with the reviewer's current verdict. Omitted when the order's requirements could not be read. | [optional]
 **reviewed_at** | Option<**String**> | When the reviewer last commented on the order. Omitted when there is no reviewer comment. | [optional]
-**number** | Option<[**models::OnWhatsAppNumberDeclinedRequestNumber**](OnWhatsAppNumberDeclinedRequestNumber.md)> |  | [optional]
+**number** | Option<[**models::OnWhatsAppNumberActivatedRequestNumber**](OnWhatsAppNumberActivatedRequestNumber.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

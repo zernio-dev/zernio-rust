@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **headline** | Option<**String**> | One headline pinned to this rule. Omit to inherit the top-level headline. | [optional]
 **body** | Option<**String**> | One primary text pinned to this rule. Omit to inherit the top-level body. | [optional]
 **description** | Option<**String**> | One link description pinned to this rule. Omit to inherit the top-level description. | [optional]
-**placements** | [**models::MetaPlacementAssetsRulesInnerPlacements**](MetaPlacementAssetsRulesInnerPlacements.md) |  | 
+**placements** | [**models::CreateStandaloneAdRequestPlacements**](CreateStandaloneAdRequestPlacements.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

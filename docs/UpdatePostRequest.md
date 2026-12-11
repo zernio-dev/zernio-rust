@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **media_items** | Option<[**Vec<models::MediaItem>**](MediaItem.md)> |  | [optional]
 **platforms** | Option<[**Vec<models::UpdatePostRequestPlatformsInner>**](UpdatePostRequestPlatformsInner.md)> | Target platforms and accounts for this post. Each item must include platform and accountId. | [optional]
 **scheduled_for** | Option<**String**> |  | [optional]
-**publish_now** | Option<**bool**> | Publishes the post now. Without `platforms`, the post's platforms are kept as they are: when every platform left to publish has failed, this returns 409 `invalid_resource_state` and changes nothing. Republish failed platforms with `POST /v1/posts/{postId}/retry`. | [optional][default to false]
+**publish_now** | Option<**bool**> |  | [optional][default to false]
 **is_draft** | Option<**bool**> | When omitted, the post keeps its current draft status. Send `false` to promote a draft to scheduled (combined with `scheduledFor`, `publishNow`, or a queue). | [optional]
 **requires_approval** | Option<**bool**> | Send true on a draft to submit it for approval: it becomes pending_approval and publishes only after POST /v1/posts/{postId}/review approves it, and fires the post.pending_approval webhook. Cannot be combined with isDraft, publishNow, queuedFromProfile or queueId. Returns 409 when the post is not a draft. | [optional]
 **timezone** | Option<**String**> |  | [optional]

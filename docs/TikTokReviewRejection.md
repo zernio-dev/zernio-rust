@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **forbidden_placements** | Option<**Vec<String>**> |  | [optional]
 **forbidden_ages** | Option<**Vec<String>**> |  | [optional]
 **forbidden_locations** | Option<**Vec<String>**> |  | [optional]
-**content** | Option<[**models::TikTokReviewRejectionContent**](TikTokReviewRejectionContent.md)> |  | [optional]
+**content** | Option<[**models::GetAdReview200ResponseReviewRejectionsInnerContent**](GetAdReview200ResponseReviewRejectionsInnerContent.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

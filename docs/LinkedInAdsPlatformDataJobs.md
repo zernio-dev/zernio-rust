@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**headline** | [**models::LinkedInAdsPlatformDataJobsHeadline**](LinkedInAdsPlatformDataJobsHeadline.md) |  | 
-**button_label** | [**models::LinkedInAdsPlatformDataJobsButtonLabel**](LinkedInAdsPlatformDataJobsButtonLabel.md) |  | 
+**headline** | [**models::LinkedInAdsPlatformDataFollowerHeadline**](LinkedInAdsPlatformDataFollowerHeadline.md) |  | 
+**button_label** | [**models::LinkedInAdsPlatformDataFollowerHeadline**](LinkedInAdsPlatformDataFollowerHeadline.md) |  | 
 **logo_url** | Option<**String**> |  | [optional]
 **organization_name** | Option<**String**> |  | [optional]
 **show_member_profile_photo** | Option<**bool**> | Defaults to true. | [optional]

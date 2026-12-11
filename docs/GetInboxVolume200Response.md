@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **success** | Option<**bool**> |  | [optional]
-**from** | Option<[**String**](String.md)> |  | [optional]
-**to** | Option<[**String**](String.md)> |  | [optional]
+**from** | Option<**String**> |  | [optional]
+**to** | Option<**String**> |  | [optional]
 **summary** | Option<[**models::GetInboxVolume200ResponseSummary**](GetInboxVolume200ResponseSummary.md)> |  | [optional]
 **timeseries** | Option<[**Vec<models::GetInboxVolume200ResponseTimeseriesInner>**](GetInboxVolume200ResponseTimeseriesInner.md)> |  | [optional]
 **by_platform** | Option<[**Vec<models::GetInboxVolume200ResponseByPlatformInner>**](GetInboxVolume200ResponseByPlatformInner.md)> |  | [optional]

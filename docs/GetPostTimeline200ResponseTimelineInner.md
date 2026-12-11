@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | Option<[**String**](String.md)> | Date in YYYY-MM-DD format | [optional]
+**date** | Option<**String**> | Date in YYYY-MM-DD format | [optional]
 **platform** | Option<**String**> | Platform name (e.g. instagram, tiktok) | [optional]
 **platform_post_id** | Option<**String**> | Platform-specific post ID | [optional]
 **impressions** | Option<**i32**> | Total impressions on this date | [optional]

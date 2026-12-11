@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | [**String**](String.md) |  | 
+**date** | **String** |  | 
 **checks** | **i32** | Checks the schedule would have run that day. 0 on a day it skips. | 
 **evaluated** | **i32** | The most objects any of the day's checks judged. | 
 **matched** | **i32** | The most objects any of the day's checks matched. | 
