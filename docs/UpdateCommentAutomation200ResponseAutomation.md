@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **trigger** | Option<**Trigger**> |  (enum: comment, live_comment, story_reply, story_mention) | [optional]
 **account_id** | Option<**String**> |  | [optional]
 **platform_post_id** | Option<**String**> |  | [optional]
+**target_type** | Option<**TargetType**> | ad: platformPostId is the Meta ad id the automation answers every post of. (enum: post, ad) | [optional]
 **keywords** | Option<**Vec<String>**> |  | [optional]
 **match_mode** | Option<**MatchMode**> | How a keyword is compared with the comment. 'contains' (default) matches anywhere, even inside another word (keyword 'app' fires on 'happy'). 'word' matches the keyword only as a standalone word. 'exact' requires the whole comment to be exactly the keyword. (enum: exact, contains, word) | [optional]
 **exclude_keywords** | Option<**Vec<String>**> | Comments containing one of these never trigger the automation, even when a trigger keyword also matches. Compared using the same matchMode. | [optional]
