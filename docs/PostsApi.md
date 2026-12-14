@@ -182,7 +182,7 @@ Name | Type | Description  | Required | Notes
 > models::PostGetResponse get_post(post_id)
 Get post
 
-Fetch a single post by ID. For published posts, this returns platformPostUrl for each platform.  To wait for a post to publish, subscribe to the `post.published`, `post.failed` and `post.partial` webhooks instead of polling this endpoint. Each event carries the post, so no follow-up read is needed. 
+Fetch a single post created through Zernio by ID. For published posts, this returns platformPostUrl for each platform.  Passing a synced external post `_id` (from `GET /v1/external-posts` or `GET /v1/posts?source=external`) returns `404` `post_not_found`. To look up or import a single external post, call `POST /v1/posts/sync-external` with `accountId` and the platform `postId` or post `url` (requires `posts:write`). To read metrics for a stored external post ID, call `GET /v1/analytics?postId=`.  To wait for a post to publish, subscribe to the `post.published`, `post.failed` and `post.partial` webhooks instead of polling this endpoint. Each event carries the post, so no follow-up read is needed. 
 
 ### Parameters
 
