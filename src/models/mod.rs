@@ -4864,6 +4864,8 @@ pub mod instagram_platform_data_audio_configuration;
 pub use self::instagram_platform_data_audio_configuration::InstagramPlatformDataAudioConfiguration;
 pub mod instagram_platform_data_dropped_collaborators_inner;
 pub use self::instagram_platform_data_dropped_collaborators_inner::InstagramPlatformDataDroppedCollaboratorsInner;
+pub mod instagram_platform_data_poll;
+pub use self::instagram_platform_data_poll::InstagramPlatformDataPoll;
 pub mod instagram_platform_data_trial_params;
 pub use self::instagram_platform_data_trial_params::InstagramPlatformDataTrialParams;
 pub mod instagram_platform_data_user_tags_inner;
