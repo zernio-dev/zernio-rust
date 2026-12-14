@@ -25,8 +25,8 @@ Name | Type | Description | Notes
 **provider_error** | Option<[**models::AuthProviderError**](AuthProviderError.md)> |  | [optional]
 **analytics_sync** | Option<[**models::GetAllAccountsHealth200ResponseAccountsInnerAnalyticsSync**](GetAllAccountsHealth200ResponseAccountsInnerAnalyticsSync.md)> |  | [optional]
 **analytics_off** | Option<[**models::AnalyticsOff**](AnalyticsOff.md)> |  | [optional]
-**inbound_activity** | Option<[**models::InboundActivity**](InboundActivity.md)> |  | [optional]
-**coexistence_history_sync** | Option<[**models::CoexistenceHistorySync**](CoexistenceHistorySync.md)> |  | [optional]
+**inbound_activity** | Option<[**models::InboundActivity**](InboundActivity.md)> | Present on WhatsApp, Instagram and Facebook accounts. An active WhatsApp number with no inbound message or comment 24 hours after its latest connect gets an entry in issues, which never changes status. Null for accounts connected before tracking shipped, until their first inbound event or next connect. | [optional]
+**coexistence_history_sync** | Option<[**models::CoexistenceHistorySync**](CoexistenceHistorySync.md)> | WhatsApp accounts only. On `already_synced` an entry with the steps for a new import is added to `issues`, which never changes status. Null when no request ran for the current connection, and on numbers that are not in coexistence. | [optional]
 **publishing_restriction** | Option<[**models::GetAllAccountsHealth200ResponseAccountsInnerPublishingRestriction**](GetAllAccountsHealth200ResponseAccountsInnerPublishingRestriction.md)> |  | [optional]
 **messaging_restriction** | Option<[**models::GetAllAccountsHealth200ResponseAccountsInnerMessagingRestriction**](GetAllAccountsHealth200ResponseAccountsInnerMessagingRestriction.md)> |  | [optional]
 

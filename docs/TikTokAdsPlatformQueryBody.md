@@ -11,8 +11,8 @@ Name | Type | Description | Notes
 **dimensions** | **Vec<String>** | TikTok dimensions, 1 to 4. | 
 **metrics** | **Vec<String>** | TikTok metrics, up to 100. | 
 **filtering** | Option<[**Vec<models::MetaAdsPlatformQueryBodyFilteringInner>**](MetaAdsPlatformQueryBodyFilteringInner.md)> | TikTok filters of field, operator and value, up to 25. A filter on an entity finer than dataLevel is refused. | [optional]
-**from_date** | [**String**](String.md) | First day, YYYY-MM-DD, inclusive. | 
-**to_date** | [**String**](String.md) | Last day, YYYY-MM-DD, inclusive. | 
+**from_date** | **String** | First day, YYYY-MM-DD, inclusive. | 
+**to_date** | **String** | Last day, YYYY-MM-DD, inclusive. | 
 **page_size** | Option<**i32**> | Rows per page, up to 1,000. Defaults to 1,000. | [optional][default to 1000]
 **cursor** | Option<**String**> | The pagination.nextCursor of the previous page, unchanged. | [optional]
 

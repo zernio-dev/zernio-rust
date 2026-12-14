@@ -46,7 +46,7 @@ Name | Type | Description | Notes
 **engagement_rate_ranking** | Option<**String**> | Meta only, GET /v1/ads/{adId}/analytics only. Meta's `engagement_rate_ranking`, verbatim. On `summary` it is the last day's value. Absent when Meta reports none. | [optional]
 **conversion_rate_ranking** | Option<**String**> | Meta only, GET /v1/ads/{adId}/analytics only. Meta's `conversion_rate_ranking`, verbatim. On `summary` it is the last day's value. Absent when Meta reports none. | [optional]
 **last_synced_at** | Option<**String**> | Present on individual ads only, not on campaign aggregations. Null when the ad has never been synced or has no stored metrics in the range. | [optional]
-**date** | Option<[**String**](String.md)> |  | [optional]
+**date** | Option<**String**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

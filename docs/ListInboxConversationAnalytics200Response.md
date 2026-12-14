@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **success** | Option<**bool**> |  | [optional]
-**from** | Option<[**String**](String.md)> |  | [optional]
-**to** | Option<[**String**](String.md)> |  | [optional]
+**from** | Option<**String**> |  | [optional]
+**to** | Option<**String**> |  | [optional]
 **items** | Option<[**Vec<models::ListInboxConversationAnalytics200ResponseItemsInner>**](ListInboxConversationAnalytics200ResponseItemsInner.md)> |  | [optional]
 **pagination** | Option<[**models::ListInboxConversationAnalytics200ResponsePagination**](ListInboxConversationAnalytics200ResponsePagination.md)> |  | [optional]
 

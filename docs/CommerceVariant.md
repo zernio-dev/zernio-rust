@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **sku** | Option<**String**> |  | [optional]
 **barcode** | Option<**String**> |  | [optional]
 **price** | Option<[**models::CommerceMoney**](CommerceMoney.md)> |  | [optional]
-**compare_at_price** | Option<[**models::CommerceMoney**](CommerceMoney.md)> |  | [optional]
+**compare_at_price** | Option<[**models::CommerceMoney**](CommerceMoney.md)> | Strike-through price; null when the variant is not on sale. | [optional]
 **inventory_quantity** | Option<**i32**> | Units on hand; null when inventory is not tracked. | [optional]
 **available_for_sale** | Option<**bool**> |  | [optional]
 **options** | Option<[**Vec<models::CreateCommerceProductVariantsRequestVariantsInnerOptionsInner>**](CreateCommerceProductVariantsRequestVariantsInnerOptionsInner.md)> |  | [optional]

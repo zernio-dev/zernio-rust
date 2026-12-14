@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**day** | Option<[**String**](String.md)> |  | [optional]
+**day** | Option<**String**> |  | [optional]
 **conversions** | Option<**i32**> |  | [optional]
 **missed** | Option<**i32**> |  | [optional]
 

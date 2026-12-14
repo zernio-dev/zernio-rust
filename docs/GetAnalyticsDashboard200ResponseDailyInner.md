@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | Option<[**String**](String.md)> |  | [optional]
+**date** | Option<**String**> |  | [optional]
 **impressions** | Option<**i32**> |  | [optional]
 **reach** | Option<**i32**> |  | [optional]
 **engagement** | Option<**i32**> | Likes, comments, shares and saves received that day. | [optional]

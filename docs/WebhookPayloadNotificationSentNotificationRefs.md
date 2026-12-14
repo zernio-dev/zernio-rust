@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**post** | Option<[**models::WebhookPayloadNotificationSentNotificationRefsPost**](WebhookPayloadNotificationSentNotificationRefsPost.md)> |  | [optional]
+**post** | Option<[**models::WebhookPayloadCampaignSubmissionParticipant**](WebhookPayloadCampaignSubmissionParticipant.md)> |  | [optional]
 **platforms** | Option<[**Vec<models::WebhookPayloadNotificationSentNotificationRefsPlatformsInner>**](WebhookPayloadNotificationSentNotificationRefsPlatformsInner.md)> | Every platform of the post that failed in this notification. | [optional]
 **account** | Option<[**models::WebhookPayloadNotificationSentNotificationRefsAccount**](WebhookPayloadNotificationSentNotificationRefsAccount.md)> |  | [optional]
 **api_key** | Option<[**models::WebhookPayloadNotificationSentNotificationRefsApiKey**](WebhookPayloadNotificationSentNotificationRefsApiKey.md)> |  | [optional]

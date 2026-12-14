@@ -235,7 +235,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_ai_provider_key
 
-> models::DeleteAiProviderKey200Response delete_ai_provider_key(provider)
+> models::SetAiProviderKey200Response delete_ai_provider_key(provider)
 Remove an AI provider key
 
 Removes your key for one provider; AI steps go back to Zernio's. Succeeds when no key was set. In a workspace this removes the workspace's key, which only its owner or an admin may do.
@@ -249,7 +249,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::DeleteAiProviderKey200Response**](deleteAiProviderKey_200_response.md)
+[**models::SetAiProviderKey200Response**](setAiProviderKey_200_response.md)
 
 ### Authorization
 
@@ -879,7 +879,7 @@ Name | Type | Description  | Required | Notes
 > models::ListAutomations200Response list_automations(account_id, ad_account_id, q, kind, limit, cursor)
 List automations
 
-Lists the automations on the profiles your key can reach, newest first, across every kind: ad rules, event automations, scheduled automations, sequences, comment to DM and flows. One `cursor` pages them all.  Each kind is listed only for callers its own route lets read it; the others are left out, never an error:  - **Sequences and comment to DM** need inbox access and a key with the `messages` group, as `/v1/sequences` and `/v1/comment-automations` do. - **Flows** need inbox access and a full-access key, as `/v1/workflows` does. - **Ad rules, event and scheduled automations** need only access to their profile, as reading, pausing and deleting them does. Creating, editing, activating or previewing an ad rule needs ads access. 
+Lists the automations on the profiles your key can reach, newest first, across every kind: ad rules, event automations, scheduled automations, sequences, comment to DM and flows. One `cursor` pages them all.  Each kind is listed only for callers its own route lets read it; the others are left out, never an error:  - **Sequences and comment to DM** need inbox access and a key with the `messages` group, as `/v1/sequences` and `/v1/comment-automations` do. - **Flows** need inbox access and a full-access key, as `/v1/workflows` does. - **Ad rules, event and scheduled automations** need only access to their profile, as reading, pausing and deleting them does. Creating, editing, activating or previewing an ad rule needs the ads add-on. 
 
 ### Parameters
 

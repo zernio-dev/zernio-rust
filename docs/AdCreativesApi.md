@@ -412,7 +412,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_ad_creatives
 
-> models::ListAdCreatives200Response list_ad_creatives(account_id, ad_account_id, fields, limit, after)
+> models::GetAdsActivityLog200Response list_ad_creatives(account_id, ad_account_id, fields, limit, after)
 Creative library
 
 Lists the creatives saved in a Meta ad account so you can reuse one in a new ad.  Lists the ad account's creative library (Meta's `/act_X/adcreatives`), rows returned verbatim. The default projection covers id, name, status, object type, thumbnail, object_story_spec / asset_feed_spec and url_tags; `fields` is a raw-passthrough override. Any creative id here is reusable on the create endpoints via `existingCreativeId`.
@@ -430,7 +430,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::ListAdCreatives200Response**](listAdCreatives_200_response.md)
+[**models::GetAdsActivityLog200Response**](getAdsActivityLog_200_response.md)
 
 ### Authorization
 
@@ -446,7 +446,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_ad_images
 
-> models::ListAdImages200Response list_ad_images(account_id, ad_account_id, fields, limit, after)
+> models::GetAdsActivityLog200Response list_ad_images(account_id, ad_account_id, fields, limit, after)
 Ad image library
 
 Lists the images in a Meta ad account's library so you can reuse one in a creative.  Lists the ad account's image library (Meta's `/act_X/adimages`), rows returned verbatim. The default projection covers hash, url, name, dimensions and status; `fields` is a raw-passthrough override. Any `hash` here is reusable wherever Meta accepts `image_hash` (e.g. `imageHash` on POST /v1/ads/creatives).
@@ -464,7 +464,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::ListAdImages200Response**](listAdImages_200_response.md)
+[**models::GetAdsActivityLog200Response**](getAdsActivityLog_200_response.md)
 
 ### Authorization
 
@@ -480,7 +480,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_ad_videos
 
-> models::ListAdVideos200Response list_ad_videos(account_id, ad_account_id, fields, limit, after)
+> models::GetAdsActivityLog200Response list_ad_videos(account_id, ad_account_id, fields, limit, after)
 Ad video library
 
 Lists the videos in a Meta ad account's library, including ones uploaded elsewhere, so you can reuse one across ads.  It lists the ad account's video library (Meta's `/act_X/advideos`), rows returned verbatim. The default projection covers id, title, status, poster frames, length and `source` (the playable MP4). `fields` is a raw-passthrough override.  Any `id` here is reusable as `video.id` on the create endpoints, so N ads that differ only in copy share one upload.  ### Previewing with `source`  `source` lets you PLAY a video before picking it, which a poster frame alone can't settle when several videos share a first frame.  It is a signed CDN URL that EXPIRES, so treat it as good for preview at selection time only. Never persist it; re-list to get a fresh one.  ### Videos uploaded elsewhere  This is the only way to reach a video uploaded OUTSIDE Zernio (Ads Manager, another tool). Videos we uploaded also come back as `creative.videoId` on GET /v1/ads.  ### Readiness and uploads  Meta transcodes asynchronously, so a row is only usable once `status.video_status` reads `ready`.  Upload a new video via POST /v1/ads/videos, or inline via `video.url` on POST /v1/ads/create. 
@@ -498,7 +498,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::ListAdVideos200Response**](listAdVideos_200_response.md)
+[**models::GetAdsActivityLog200Response**](getAdsActivityLog_200_response.md)
 
 ### Authorization
 

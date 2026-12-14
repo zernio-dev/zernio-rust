@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **agent_id** | **String** |  | 
 **channel** | **String** |  | 
-**rollout** | [**models::BusinessAgentSettingsRollout**](BusinessAgentSettingsRollout.md) |  | 
+**rollout** | [**models::GetCommentLinkTracking200Response**](GetCommentLinkTracking200Response.md) |  | 
 **handoff** | Option<[**models::BusinessAgentSettingsHandoff**](BusinessAgentSettingsHandoff.md)> |  | [optional]
 **followup** | Option<[**models::BusinessAgentSettingsFollowup**](BusinessAgentSettingsFollowup.md)> |  | [optional]
 **ai_audience** | Option<**AiAudience**> | EVERYONE answers all consumers; ALLOWLISTED_ONLY answers only the allowlist and needs no payment method. (enum: EVERYONE, ALLOWLISTED_ONLY, ) | [optional]

@@ -90,7 +90,7 @@ Name | Type | Description  | Required | Notes
 
 ## approve_whats_app_group_join_requests
 
-> models::UnpublishPost200Response approve_whats_app_group_join_requests(group_id, account_id, approve_whats_app_group_join_requests_request)
+> models::UnpublishPost200Response approve_whats_app_group_join_requests(group_id, account_id, remove_whats_app_group_participants_request)
 Approve join requests
 
 Approve pending join requests for a WhatsApp group.  Not available on [Coexistence](/platforms/whatsapp/connect#whatsapp-business-app-coexistence) numbers. Requires a Cloud API-only number. 
@@ -102,7 +102,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **group_id** | **String** | Group ID | [required] |
 **account_id** | **String** | WhatsApp account ID | [required] |
-**approve_whats_app_group_join_requests_request** | [**ApproveWhatsAppGroupJoinRequestsRequest**](ApproveWhatsAppGroupJoinRequestsRequest.md) |  | [required] |
+**remove_whats_app_group_participants_request** | [**RemoveWhatsAppGroupParticipantsRequest**](RemoveWhatsAppGroupParticipantsRequest.md) |  | [required] |
 
 ### Return type
 
@@ -152,7 +152,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_whats_app_dataset
 
-> models::CreateWhatsAppDataset200Response create_whats_app_dataset(delete_whatsapp_business_username_request)
+> models::CreateWhatsAppDataset200Response create_whats_app_dataset(send_typing_indicator_request)
 Provision CTWA dataset
 
 Creates (or fetches, if one already exists) the Meta dataset that Click-to-WhatsApp ad events are reported against via the Conversions API, and persists its ID on the account as `metadata.metaCapiDatasetId`.  The call is GET-first idempotent: a WABA can only own one CTWA dataset, so a second call after a successful provision is a safe no-op that returns the same ID with `created: false`.  Requires the connected WhatsApp account's token to carry the `whatsapp_business_manage_events` permission. If the permission is missing the endpoint returns 422 with a message asking the user to reconnect the account. 
@@ -162,7 +162,7 @@ Creates (or fetches, if one already exists) the Meta dataset that Click-to-Whats
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**delete_whatsapp_business_username_request** | [**DeleteWhatsappBusinessUsernameRequest**](DeleteWhatsappBusinessUsernameRequest.md) |  | [required] |
+**send_typing_indicator_request** | [**SendTypingIndicatorRequest**](SendTypingIndicatorRequest.md) |  | [required] |
 
 ### Return type
 
@@ -397,7 +397,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_whatsapp_business_username
 
-> models::UpdateYoutubeDefaultPlaylist200Response delete_whatsapp_business_username(delete_whatsapp_business_username_request)
+> models::UpdateYoutubeDefaultPlaylist200Response delete_whatsapp_business_username(send_typing_indicator_request)
 Delete business username
 
 Release the currently claimed WhatsApp Business username from the account. After deletion the username becomes available for other accounts to claim. 
@@ -407,7 +407,7 @@ Release the currently claimed WhatsApp Business username from the account. After
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**delete_whatsapp_business_username_request** | [**DeleteWhatsappBusinessUsernameRequest**](DeleteWhatsappBusinessUsernameRequest.md) |  | [required] |
+**send_typing_indicator_request** | [**SendTypingIndicatorRequest**](SendTypingIndicatorRequest.md) |  | [required] |
 
 ### Return type
 
@@ -430,7 +430,7 @@ Name | Type | Description  | Required | Notes
 > models::GetWhatsAppBlockStatus200Response get_whats_app_block_status(account_id, user)
 Check if a user is blocked
 
-Definitive blocked-state lookup for a single contact. Meta exposes no membership endpoint, so this reads Zernio's blocklist mirror (kept in sync by the block/unblock endpoints; the first call per account backfills the mirror from Meta's full list). Constant-time regardless of blocklist size.  While the mirror is still being copied from Meta, the call answers 503 with Retry-After instead of a non-definitive answer. 
+Definitive blocked-state lookup for a single contact. Meta exposes no membership endpoint, so this reads Zernio's blocklist mirror (kept in sync by the block/unblock endpoints; the first call per account backfills the mirror from Meta's full list). Constant-time regardless of blocklist size. 
 
 ### Parameters
 
@@ -1076,7 +1076,7 @@ Name | Type | Description  | Required | Notes
 
 ## reject_whats_app_group_join_requests
 
-> models::UnpublishPost200Response reject_whats_app_group_join_requests(group_id, account_id, reject_whats_app_group_join_requests_request)
+> models::UnpublishPost200Response reject_whats_app_group_join_requests(group_id, account_id, remove_whats_app_group_participants_request)
 Reject join requests
 
 Reject pending join requests for a WhatsApp group.  Not available on [Coexistence](/platforms/whatsapp/connect#whatsapp-business-app-coexistence) numbers. Requires a Cloud API-only number. 
@@ -1088,7 +1088,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **group_id** | **String** | Group ID | [required] |
 **account_id** | **String** | WhatsApp account ID | [required] |
-**reject_whats_app_group_join_requests_request** | [**RejectWhatsAppGroupJoinRequestsRequest**](RejectWhatsAppGroupJoinRequestsRequest.md) |  | [required] |
+**remove_whats_app_group_participants_request** | [**RemoveWhatsAppGroupParticipantsRequest**](RemoveWhatsAppGroupParticipantsRequest.md) |  | [required] |
 
 ### Return type
 
@@ -1262,7 +1262,7 @@ Name | Type | Description  | Required | Notes
 
 ## unblock_whats_app_users
 
-> models::UnblockWhatsAppUsers200Response unblock_whats_app_users(unblock_whats_app_users_request)
+> models::UnblockWhatsAppUsers200Response unblock_whats_app_users(block_whats_app_users_request)
 Unblock users
 
 Unblock one or more previously blocked WhatsApp users on this number. Up to 1,000 users per request; per-user failures are reported in `failed` without failing the rest of the batch. 
@@ -1272,7 +1272,7 @@ Unblock one or more previously blocked WhatsApp users on this number. Up to 1,00
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**unblock_whats_app_users_request** | [**UnblockWhatsAppUsersRequest**](UnblockWhatsAppUsersRequest.md) |  | [required] |
+**block_whats_app_users_request** | [**BlockWhatsAppUsersRequest**](BlockWhatsAppUsersRequest.md) |  | [required] |
 
 ### Return type
 
@@ -1473,7 +1473,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_whats_app_template_by_id
 
-> models::UpdateWhatsAppTemplateById200Response update_whats_app_template_by_id(template_id, update_whats_app_template_by_id_request)
+> models::UpdateWhatsAppTemplate200Response update_whats_app_template_by_id(template_id, update_whats_app_template_by_id_request)
 Update template by id
 
 Update one variant's components and/or its message_send_ttl_seconds by its Meta id. Name, language and category cannot change.  ### Editing limits  - Meta only allows editing templates in `APPROVED`, `REJECTED` or `PAUSED` state. - An approved template can be edited once per 24 hours and up to 10 times per 30 days. - A variant already in `PENDING` cannot be edited again until Meta finishes reviewing it.  ### Review  A component update sends the variant back to Meta for review, so the `status` returned here is normally `PENDING`. A TTL-only update keeps an APPROVED variant approved.  The final outcome arrives on the `whatsapp.template.status_updated` webhook (which carries the variant's `templateId` and `language`). 
@@ -1488,7 +1488,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::UpdateWhatsAppTemplateById200Response**](updateWhatsAppTemplateById_200_response.md)
+[**models::UpdateWhatsAppTemplate200Response**](updateWhatsAppTemplate_200_response.md)
 
 ### Authorization
 

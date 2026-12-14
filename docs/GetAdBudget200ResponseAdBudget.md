@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **credit_cents** | Option<**i32**> | Promo and bonus credit in totalBalanceCents. Ad spend never uses it; only balanceCents pays ads. 0 when there is none. | [optional]
 **internal_billing** | Option<**bool**> | True for a Zernio internal-testing workspace, whose ads are not paid from the balance. | [optional]
 **ads_ever_spent** | Option<**bool**> | Whether these ad accounts by Zernio have spent anything yet. False for new accounts with no spend. | [optional]
-**negative_breakdown** | Option<[**models::GetAdBudget200ResponseAdBudgetNegativeBreakdown**](GetAdBudget200ResponseAdBudgetNegativeBreakdown.md)> |  | [optional]
+**negative_breakdown** | Option<[**models::GetBalance200ResponseNegativeBreakdown**](GetBalance200ResponseNegativeBreakdown.md)> |  | [optional]
 **fee_bps** | **i32** | The Zernio fee on media spend, in basis points (500 = 5%). | 
 **spend_today_cents** | **i32** |  | 
 **fee_today_cents** | **i32** |  | 

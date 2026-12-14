@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **truncated** | Option<**bool**> | Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text. | [optional]
 **event** | **Event** |  (enum: review.restored) | 
 **review** | [**models::ReviewWebhookReview**](ReviewWebhookReview.md) |  | 
-**account** | [**models::WebhookPayloadReviewNewAccount**](WebhookPayloadReviewNewAccount.md) |  | 
+**account** | [**models::WebhookPayloadMentionAccount**](WebhookPayloadMentionAccount.md) |  | 
 **timestamp** | **String** | UTC time at which Zernio generated this event (set once when the event payload is built, before delivery is queued). Retries and redeliveries keep the original value, so it reflects the event, not the delivery attempt. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

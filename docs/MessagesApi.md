@@ -642,7 +642,7 @@ Name | Type | Description  | Required | Notes
 
 ## remove_message_reaction
 
-> models::RemoveMessageReaction200Response remove_message_reaction(conversation_id, message_id, account_id)
+> models::AddMessageReaction200Response remove_message_reaction(conversation_id, message_id, account_id)
 Remove reaction
 
 Remove a reaction from a message.  ### Platform support  - Telegram: send empty reaction array to clear - WhatsApp: send empty emoji to remove - Instagram and Facebook Messenger: sends Meta's `unreact` action; the emoji does not need to be repeated - Slack: removes the reaction we previously sent on that message - iMessage: retracts your existing tapback or emoji reaction on the message (400 when you have none) - All others: returns 400 (not supported) 
@@ -658,7 +658,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::RemoveMessageReaction200Response**](removeMessageReaction_200_response.md)
+[**models::AddMessageReaction200Response**](addMessageReaction_200_response.md)
 
 ### Authorization
 

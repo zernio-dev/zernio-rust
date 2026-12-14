@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **account_id** | **String** |  | 
-**date** | [**String**](String.md) |  | 
+**date** | **String** |  | 
 **impressions** | Option<**i32**> |  | [optional]
 **views** | Option<**i32**> |  | [optional]
 **clicks** | Option<**i32**> |  | [optional]

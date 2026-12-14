@@ -5,7 +5,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **entity_type** | Option<**EntityType**> | Who applies: a `business`, or an `individual` (a sole trader, for example). (enum: business, individual) | [optional][default to Business]
-**profile_id** | Option<**String**> | A profile of the workspace to link the business to (404 when it is not one). | [optional]
 **legal_name** | **String** | The business's registered name, or the person's full legal name with `entityType: individual`. | 
 **website** | **String** | The business's website (http or https). | 
 **industry** | **Industry** | The business's industry. `crypto`, `gambling`, `finance`, `health`, `weight_loss`, `political`, `dating`, `adult`, `weapons` and `tobacco` are refused (400): Meta and Google restrict them. (enum: ecommerce, software, agency, professional_services, education, hospitality, local_services, media, real_estate, nonprofit, other, crypto, gambling, finance, health, weight_loss, political, dating, adult, weapons, tobacco) | 

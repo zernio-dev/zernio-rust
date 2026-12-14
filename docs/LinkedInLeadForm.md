@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**models::LinkedInLeadFormId**](LinkedInLeadFormId.md) |  | 
+**id** | [**models::UpdateAdSetRequestRegionalRegulationIdentitiesValue**](UpdateAdSetRequestRegionalRegulationIdentitiesValue.md) |  | 
 **owner** | [**models::LinkedInLeadFormOwner**](LinkedInLeadFormOwner.md) |  | 
 **name** | **String** |  | 
 **state** | **String** | One of DRAFT, PUBLISHED or ARCHIVED. | 

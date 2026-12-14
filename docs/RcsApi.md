@@ -316,7 +316,7 @@ Name | Type | Description  | Required | Notes
 
 ## send_rcs_message
 
-> models::SendRcsMessage200Response send_rcs_message(send_rcs_message_request, idempotency_key)
+> models::SendSms200Response send_rcs_message(send_rcs_message_request, idempotency_key)
 Send an RCS message
 
 Sends an RCS message from one of your agents.  - Use `text` for a plain message or `content` for rich content (card, carousel, media, suggestion chips). - Before launch an agent only reaches test phones that accepted the invite. - With the agent's `smsFallbackFrom` set, phones without RCS get `fallbackText` (default: the message's readable text) as SMS.  Send an `Idempotency-Key` header to make retries safe.  ### Webhooks  Replies and status arrive as webhooks with `platform: \"rcs\"`:  - `message.received` (a tapped chip carries its postback in `metadata.postbackPayload`) - `message.delivered` - `message.read` - `message.failed` 
@@ -331,7 +331,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::SendRcsMessage200Response**](sendRcsMessage_200_response.md)
+[**models::SendSms200Response**](sendSms_200_response.md)
 
 ### Authorization
 

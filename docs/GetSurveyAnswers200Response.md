@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**from_date** | [**String**](String.md) |  | 
-**to_date** | [**String**](String.md) |  | 
+**from_date** | **String** |  | 
+**to_date** | **String** |  | 
 **answers** | [**Vec<models::GetSurveyAnswers200ResponseAnswersInner>**](GetSurveyAnswers200ResponseAnswersInner.md) |  | 
 **other** | Option<[**models::GetSurveyAnswers200ResponseOther**](GetSurveyAnswers200ResponseOther.md)> |  | [optional]
 

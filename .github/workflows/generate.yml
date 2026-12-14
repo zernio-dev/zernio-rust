@@ -22,6 +22,9 @@ jobs:
 
   generate:
     if: github.event_name != 'repository_dispatch'
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
     # Serialize runs: two dispatches computing the same next version from the same
     # tag state double-publish (2026-08-21: two runs both computed 0.0.723 and the
     # second was rejected by crates.io).
@@ -40,9 +43,18 @@ jobs:
           # Explicit ref: for repository_dispatch, the default github.sha is
           # resolved at dispatch time, so a run queued behind another run
           # checks out a tip that misses the earlier push and then conflicts.
-          ref: main
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
+
+      - name: Add swap for the generated crate
+        run: |
+          sudo swapoff -a
+          sudo fallocate -l 16G /mnt/rust-swapfile
+          sudo chmod 600 /mnt/rust-swapfile
+          sudo mkswap /mnt/rust-swapfile
+          sudo swapon /mnt/rust-swapfile
+          free -h
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
@@ -71,17 +83,18 @@ jobs:
 
       - name: Fetch latest OpenAPI spec
         run: |
-          curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o openapi.yaml https://zernio.com/openapi.json
+          curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/openapi.json" https://zernio.com/openapi.json
           echo "Fetched OpenAPI spec"
 
       - name: Generate SDK
         run: |
+          rm -rf src/apis src/models src/lib.rs docs
           openapi-generator-cli generate \
-            -i openapi.yaml \
+            -i "$RUNNER_TEMP/openapi.json" \
             -g rust \
             -o . \
             --skip-validate-spec \
-            --additional-properties=packageName=zernio,library=reqwest \
+            --additional-properties=packageName=zernio,library=reqwest,useChrono=false \
             --git-user-id=zernio-dev \
             --git-repo-id=zernio-rust
 
@@ -112,12 +125,14 @@ jobs:
               f.write(content)
           "
 
-      # Switch from native-tls to rustls-tls to avoid native-tls upstream bugs
+      # Switch from native-tls to rustls to avoid native-tls upstream bugs
       # (e.g. v0.2.17 missing Protocol::Tlsv13 match arm) and remove system
-      # OpenSSL dependency. Pure Rust TLS is more portable for CI builds.
-      - name: Use rustls-tls instead of native-tls
+      # OpenSSL dependency. reqwest 0.13's rustls feature builds aws-lc-sys (needs
+      # a C compiler) and verifies against the OS trust store, not bundled roots.
+      - name: Use rustls instead of native-tls
         run: |
-          sed -i 's/default = \["native-tls"\]/default = ["rustls-tls"]/' Cargo.toml
+          sed -i 's/default = \["native-tls"\]/default = ["rustls"]/' Cargo.toml
+          grep -q '^default = \["rustls"\]$' Cargo.toml
 
       # The generator copies the whole OpenAPI info.description into Cargo.toml, and
       # crates.io rejects descriptions over 1000 characters (2026-12-11: publish 400
@@ -134,6 +149,35 @@ jobs:
         run: |
           committed=$(git show HEAD:Cargo.toml | grep -m1 '^version = ')
           sed -i "0,/^version = .*/s//${committed}/" Cargo.toml
+
+      - name: Wire the v2 module into the crate
+        run: python3 scripts/wire-v2.py
+
+      - name: Fetch v2 SDK spec
+        id: v2spec
+        env:
+          SDK_V2_URL: ${{ github.event.client_payload.sdkV2Url || 'https://zernio.com/openapi-v2.sdk.json' }}
+        run: |
+          if curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/openapi-v2.sdk.json" "$SDK_V2_URL"; then
+            echo "fetched=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Could not fetch $SDK_V2_URL, keeping the committed src/v2 code"
+            echo "fetched=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate v2 SDK
+        if: steps.v2spec.outputs.fetched == 'true'
+        env:
+          OPENAPI_GENERATOR_JAR: ${{ runner.temp }}/openapi-generator-cli-7.23.0.jar
+        run: |
+          if ! (curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors --retry-max-time 600 --max-time 180 \
+                  -o "$OPENAPI_GENERATOR_JAR" \
+                  "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.23.0/openapi-generator-cli-7.23.0.jar" \
+                && scripts/generate-v2.sh "$RUNNER_TEMP/openapi-v2.sdk.json" && cargo fmt && cargo build --no-default-features --features rustls,v2 && cargo test --no-default-features --features rustls,v2); then
+            echo "::warning::v2 jar download, generation, build or tests failed, keeping the committed src/v2 code"
+            git checkout -- src/v2
+            git clean -fdq src/v2
+          fi
 
       - name: Format code
         run: cargo fmt || true
@@ -155,8 +199,9 @@ jobs:
           fi
 
       - name: Get next version
-        if: steps.changes.outputs.has_changes == 'true'
         id: version
+        env:
+          HAS_CHANGES: ${{ steps.changes.outputs.has_changes }}
         run: |
           # Base = max(highest tag, highest published crate). git describe alone
           # gets stuck when a run publishes but dies before tagging (crates.io
@@ -167,17 +212,25 @@ jobs:
           ZERNIO_PUBLISHED=$(curl -sf --retry 3 https://index.crates.io/ze/rn/zernio | jq -r '.vers' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || echo "0.0.0")
           LATE_PUBLISHED=$(curl -sf --retry 3 https://index.crates.io/la/te/late | jq -r '.vers' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || echo "0.0.0")
           BASE=$(printf '%s\n' "${TAG_VERSION:-0.0.0}" "${ZERNIO_PUBLISHED:-0.0.0}" "${LATE_PUBLISHED:-0.0.0}" | sort -V | tail -1)
-          CARGO_VERSION=$(echo "$BASE" | awk -F. '{printf "%d.%d.%d", $1, $2, $3+1}')
+          COMMITTED=$(git show HEAD:Cargo.toml | sed -n 's/^version = "\(.*\)"$/\1/p' | head -1)
+          RELEASE=$HAS_CHANGES
+          if [ "$(printf '%s\n' "${COMMITTED:-0.0.0}" "$BASE" | sort -V | tail -1)" != "$BASE" ]; then
+            CARGO_VERSION=$COMMITTED
+            RELEASE=true
+          else
+            CARGO_VERSION=$(echo "$BASE" | awk -F. '{printf "%d.%d.%d", $1, $2, $3+1}')
+          fi
           echo "new_version=v$CARGO_VERSION" >> $GITHUB_OUTPUT
           echo "cargo_version=$CARGO_VERSION" >> $GITHUB_OUTPUT
+          echo "release=$RELEASE" >> $GITHUB_OUTPUT
 
       - name: Update Cargo.toml version
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.version.outputs.release == 'true' && github.ref == 'refs/heads/main'
         run: |
           sed -i "s/^version = .*/version = \"${{ steps.version.outputs.cargo_version }}\"/" Cargo.toml || true
 
       - name: Commit and push
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.version.outputs.release == 'true' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -193,34 +246,39 @@ jobs:
           # back-to-back pushes to main. -X theirs: the replayed commit is a
           # full regeneration from a fresher spec fetch, so on conflicting
           # hunks the regenerated content wins instead of aborting the run.
+          pushed=false
           for attempt in 1 2 3; do
-            if git push; then break; fi
+            if git push; then pushed=true; break; fi
             echo "Push attempt $attempt failed; rebasing and retrying..."
             git pull --rebase -X theirs origin main
             sleep $((attempt * 5))
           done
+          if [ "$pushed" != true ]; then
+            echo "::error::Could not push the regenerated code, nothing is published"
+            exit 1
+          fi
 
       - name: Build
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.version.outputs.release == 'true' && github.ref == 'refs/heads/main'
         run: cargo build --release
 
       - name: Publish as zernio to crates.io
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.version.outputs.release == 'true' && github.ref == 'refs/heads/main'
         run: cargo publish --token ${{ secrets.CRATES_IO_TOKEN }}
 
       - name: Publish as late to crates.io
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.version.outputs.release == 'true' && github.ref == 'refs/heads/main'
         run: |
           sed -i 's/^name = "zernio"/name = "late"/' Cargo.toml
           cargo publish --allow-dirty --token ${{ secrets.CRATES_IO_TOKEN }}
 
       - name: Restore Cargo.toml package name
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.version.outputs.release == 'true' && github.ref == 'refs/heads/main'
         run: |
           sed -i 's/^name = "late"/name = "zernio"/' Cargo.toml
 
       - name: Create GitHub Release
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.version.outputs.release == 'true' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v1
         with:
           tag_name: ${{ steps.version.outputs.new_version }}

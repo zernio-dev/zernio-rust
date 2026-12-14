@@ -26,7 +26,7 @@ Method | HTTP request | Description
 
 ## check_whats_app_number_availability
 
-> models::CheckWhatsAppNumberAvailability200Response check_whats_app_number_availability(country, number_type, sms)
+> models::CheckPhoneNumberAvailability200Response check_whats_app_number_availability(country, number_type, sms)
 Check country availability
 
 Deprecated alias of `/v1/phone-numbers/availability`; same contract. New integrations should use that path.  A pre-purchase check, so you can warn BEFORE a customer invests in KYC (regulated review is async, 1-3 days). It tells you whether we have deliverable inventory, and what address the customer needs. Call this before starting the KYC form for regulated countries.  ### Address constraints  - `addressConstraint: geo`: the registered address MUST be in one of the returned `areas` (the only place we have stock). A different-area address passes pre-approval but the number can never be assigned. - `addressConstraint: country`: any in-country address works. - `addressConstraint: none`: field-only / instant country, no address. 
@@ -42,7 +42,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CheckWhatsAppNumberAvailability200Response**](checkWhatsAppNumberAvailability_200_response.md)
+[**models::CheckPhoneNumberAvailability200Response**](checkPhoneNumberAvailability_200_response.md)
 
 ### Authorization
 
@@ -58,7 +58,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_whats_app_number_kyc_link
 
-> models::CreatePhoneNumberKycLink200Response create_whats_app_number_kyc_link(create_whats_app_number_kyc_link_request)
+> models::CreatePhoneNumberKycLink200Response create_whats_app_number_kyc_link(create_phone_number_kyc_link_request)
 Create a hosted KYC link
 
 Deprecated alias of `/v1/phone-numbers/kyc/share`; same contract. New integrations should use that path.  Creates a single-use, 7-day hosted KYC link that your end customer completes WITHOUT a Zernio login. Useful when the person who holds the ID and address is not your team.  They fill the regulated verification on a Zernio-hosted page; the number provisions under YOUR account once they submit. Only regulated (KYC) countries are valid: a country that does not require KYC returns 400.  ### Options  - White-label the page with `branding` (your company name, logo, brand color). - Supply `redirect_url` to send the end customer back to your own site after a successful submit (completion params are appended; see below). - Listen for the `whatsapp.number.kyc_submitted` webhook to react when the form is completed. 
@@ -68,7 +68,7 @@ Deprecated alias of `/v1/phone-numbers/kyc/share`; same contract. New integratio
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**create_whats_app_number_kyc_link_request** | [**CreateWhatsAppNumberKycLinkRequest**](CreateWhatsAppNumberKycLinkRequest.md) |  | [required] |
+**create_phone_number_kyc_link_request** | [**CreatePhoneNumberKycLinkRequest**](CreatePhoneNumberKycLinkRequest.md) |  | [required] |
 
 ### Return type
 
@@ -149,7 +149,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_whats_app_number_remediation
 
-> models::GetWhatsAppNumberRemediation200Response get_whats_app_number_remediation(id)
+> models::GetPhoneNumberRemediation200Response get_whats_app_number_remediation(id)
 Get declined requirements
 
 Deprecated alias of `/v1/phone-numbers/{id}/remediate`; same contract. New integrations should use that path.  For a number in `regulatory_declined`, returns ONLY the requirements the reviewer flagged declined, as a form spec (same shape as the KYC form GET).  The customer fixes only those, because Telnyx supports correcting a declined requirement group and re-submitting it (no new number/group).  Falls back to the full spec if the provider exposes no per-requirement flags. 
@@ -163,7 +163,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::GetWhatsAppNumberRemediation200Response**](getWhatsAppNumberRemediation_200_response.md)
+[**models::GetPhoneNumberRemediation200Response**](getPhoneNumberRemediation_200_response.md)
 
 ### Authorization
 
@@ -305,7 +305,7 @@ This endpoint does not need any parameter.
 
 ## move_whats_app_number_to_profile
 
-> models::MoveWhatsAppNumberToProfile200Response move_whats_app_number_to_profile(id, move_whats_app_number_to_profile_request)
+> models::MoveWhatsAppNumberToProfile200Response move_whats_app_number_to_profile(id, move_account_to_profile_request)
 Move a number to another profile
 
 Move a provisioned number to a different profile.  A number is not a single record. These all carry a profileId, and this endpoint moves them together:  - the number itself - hidden telephony owner accounts (platform `phone`, plus `sms` when SMS is enabled) - the `whatsapp` account, once WhatsApp is connected  ### Why not `PATCH /v1/accounts/{accountId}`  That endpoint moves the account only and leaves the number itself pinned to its original profile, which splits the number across two profiles.  Connecting a Zernio-provisioned number from any profile but its own is rejected with a `409` (`WHATSAPP_NUMBER_PINNED_TO_PROFILE`). This endpoint is how you re-home the number first, so it can then be connected from the new profile.  ### Notes  - `id` is the number record id from `GET /v1/phone-numbers`, not an account id. - The destination profile may already hold other numbers. 
@@ -316,7 +316,7 @@ Move a provisioned number to a different profile.  A number is not a single reco
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** | WhatsAppPhoneNumber id. | [required] |
-**move_whats_app_number_to_profile_request** | [**MoveWhatsAppNumberToProfileRequest**](MoveWhatsAppNumberToProfileRequest.md) |  | [required] |
+**move_account_to_profile_request** | [**MoveAccountToProfileRequest**](MoveAccountToProfileRequest.md) |  | [required] |
 
 ### Return type
 

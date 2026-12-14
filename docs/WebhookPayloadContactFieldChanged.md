@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **profiles** | Option<[**Vec<models::WebhookProfilesInner>**](WebhookProfilesInner.md)> | The profiles this event belongs to, each with the externalId you set on it (null when none is set). Use it to route the event to your tenant without storing Zernio profile ids.  Present on every event tied to a profile, absent on events that belong to none. Events spanning several profiles (a post published to accounts of different profiles) list each once.  | [optional]
 **event** | **Event** |  (enum: contact.field_changed) | 
 **timestamp** | **String** |  | 
-**contact** | [**models::WebhookPayloadContactTagContact**](WebhookPayloadContactTagContact.md) |  | 
+**contact** | [**models::CreateTestLead200ResponseTestLead**](CreateTestLead200ResponseTestLead.md) |  | 
 **field** | **String** | Custom field slug. | 
 **previous_value** | Option<**serde_json::Value**> |  | 
 **value** | Option<**serde_json::Value**> |  | 

@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 ## delete_inbox_review_reply
 
-> models::DeleteInboxReviewReply200Response delete_inbox_review_reply(review_id, delete_inbox_review_reply_request)
+> models::DeleteInboxReviewReply200Response delete_inbox_review_reply(review_id, send_typing_indicator_request)
 Delete review reply
 
 Delete a reply to a review (Google Business Profile only). Requires accountId in request body.
@@ -23,7 +23,7 @@ Delete a reply to a review (Google Business Profile only). Requires accountId in
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **review_id** | **String** |  | [required] |
-**delete_inbox_review_reply_request** | [**DeleteInboxReviewReplyRequest**](DeleteInboxReviewReplyRequest.md) |  | [required] |
+**send_typing_indicator_request** | [**SendTypingIndicatorRequest**](SendTypingIndicatorRequest.md) |  | [required] |
 
 ### Return type
 

@@ -16,7 +16,6 @@ Name | Type | Description | Notes
 **can_pause** | **bool** | Whether `POST /v1/ads/accounts/{accountId}/pause` works now. | 
 **can_resume** | **bool** | Whether `POST /v1/ads/accounts/{accountId}/resume` works now. | 
 **id** | **String** | The ad account by Zernio's id (`managedAdAccountId`). | 
-**enrollment_id** | Option<**String**> | The business (application) the account was opened for. | [optional]
 **account_id** | Option<**String**> | The ads account id to use with the other ads endpoints. Null until the account is open, and once it is closed. | 
 **profile_id** | Option<**String**> |  | 
 **platform** | **Platform** |  (enum: metaads, googleads) | 
@@ -29,7 +28,7 @@ Name | Type | Description | Notes
 **resumed_at** | Option<**String**> | When Zernio last switched the account's campaigns back on after a pause. | 
 **daily_budget_limit** | Option<[**models::GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.md)> |  | [optional]
 **created_at** | **String** | When the account was asked for. | 
-**conversions** | Option<[**models::ManagedConversions**](ManagedConversions.md)> |  | 
+**conversions** | Option<[**models::ManagedConversions**](ManagedConversions.md)> | Where the account's conversion tracking stands. Null unless `state` is `open` or `paused`, or when it could not be read. | 
 **transition** | Option<**Transition**> | Zernio is switching the account back on (`switching_on`: paused for the balance, now above `resumesAboveCents`) or off (`switching_off`: while its pause call runs). Set until the network confirms, a minute at most; read the budget again until it is null. (enum: switching_on, switching_off, ) | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

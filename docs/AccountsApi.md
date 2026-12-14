@@ -1083,7 +1083,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_chargebee_settings
 
-> models::UpdatePaddleSettings200Response update_chargebee_settings(account_id, update_chargebee_settings_request)
+> models::UpdatePaddleSettings200Response update_chargebee_settings(account_id, update_stripe_settings_request)
 Update Chargebee sales settings
 
 Turn sending a Chargebee account's sales to the ad platforms on or off. Sales are always stored and counted in campaign results; this only decides whether they are also forwarded.  Turning it on sends only sales paid from then on: one-off sales as `Purchase` and a subscription's first payment as `Subscribe`. Renewals and refunds are never sent.
@@ -1094,7 +1094,7 @@ Turn sending a Chargebee account's sales to the ad platforms on or off. Sales ar
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** |  | [required] |
-**update_chargebee_settings_request** | [**UpdateChargebeeSettingsRequest**](UpdateChargebeeSettingsRequest.md) |  | [required] |
+**update_stripe_settings_request** | [**UpdateStripeSettingsRequest**](UpdateStripeSettingsRequest.md) |  | [required] |
 
 ### Return type
 
@@ -1176,7 +1176,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_paddle_settings
 
-> models::UpdatePaddleSettings200Response update_paddle_settings(account_id, update_paddle_settings_request)
+> models::UpdatePaddleSettings200Response update_paddle_settings(account_id, update_stripe_settings_request)
 Update Paddle sales settings
 
 Turn sending a Paddle account's sales to the ad platforms on or off. Sales are always stored and counted in campaign results; this only decides whether they are also forwarded.  Turning it on sends only sales paid from then on: one-off sales as `Purchase` and a subscription's first payment as `Subscribe`. Renewals and refunds are never sent.
@@ -1187,7 +1187,7 @@ Turn sending a Paddle account's sales to the ad platforms on or off. Sales are a
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** |  | [required] |
-**update_paddle_settings_request** | [**UpdatePaddleSettingsRequest**](UpdatePaddleSettingsRequest.md) |  | [required] |
+**update_stripe_settings_request** | [**UpdateStripeSettingsRequest**](UpdateStripeSettingsRequest.md) |  | [required] |
 
 ### Return type
 
@@ -1331,7 +1331,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_whop_settings
 
-> models::UpdatePaddleSettings200Response update_whop_settings(account_id, update_whop_settings_request)
+> models::UpdatePaddleSettings200Response update_whop_settings(account_id, update_stripe_settings_request)
 Update Whop sales settings
 
 Turn sending a Whop account's sales to the ad platforms on or off. Sales are always stored and counted in campaign results; this only decides whether they are also forwarded.  Turning it on sends only sales paid from then on: one-off sales as `Purchase` and a subscription's first payment as `Subscribe`. Renewals and refunds are never sent.
@@ -1342,7 +1342,7 @@ Turn sending a Whop account's sales to the ad platforms on or off. Sales are alw
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** |  | [required] |
-**update_whop_settings_request** | [**UpdateWhopSettingsRequest**](UpdateWhopSettingsRequest.md) |  | [required] |
+**update_stripe_settings_request** | [**UpdateStripeSettingsRequest**](UpdateStripeSettingsRequest.md) |  | [required] |
 
 ### Return type
 

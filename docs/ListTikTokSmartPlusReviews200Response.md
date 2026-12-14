@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **total_pages** | Option<**i32**> |  | [optional]
 **total_smart_plus_ads** | Option<**i32**> | Smart+ ads of the advertiser across all pages. | [optional]
 **listing** | Option<[**models::ListTikTokSmartPlusReviews200ResponseListing**](ListTikTokSmartPlusReviews200ResponseListing.md)> |  | [optional]
-**review_error** | Option<[**models::ListTikTokSmartPlusReviews200ResponseReviewError**](ListTikTokSmartPlusReviews200ResponseReviewError.md)> |  | [optional]
+**review_error** | Option<[**models::ListTikTokSmartPlusReviews200ResponseListingError**](ListTikTokSmartPlusReviews200ResponseListingError.md)> |  | [optional]
 **counts** | Option<[**models::ListTikTokSmartPlusReviews200ResponseCounts**](ListTikTokSmartPlusReviews200ResponseCounts.md)> |  | [optional]
 **oldest_read_at** | Option<**String**> | The oldest `readAt` in `items`. Null when `items` is empty. | [optional]
 **items** | Option<[**Vec<models::ListTikTokSmartPlusReviews200ResponseItemsInner>**](ListTikTokSmartPlusReviews200ResponseItemsInner.md)> |  | [optional]

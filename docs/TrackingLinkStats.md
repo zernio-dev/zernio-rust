@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**from_date** | [**String**](String.md) |  | 
-**to_date** | [**String**](String.md) |  | 
+**from_date** | **String** |  | 
+**to_date** | **String** |  | 
 **clicks** | **i32** | Human clicks in the range. | 
 **conversions** | **i32** | Conversions still counted whose time falls in the range. | 
 **conversion_rate** | Option<**f64**> | Conversions per click. Null without clicks. | 

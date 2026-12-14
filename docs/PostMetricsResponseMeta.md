@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **from_date** | Option<**String**> |  | 
 **to_date** | Option<**String**> |  | 
 **missing_ids** | **Vec<String>** | Ids asked that match no published post the caller can read. | 
-**total** | Option<**i32**> |  | 
+**total** | Option<**i32**> | With include=total: the posts the list holds, counted on the first page and carried by the cursor. | 
 **sync_requested_account_ids** | Option<**Vec<String>**> | On a list of posts: the accounts this read queued for a fresh sync, because they were never synced or their stored numbers are over 90 minutes old. The answer holds the stored numbers; the synced ones arrive within minutes. | [optional]
 **analytics_off** | Option<[**Vec<models::AnalyticsOffAccount>**](AnalyticsOffAccount.md)> | The X accounts read whose analytics sync does not run: their stored numbers are not refreshed, and their posts without any stay pending. On a list, on the first page. Absent when there are none, and on the groupBy and changedSince reads other than groupBy=post. | [optional]
 **metrics_sample** | Option<[**models::PostMetricsResponseMetaAllOfMetricsSample**](PostMetricsResponseMetaAllOfMetricsSample.md)> |  | [optional]

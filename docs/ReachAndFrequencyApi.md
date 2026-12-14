@@ -107,7 +107,7 @@ Name | Type | Description  | Required | Notes
 
 ## reserve_rf_prediction
 
-> models::ReserveRfPrediction201Response reserve_rf_prediction(prediction_id, reserve_rf_prediction_request)
+> models::ReserveRfPrediction201Response reserve_rf_prediction(prediction_id, start_gohighlevel_audience_sync_request_targets_inner)
 Reserve reach-frequency inventory
 
 Locks the quoted price and inventory of a Meta reach and frequency prediction so you can launch a campaign on it.  Locks the quoted price + inventory until the returned `expiresAt` and mints a NEW prediction id. Pass that RESERVED id (not the original) as `rfPredictionId` on POST /v1/ads/create. Release an unused reservation via DELETE.
@@ -118,7 +118,7 @@ Locks the quoted price and inventory of a Meta reach and frequency prediction so
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **prediction_id** | **String** |  | [required] |
-**reserve_rf_prediction_request** | [**ReserveRfPredictionRequest**](ReserveRfPredictionRequest.md) |  | [required] |
+**start_gohighlevel_audience_sync_request_targets_inner** | [**StartGohighlevelAudienceSyncRequestTargetsInner**](StartGohighlevelAudienceSyncRequestTargetsInner.md) |  | [required] |
 
 ### Return type
 

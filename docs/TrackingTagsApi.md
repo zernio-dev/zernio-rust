@@ -297,7 +297,7 @@ Name | Type | Description  | Required | Notes
 **account_id** | **String** |  | [required] |
 **tag_id** | **String** | Tag id (`TrackingTag.id`). | [required] |
 **ad_account_id** | Option<**String**> | Scopes the lookup on platforms whose tag ids live inside an ad account. Ignored elsewhere. |  |
-**aggregation** | Option<**String**> | Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses `event`. |  |
+**aggregation** | Option<**String**> | Meta only (400 on other platforms): aggregation dimension. Defaults to `event`. |  |[default to event]
 **start_time** | Option<**i32**> | Unix seconds lower bound. |  |
 **end_time** | Option<**i32**> | Unix seconds upper bound. |  |
 

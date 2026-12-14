@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**day** | Option<[**String**](String.md)> |  | [optional]
+**day** | Option<**String**> |  | [optional]
 **conversions** | Option<**i32**> | Stored events that occurred that day. | [optional]
 **sent** | Option<**i32**> | Events first sent to a destination that day. | [optional]
 **accepted** | Option<**i32**> | Those the platform accepted. | [optional]

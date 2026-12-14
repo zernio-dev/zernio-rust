@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **metrics** | **std::collections::HashMap<String, f64>** | Each metric asked, as the platform reported it in this change; null when the post's platform does not report it. | 
 **breakdowns** | Option<[**std::collections::HashMap<String, models::PostMetricRowBreakdownsValue>**](PostMetricRowBreakdownsValue.md)> |  | [optional]
 **post** | Option<[**models::PostMetricContent**](PostMetricContent.md)> |  | [optional]
-**authenticity** | Option<[**models::PostMetricAuthenticity**](PostMetricAuthenticity.md)> |  | [optional]
+**authenticity** | Option<[**models::PostMetricAuthenticity**](PostMetricAuthenticity.md)> | With include=authenticity; null until the post has been scored. | [optional]
 **samples** | Option<[**Vec<models::PostMetricSample>**](PostMetricSample.md)> | With include=samples: the readings of the publication, oldest first. | [optional]
 **platforms** | **Vec<String>** |  | 
 **account_ids** | **Vec<String>** |  | 

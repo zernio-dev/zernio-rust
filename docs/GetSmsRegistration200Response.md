@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **phone_numbers** | Option<**Vec<String>**> |  | [optional]
 **awaiting_otp** | Option<**bool**> |  | [optional]
 **admin_review_note** | Option<**String**> | The open change request as text (status changes_requested). | [optional]
-**review_request** | Option<[**models::SmsRegistrationReviewRequest**](SmsRegistrationReviewRequest.md)> |  | [optional]
+**review_request** | Option<[**models::SmsRegistrationReviewRequest**](SmsRegistrationReviewRequest.md)> | The same change request as points, when the reviewer wrote it that way; null otherwise. | [optional]
 **campaign_content** | Option<[**models::GetSmsRegistration200ResponseCampaignContent**](GetSmsRegistration200ResponseCampaignContent.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **success** | Option<**bool**> |  | [optional]
-**from** | Option<[**String**](String.md)> |  | [optional]
-**to** | Option<[**String**](String.md)> |  | [optional]
+**from** | Option<**String**> |  | [optional]
+**to** | Option<**String**> |  | [optional]
 **summary** | Option<[**models::GetInboxResponseTime200ResponseSummary**](GetInboxResponseTime200ResponseSummary.md)> |  | [optional]
 **histogram** | Option<[**Vec<models::GetInboxResponseTime200ResponseHistogramInner>**](GetInboxResponseTime200ResponseHistogramInner.md)> |  | [optional]
 

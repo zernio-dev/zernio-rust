@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | Option<[**String**](String.md)> |  | [optional]
+**date** | Option<**String**> |  | [optional]
 **campaign_id** | Option<**String**> |  | [optional]
 **campaign_name** | Option<**String**> |  | [optional]
 **impressions** | Option<**f64**> |  | [optional]

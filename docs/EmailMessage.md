@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **provider** | Option<**Provider**> |  (enum: google, microsoft, imap) | [optional]
 **folders** | Option<**Vec<String>**> |  | [optional]
 **from** | Option<[**models::EmailAddress**](EmailAddress.md)> |  | [optional]
-**sender** | Option<[**models::EmailAddress**](EmailAddress.md)> |  | [optional]
+**sender** | Option<[**models::EmailAddress**](EmailAddress.md)> | The mailbox that actually sent it. Same as `from`, except when Outlook sent on behalf of `from` (Send on Behalf rather than Send As). | [optional]
 **to** | Option<[**Vec<models::EmailAddress>**](EmailAddress.md)> |  | [optional]
 **cc** | Option<[**Vec<models::EmailAddress>**](EmailAddress.md)> |  | [optional]
 **bcc** | Option<[**Vec<models::EmailAddress>**](EmailAddress.md)> |  | [optional]

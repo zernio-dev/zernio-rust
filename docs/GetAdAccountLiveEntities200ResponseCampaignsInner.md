@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **budget_remaining** | Option<**f64**> | Meta `budget_remaining` in whole units of `currency`. Null when the campaign has no budget of its own, and always on TikTok. | [optional]
 **spend_cap** | Option<**f64**> | Campaign spending limit in whole units of `currency` (Meta `spend_cap`; Pinterest's spend cap on a campaign without campaign budget optimization). Null when none is set, and always on TikTok. | [optional]
 **bid_strategy** | Option<**String**> | Meta `bid_strategy`, set on campaigns with a campaign budget. Null on TikTok and Pinterest. | [optional]
-**schedule** | Option<[**models::GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule**](GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule.md)> |  | [optional]
+**schedule** | Option<[**models::ListAdSets200ResponseAdSetsInnerSchedule**](ListAdSets200ResponseAdSetsInnerSchedule.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

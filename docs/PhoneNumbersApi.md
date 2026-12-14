@@ -887,7 +887,7 @@ Name | Type | Description  | Required | Notes
 
 ## upload_phone_number_port_in_document
 
-> models::UploadPhoneNumberPortInDocument200Response upload_phone_number_port_in_document(file, kind)
+> models::UploadPhoneNumberKycDocument200Response upload_phone_number_port_in_document(file, kind)
 Upload a porting document
 
 Upload ONE porting document and get back its `documentId`.  ### Where the id goes  - Signed LOA / carrier invoice: the id goes to `loaDocumentId` / `invoiceDocumentId`. - Country-specific document requirement (international ports): it becomes that requirement's `fieldValue`. Requirement documents are normalized to PDF automatically (regulators reject raw images).  ### Limits  - PDF, JPEG, or PNG, 10MB max. - Uploads must be attached to an order within 30 minutes or the carrier deletes them. 
@@ -902,7 +902,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::UploadPhoneNumberPortInDocument200Response**](uploadPhoneNumberPortInDocument_200_response.md)
+[**models::UploadPhoneNumberKycDocument200Response**](uploadPhoneNumberKycDocument_200_response.md)
 
 ### Authorization
 

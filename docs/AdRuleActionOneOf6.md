@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **window** | **String** | The period the metric is read over, like a condition window. | 
 **best** | Option<**Best**> | Which end of the ranking is best. Defaults to `lowest` for `cpa`, `cpc`, `cpm`, `frequency` and result metrics whose formula has spend above the line (cost per sale, %CAC), `highest` otherwise. (enum: highest, lowest) | [optional]
 **from** | [**models::AdRuleActionOneOf6From**](AdRuleActionOneOf6From.md) |  | 
-**to** | [**models::AdRuleActionOneOf6To**](AdRuleActionOneOf6To.md) |  | 
+**to** | [**models::AdRuleActionOneOf6From**](AdRuleActionOneOf6From.md) |  | 
 **percent** | Option<**i32**> | The share of each giver's daily budget it gives. | [optional]
 **amount** | Option<**f64**> | The total to move each run, in the ad account currency, taken evenly from the givers. | [optional]
 **min_budget** | Option<**f64**> | A giver never goes below this daily budget. A giver also always keeps a tenth of its budget. | [optional]

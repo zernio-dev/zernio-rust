@@ -14,8 +14,8 @@ Name | Type | Description | Notes
 **zips** | Option<[**Vec<models::UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInnerOneOf>**](UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInnerOneOf.md)> | Postal/ZIP targeting. `key` is the platform's postal location ID (e.g. Meta `US:94304`). | [optional]
 **metros** | Option<[**Vec<models::UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInnerOneOf>**](UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInnerOneOf.md)> | DMA / metro-area targeting. `key` is the platform's metro ID (e.g. Meta `DMA:807`). | [optional]
 **custom_locations** | Option<[**Vec<models::BoostPostRequestTargetingCustomLocationsInner>**](BoostPostRequestTargetingCustomLocationsInner.md)> | Point-radius (lat/lng) targeting (Meta custom_locations). No geo `key` lookup needed. | [optional]
-**interests** | Option<[**Vec<models::BoostPostRequestTargetingInterestsInner>**](BoostPostRequestTargetingInterestsInner.md)> | Interest objects from /v1/ads/interests. Each must include id and name. | [optional]
-**advantage_audience** | Option<[**models::BoostPostRequestTargetingAdvantageAudience**](BoostPostRequestTargetingAdvantageAudience.md)> |  | [optional]
+**interests** | Option<[**Vec<models::ListCampaignResultConversionActions200ResponseConversionActionsInner>**](ListCampaignResultConversionActions200ResponseConversionActionsInner.md)> | Interest objects from /v1/ads/interests. Each must include id and name. | [optional]
+**advantage_audience** | Option<[**models::UpdateAdRequestTargetingAdvantageAudience**](UpdateAdRequestTargetingAdvantageAudience.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

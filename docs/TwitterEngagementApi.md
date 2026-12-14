@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## bookmark_post
 
-> models::BookmarkPost200Response bookmark_post(bookmark_post_request)
+> models::BookmarkPost200Response bookmark_post(retweet_post_request)
 Bookmark a tweet
 
 Bookmark a tweet by ID. Requires the bookmark.write OAuth scope. Rate limit: 50 requests per 15-min window. 
@@ -27,7 +27,7 @@ Bookmark a tweet by ID. Requires the bookmark.write OAuth scope. Rate limit: 50 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**bookmark_post_request** | [**BookmarkPostRequest**](BookmarkPostRequest.md) |  | [required] |
+**retweet_post_request** | [**RetweetPostRequest**](RetweetPostRequest.md) |  | [required] |
 
 ### Return type
 
@@ -109,7 +109,7 @@ Name | Type | Description  | Required | Notes
 
 ## remove_bookmark
 
-> models::RemoveBookmark200Response remove_bookmark(account_id, tweet_id)
+> models::BookmarkPost200Response remove_bookmark(account_id, tweet_id)
 Remove bookmark
 
 Remove a bookmark from a tweet. 
@@ -124,7 +124,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::RemoveBookmark200Response**](removeBookmark_200_response.md)
+[**models::BookmarkPost200Response**](bookmarkPost_200_response.md)
 
 ### Authorization
 
@@ -208,7 +208,7 @@ Name | Type | Description  | Required | Notes
 
 ## undo_retweet
 
-> models::UndoRetweet200Response undo_retweet(account_id, tweet_id)
+> models::RetweetPost200Response undo_retweet(account_id, tweet_id)
 Undo retweet
 
 Undo a retweet (un-repost a tweet). 
@@ -223,7 +223,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::UndoRetweet200Response**](undoRetweet_200_response.md)
+[**models::RetweetPost200Response**](retweetPost_200_response.md)
 
 ### Authorization
 
