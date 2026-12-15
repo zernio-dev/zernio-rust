@@ -562,6 +562,8 @@ pub mod appeal_sms_registration_request;
 pub use self::appeal_sms_registration_request::AppealSmsRegistrationRequest;
 pub mod apple_ads_campaign_platform_data;
 pub use self::apple_ads_campaign_platform_data::AppleAdsCampaignPlatformData;
+pub mod apple_ads_invoice_detail;
+pub use self::apple_ads_invoice_detail::AppleAdsInvoiceDetail;
 pub mod apple_ads_platform_data;
 pub use self::apple_ads_platform_data::AppleAdsPlatformData;
 pub mod apply_google_recommendations_200_response;

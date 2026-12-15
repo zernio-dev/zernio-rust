@@ -299,6 +299,7 @@ docs/AppLovinAdsPlatformDataTracking.md
 docs/AppealSmsRegistration200Response.md
 docs/AppealSmsRegistrationRequest.md
 docs/AppleAdsCampaignPlatformData.md
+docs/AppleAdsInvoiceDetail.md
 docs/AppleAdsPlatformData.md
 docs/ApplyGoogleRecommendations200Response.md
 docs/ApplyGoogleRecommendationsRequest.md
@@ -5071,6 +5072,7 @@ src/models/app_lovin_ads_platform_data_tracking.rs
 src/models/appeal_sms_registration_200_response.rs
 src/models/appeal_sms_registration_request.rs
 src/models/apple_ads_campaign_platform_data.rs
+src/models/apple_ads_invoice_detail.rs
 src/models/apple_ads_platform_data.rs
 src/models/apply_google_recommendations_200_response.rs
 src/models/apply_google_recommendations_request.rs
