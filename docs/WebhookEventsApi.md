@@ -79,7 +79,9 @@ Method | HTTP request | Description
 [**on_campaign_submission_received**](WebhookEventsApi.md#on_campaign_submission_received) | **POST** /campaign_submission.received | Campaign submission received event
 [**on_campaign_submission_rejected**](WebhookEventsApi.md#on_campaign_submission_rejected) | **POST** /campaign_submission.rejected | Campaign submission rejected event
 [**on_campaign_updated**](WebhookEventsApi.md#on_campaign_updated) | **POST** /campaign.updated | Campaign updated event
+[**on_comment_deleted**](WebhookEventsApi.md#on_comment_deleted) | **POST** /comment.deleted | Comment deleted event
 [**on_comment_received**](WebhookEventsApi.md#on_comment_received) | **POST** /comment.received | Comment received event
+[**on_comment_updated**](WebhookEventsApi.md#on_comment_updated) | **POST** /comment.updated | Comment updated event
 [**on_commerce_order_created**](WebhookEventsApi.md#on_commerce_order_created) | **POST** /commerce.order.created | Commerce order created event
 [**on_commerce_order_refunded**](WebhookEventsApi.md#on_commerce_order_refunded) | **POST** /commerce.order.refunded | Commerce order refunded event
 [**on_commerce_order_updated**](WebhookEventsApi.md#on_commerce_order_updated) | **POST** /commerce.order.updated | Commerce order updated event
@@ -2440,6 +2442,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## on_comment_deleted
+
+> on_comment_deleted(webhook_payload_comment_deleted)
+Comment deleted event
+
+A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. `comment` identifies the comment and its post; it carries no text or author. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_comment_deleted** | [**WebhookPayloadCommentDeleted**](WebhookPayloadCommentDeleted.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## on_comment_received
 
 > on_comment_received(webhook_payload_comment)
@@ -2453,6 +2485,36 @@ A new comment arrived on a tracked post.  ### Platform notes  Delivered for Inst
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **webhook_payload_comment** | [**WebhookPayloadComment**](WebhookPayloadComment.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_comment_updated
+
+> on_comment_updated(webhook_payload_comment_updated)
+Comment updated event
+
+A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Instagram, YouTube, Threads and LinkedIn send no such signal.  ### Payload notes  `comment` has the shape of a `comment.received` comment, as the comment is after the change, plus `change` (`edited`, `hidden` or `unhidden`) and `isHidden`. After an edit `comment.text` is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_comment_updated** | [**WebhookPayloadCommentUpdated**](WebhookPayloadCommentUpdated.md) |  | [required] |
 
 ### Return type
 

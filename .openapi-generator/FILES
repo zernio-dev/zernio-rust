@@ -4448,7 +4448,12 @@ docs/WebhookPayloadCommentComment.md
 docs/WebhookPayloadCommentCommentAd.md
 docs/WebhookPayloadCommentCommentAuthor.md
 docs/WebhookPayloadCommentCommentAuthorInstagramProfile.md
+docs/WebhookPayloadCommentDeleted.md
+docs/WebhookPayloadCommentDeletedComment.md
 docs/WebhookPayloadCommentPost.md
+docs/WebhookPayloadCommentUpdated.md
+docs/WebhookPayloadCommentUpdatedComment.md
+docs/WebhookPayloadCommentUpdatedCommentAuthor.md
 docs/WebhookPayloadCommerceOrder.md
 docs/WebhookPayloadCommerceOrderResource.md
 docs/WebhookPayloadCommerceProduct.md
@@ -9151,7 +9156,12 @@ src/models/webhook_payload_comment_comment.rs
 src/models/webhook_payload_comment_comment_ad.rs
 src/models/webhook_payload_comment_comment_author.rs
 src/models/webhook_payload_comment_comment_author_instagram_profile.rs
+src/models/webhook_payload_comment_deleted.rs
+src/models/webhook_payload_comment_deleted_comment.rs
 src/models/webhook_payload_comment_post.rs
+src/models/webhook_payload_comment_updated.rs
+src/models/webhook_payload_comment_updated_comment.rs
+src/models/webhook_payload_comment_updated_comment_author.rs
 src/models/webhook_payload_commerce_order.rs
 src/models/webhook_payload_commerce_order_resource.rs
 src/models/webhook_payload_commerce_product.rs
