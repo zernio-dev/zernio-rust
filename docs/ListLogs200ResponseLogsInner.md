@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **status** | Option<**Status**> |  (enum: success, failed, pending, skipped) | [optional]
 **status_code** | Option<**i32**> |  | [optional]
 **error_message** | Option<**String**> |  | [optional]
-**error_code** | Option<**String**> |  | [optional]
+**error_code** | Option<**String**> | Stable machine-readable error code. On failed publishing logs, carries the platform error code or fail_reason (for example TikTok spam_risk or file_format_check_failed) when the platform returned one. | [optional]
 **duration_ms** | Option<**i32**> |  | [optional]
 **endpoint** | Option<**String**> | The API endpoint that triggered this log | [optional]
 **request_body** | Option<**String**> | Request JSON (truncated to 5KB) | [optional]
