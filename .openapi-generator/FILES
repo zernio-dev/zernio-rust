@@ -290,6 +290,7 @@ docs/ApiKeyCreatedBy.md
 docs/ApiKeyProfileIdsInner.md
 docs/ApiKeyRateLimitError.md
 docs/ApiKeyRateLimitErrorDetails.md
+docs/ApiKeyRevokedBy.md
 docs/ApiKeysApi.md
 docs/AppLovinAdsPlatformData.md
 docs/AppLovinAdsPlatformDataAssetsInner.md
@@ -1421,6 +1422,7 @@ docs/DeleteAdNegativeKeywordList200Response.md
 docs/DeleteAdSet200Response.md
 docs/DeleteAdVideo200Response.md
 docs/DeleteAiProviderKey200Response.md
+docs/DeleteApiKey200Response.md
 docs/DeleteAutomationTemplate200Response.md
 docs/DeleteBrandedCallingEnterprise200Response.md
 docs/DeleteCommerceCatalogSync200Response.md
@@ -5069,6 +5071,7 @@ src/models/api_key_created_by.rs
 src/models/api_key_profile_ids_inner.rs
 src/models/api_key_rate_limit_error.rs
 src/models/api_key_rate_limit_error_details.rs
+src/models/api_key_revoked_by.rs
 src/models/app_lovin_ads_platform_data.rs
 src/models/app_lovin_ads_platform_data_assets_inner.rs
 src/models/app_lovin_ads_platform_data_assets_inner_one_of.rs
@@ -6178,6 +6181,7 @@ src/models/delete_ad_negative_keyword_list_200_response.rs
 src/models/delete_ad_set_200_response.rs
 src/models/delete_ad_video_200_response.rs
 src/models/delete_ai_provider_key_200_response.rs
+src/models/delete_api_key_200_response.rs
 src/models/delete_automation_template_200_response.rs
 src/models/delete_branded_calling_enterprise_200_response.rs
 src/models/delete_commerce_catalog_sync_200_response.rs

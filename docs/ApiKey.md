@@ -17,6 +17,10 @@ Name | Type | Description | Notes
 **permission** | Option<**Permission**> | 'read-write' allows all operations, 'read' restricts to GET requests only (enum: read-write, read) | [optional][default to ReadWrite]
 **disabled_resource_groups** | Option<**Vec<DisabledResourceGroups>**> | Resource groups this key can NOT access (opt-out denylist). Absent or empty means legacy full access. Each operation's group is published as x-resource-group.  A key with any group disabled is a restricted key (zrk_ prefix) and can never manage API keys, invites, or member identity.  With 'messages' disabled, the key cannot read or send direct messages through any API surface. It also cannot create or edit a webhook subscription broader than itself: no subscribing to, test-firing, redelivering, or reading delivery logs for message events.  Subscriptions created earlier, from the dashboard, or with a full-access key keep delivering whatever their own `disabledResourceGroups` allows. To restrict an existing integration end to end, restrict the subscription too.  OAuth connector tokens (AI assistants and MCP clients) resolve against the same registry, but their groups are not settable yet: treat an authorized connector as full access.  (enum: publishing, engagement, messages, contacts, analytics, ads, telephony, accounts, billing, webhooks, commerce, creator_campaigns, money, calendar, files) | [optional]
 **created_by** | Option<[**models::ApiKeyCreatedBy**](ApiKeyCreatedBy.md)> |  | [optional]
+**is_active** | Option<**bool**> | Whether the key can currently authenticate requests. | [optional]
+**revoked_reason** | Option<**RevokedReason**> | Why the key was revoked, or null if not revoked. (enum: user, left, removed, admin, security, ) | [optional]
+**revoked_at** | Option<**String**> | Timestamp when the key was revoked, or null if not revoked. | [optional]
+**revoked_by** | Option<[**models::ApiKeyRevokedBy**](ApiKeyRevokedBy.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

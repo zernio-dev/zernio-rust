@@ -43,10 +43,10 @@ Name | Type | Description  | Required | Notes
 
 ## delete_api_key
 
-> models::DeleteAccountGroup200Response delete_api_key(key_id)
+> models::DeleteApiKey200Response delete_api_key(key_id, revoke_only)
 Delete key
 
-Permanently revokes and deletes an API key. The team owner can revoke any team member's key; a non-owner member can only revoke their own.
+Permanently deletes an API key (active or already revoked). Deleting an active key revokes it immediately before removing it. Pass `revokeOnly=true` to revoke an active key while keeping its revocation record.  The team owner can delete any team member's key; a non-owner member can only delete their own. Keys outside the caller's team return 404. 
 
 ### Parameters
 
@@ -54,10 +54,11 @@ Permanently revokes and deletes an API key. The team owner can revoke any team m
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **key_id** | **String** |  | [required] |
+**revoke_only** | Option<**bool**> | When true, revokes an active key and keeps its revocation record instead of deleting the key permanently. |  |[default to false]
 
 ### Return type
 
-[**models::DeleteAccountGroup200Response**](deleteAccountGroup_200_response.md)
+[**models::DeleteApiKey200Response**](deleteApiKey_200_response.md)
 
 ### Authorization
 
@@ -73,14 +74,18 @@ Name | Type | Description  | Required | Notes
 
 ## list_api_keys
 
-> models::ListApiKeys200Response list_api_keys()
+> models::ListApiKeys200Response list_api_keys(status, include_revoked)
 List keys
 
-Returns API keys with a preview only, not the full key value. For a regular team member this is their own keys; for the team owner this is every team member's keys, each carrying a `createdBy` field.
+Returns API keys with a preview only, not the full key value. By default revoked keys are omitted; pass `includeRevoked=true`, `status=revoked`, or `status=all` to include them.  For a regular team member this is their own keys; for the team owner this is every team member's keys, each carrying a `createdBy` field. 
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**status** | Option<**String**> | Filter keys by status. When omitted, returns all non-revoked keys unless includeRevoked is true. Takes precedence over includeRevoked. |  |
+**include_revoked** | Option<**bool**> | When true, includes revoked keys alongside active keys. Ignored when status is set. |  |[default to false]
 
 ### Return type
 
