@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**draft** | Option<**bool**> | When true, sends the media to the creator's TikTok inbox (drafts) instead of publishing. The creator finishes the post in the TikTok app.  Video drafts carry the video only: TikTok's video draft APIs do not apply the caption, cover, privacy or interaction settings, so the creator adds them in the app.  publish_type is not supported; use this field.  | [optional]
+**draft** | Option<**bool**> | Sends media as a draft (not publish_type). Business app drafts land in mobile Inbox > System notifications (not Profile > Drafts or desktop Studio; do not resend). Content Posting API drafts land in Creator Inbox. Creator finishes in TikTok 31.8+ (requires video.upload); video drafts ignore post settings. | [optional]
 **privacy_level** | Option<**String**> | One of the values returned by the TikTok creator info API for the account. Accounts connected through the TikTok for Business app publish videos as public only: a non-public value on a video post is rejected at creation unless draft is true (photo posts keep every level). | [optional]
 **allow_comment** | Option<**bool**> | Allow comments on the post | [optional]
 **allow_duet** | Option<**bool**> | Allow duets (required for video posts) | [optional]
