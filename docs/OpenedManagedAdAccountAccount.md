@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **status** | [**models::ManagedAdAccountStatus**](ManagedAdAccountStatus.md) |  | 
 **currency** | **String** |  | 
 **time_zone** | **String** |  | 
-**fee_bps** | **i32** | The Zernio fee on media spend, in basis points (500 = 5%). | 
+**fee_bps** | **i32** | The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee. | 
 **created_at** | **String** |  | 
 **page_connection** | [**models::ManagedPageConnection**](ManagedPageConnection.md) |  | 
 
