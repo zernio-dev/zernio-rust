@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **search_match** | Option<**bool**> | Lets Apple match the ad group to searches from the app's metadata. Off when omitted. | [optional]
 **devices** | Option<**Vec<Devices>**> | The devices the ad group shows on. (enum: IPHONE, IPAD) | [optional]
 **customer_type** | Option<**CustomerType**> | Who the new ad group reaches: `all` (the default), `new` (people who never downloaded the campaign's app) or `returning` (people who already did). (enum: all, new, returning) | [optional]
+**product_page_id** | Option<**String**> | A custom product page of the campaign's app, by its App Store Connect id: the ad opens it instead of the default App Store page. The page must be visible. Refused in a new campaign with `targetCostPerInstall`. Required with `adSetId`, which adds this ad to an existing ad group. | [optional]
 **french_business** | Option<**bool**> | The new campaign's Sapin Law answer: `true` when the advertiser is a French business, `false` when not, unanswered when omitted. Apple may limit or pause delivery in France while it is unanswered, and takes it only at creation (change it later in Apple Ads). | [optional]
 **invoice_detail** | Option<[**models::AppleAdsInvoiceDetail**](AppleAdsInvoiceDetail.md)> |  | [optional]
 
