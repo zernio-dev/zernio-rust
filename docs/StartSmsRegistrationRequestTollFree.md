@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **business_registration_number** | **String** |  | 
 **business_registration_type** | **String** | e.g. EIN (US), Companies House (UK), ABN (AU). | 
 **business_registration_country** | **String** | ISO 3166-1 alpha-2. | 
+**entity_type** | Option<**EntityType**> | Type of organisation. The toll-free registry refuses a request without it, so leaving it out answers 400. (enum: PRIVATE_PROFIT, PUBLIC_PROFIT, NON_PROFIT, GOVERNMENT, SOLE_PROPRIETOR) | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
