@@ -3088,6 +3088,7 @@ docs/MetaLeadFormPlatformData.md
 docs/MetaLeadFormPlatformDataContextCard.md
 docs/MetaLeadFormPlatformDataCustomDisclaimer.md
 docs/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.md
+docs/MetaLeadFormPrivacyPolicy.md
 docs/MetaLeadFormQuestionsInner.md
 docs/MetaLeadFormThankYouPage.md
 docs/MetaMessageExtensionsInner.md
@@ -7828,6 +7829,7 @@ src/models/meta_lead_form_platform_data.rs
 src/models/meta_lead_form_platform_data_context_card.rs
 src/models/meta_lead_form_platform_data_custom_disclaimer.rs
 src/models/meta_lead_form_platform_data_custom_disclaimer_checkboxes_inner.rs
+src/models/meta_lead_form_privacy_policy.rs
 src/models/meta_lead_form_questions_inner.rs
 src/models/meta_lead_form_thank_you_page.rs
 src/models/meta_message_extensions_inner.rs

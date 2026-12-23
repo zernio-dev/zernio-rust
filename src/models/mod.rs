@@ -6050,6 +6050,8 @@ pub mod meta_lead_form_platform_data_custom_disclaimer;
 pub use self::meta_lead_form_platform_data_custom_disclaimer::MetaLeadFormPlatformDataCustomDisclaimer;
 pub mod meta_lead_form_platform_data_custom_disclaimer_checkboxes_inner;
 pub use self::meta_lead_form_platform_data_custom_disclaimer_checkboxes_inner::MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner;
+pub mod meta_lead_form_privacy_policy;
+pub use self::meta_lead_form_privacy_policy::MetaLeadFormPrivacyPolicy;
 pub mod meta_lead_form_questions_inner;
 pub use self::meta_lead_form_questions_inner::MetaLeadFormQuestionsInner;
 pub mod meta_lead_form_thank_you_page;

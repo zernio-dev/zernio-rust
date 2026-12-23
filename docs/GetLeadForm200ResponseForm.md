@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **leads_count** | Option<**i32**> |  | [optional]
 **organic_leads_count** | Option<**i32**> |  | [optional]
 **expired_leads_count** | Option<**i32**> | Leads Meta has aged out of the retention window. | [optional]
+**privacy_policy** | Option<[**models::MetaLeadFormPrivacyPolicy**](MetaLeadFormPrivacyPolicy.md)> |  | [optional]
+**custom_disclaimer** | Option<**serde_json::Value**> | Only when `fields` asks for it by this name. The default answer has it inside `legal_content`. | [optional]
 **privacy_policy_url** | Option<**String**> |  | [optional]
 **follow_up_action_url** | Option<**String**> |  | [optional]
 **follow_up_action_text** | Option<**String**> |  | [optional]
