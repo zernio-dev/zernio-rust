@@ -18,9 +18,9 @@ Name | Type | Description | Notes
 **reason** | **String** | What happened and what to do, in a sentence for people. | 
 **application** | Option<[**models::WebhookPayloadManagedAdsApplication**](WebhookPayloadManagedAdsApplication.md)> |  | [optional]
 **account** | Option<[**models::WebhookPayloadManagedAdsAccount**](WebhookPayloadManagedAdsAccount.md)> |  | [optional]
-**pause_reason** | Option<**PauseReason**> | managed_ads.account.paused only. (enum: balance, cap, guard, policy, customer, suspended) | [optional]
-**pause_reasons** | Option<**Vec<PauseReasons>**> | managed_ads.account.paused only: every reason that applied. (enum: balance, cap, guard, policy, customer, suspended) | [optional]
-**resumed_from** | Option<**ResumedFrom**> | managed_ads.account.resumed only. (enum: balance, cap, guard, policy, customer, suspended) | [optional]
+**pause_reason** | Option<**PauseReason**> | managed_ads.account.paused only. (enum: balance, cap, instant_ramp, fleet_limit, guard, policy, customer, suspended) | [optional]
+**pause_reasons** | Option<**Vec<PauseReasons>**> | managed_ads.account.paused only: every reason that applied. (enum: balance, cap, instant_ramp, fleet_limit, guard, policy, customer, suspended) | [optional]
+**resumed_from** | Option<**ResumedFrom**> | managed_ads.account.resumed only. (enum: balance, cap, instant_ramp, fleet_limit, guard, policy, customer, suspended) | [optional]
 **verification** | Option<[**models::WebhookPayloadManagedAdsVerification**](WebhookPayloadManagedAdsVerification.md)> |  | [optional]
 **balance** | Option<[**models::WebhookPayloadManagedAdsBalance**](WebhookPayloadManagedAdsBalance.md)> |  | [optional]
 **funding_url** | Option<**String**> | managed_ads.balance.low only: where to add funds. | [optional]
