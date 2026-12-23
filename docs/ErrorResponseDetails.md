@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **unconfirmed_write** | Option<[**models::ErrorResponseDetailsUnconfirmedWrite**](ErrorResponseDetailsUnconfirmedWrite.md)> |  | [optional]
 **quota_exhausted** | Option<**bool**> | Google Ads, YouTube Data API and YouTube Analytics 429 only. True when the upstream Google quota is spent rather than a Zernio limit. | [optional]
 **quota_scope** | Option<**QuotaScope**> | Google Ads and YouTube Analytics 429 only, when the scope is known. DEVELOPER is the shared budget (the developer token for Google Ads, the Google Cloud project for YouTube Analytics); ACCOUNT is your ad account (Google Ads only). (enum: DEVELOPER, ACCOUNT) | [optional]
-**budget_scope** | Option<**BudgetScope**> | Zernio Google Ads burst-limit 429 only (never set alongside `quotaExhausted`). `account` is the limit of 15 requests per minute per connected Google Ads account; `user` is the ceiling of 120 requests per minute per Zernio user across all their Google Ads accounts. Both clear within a minute. (enum: account, user) | [optional]
+**budget_scope** | Option<**BudgetScope**> | Zernio Google Ads burst-limit 429 only (never with `quotaExhausted`). `account` is 15 req/min per Google Ads account; `user` is 120 req/min per user (or 15 per active ad account by Zernio when higher). Clears within a minute. (enum: account, user) | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
