@@ -2499,7 +2499,7 @@ Name | Type | Description  | Required | Notes
 > models::ListTikTokAdPixels200Response list_tik_tok_ad_pixels(account_id, ad_account_id, advertiser_id, code)
 List TikTok ad pixels
 
-Lists pixels and their supported optimization events for a connected TikTok Ads account. The advertiser defaults to the first advertiser on the connection. Reconnect if Pixel Management permission has not been granted.
+Lists pixels and their supported optimization events for a connected TikTok Ads account. The advertiser defaults to the first advertiser on the connection. Reconnect if Pixel Management permission has not been granted.  For Meta pixels, use `GET /v1/accounts/{accountId}/tracking-tags` with the `accountId` of the Meta Ads connection (platform `metaads`).
 
 ### Parameters
 

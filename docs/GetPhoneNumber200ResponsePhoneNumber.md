@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | Option<**String**> |  | [optional]
 **phone_number** | Option<**String**> |  | [optional]
+**label** | Option<**String**> | Optional label set by the user to organize numbers (up to 64 characters). Absent when unset. | [optional]
 **status** | Option<**Status**> |  (enum: pending_payment, pending_regulatory, regulatory_declined, provisioning, verifying, active, suspended, releasing, released) | [optional]
 **country** | Option<**String**> |  | [optional]
 **meta_preverified_id** | Option<**String**> |  | [optional]
