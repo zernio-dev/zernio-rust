@@ -1174,6 +1174,7 @@ docs/CreateManagedAdsDocumentUpload201Response.md
 docs/CreateManagedAdsDocumentUploadRequest.md
 docs/CreateManagedAdsEnrollment201Response.md
 docs/CreateManagedAdsEnrollment201ResponseBillingSwitch.md
+docs/CreateManagedAdsEnrollment201ResponseWarningsInner.md
 docs/CreateManagedAdsEnrollment202Response.md
 docs/CreateManagedAdsEnrollment202ResponseBillingSwitch.md
 docs/CreateManagedAdsEnrollmentRequest.md
@@ -4514,6 +4515,7 @@ docs/WebhookPayloadManagedAdsAccount.md
 docs/WebhookPayloadManagedAdsAd.md
 docs/WebhookPayloadManagedAdsApplication.md
 docs/WebhookPayloadManagedAdsBalance.md
+docs/WebhookPayloadManagedAdsDailyBudgetLimit.md
 docs/WebhookPayloadManagedAdsReview.md
 docs/WebhookPayloadManagedAdsVerification.md
 docs/WebhookPayloadManagedAdsWorkspace.md
@@ -5943,6 +5945,7 @@ src/models/create_managed_ads_document_upload_201_response.rs
 src/models/create_managed_ads_document_upload_request.rs
 src/models/create_managed_ads_enrollment_201_response.rs
 src/models/create_managed_ads_enrollment_201_response_billing_switch.rs
+src/models/create_managed_ads_enrollment_201_response_warnings_inner.rs
 src/models/create_managed_ads_enrollment_202_response.rs
 src/models/create_managed_ads_enrollment_202_response_billing_switch.rs
 src/models/create_managed_ads_enrollment_request.rs
@@ -9230,6 +9233,7 @@ src/models/webhook_payload_managed_ads_account.rs
 src/models/webhook_payload_managed_ads_ad.rs
 src/models/webhook_payload_managed_ads_application.rs
 src/models/webhook_payload_managed_ads_balance.rs
+src/models/webhook_payload_managed_ads_daily_budget_limit.rs
 src/models/webhook_payload_managed_ads_review.rs
 src/models/webhook_payload_managed_ads_verification.rs
 src/models/webhook_payload_managed_ads_workspace.rs

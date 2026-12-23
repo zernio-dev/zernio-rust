@@ -112,10 +112,15 @@ Method | HTTP request | Description
 [**on_file_picked**](WebhookEventsApi.md#on_file_picked) | **POST** /file.picked | Files picked
 [**on_file_updated**](WebhookEventsApi.md#on_file_updated) | **POST** /file.updated | File updated
 [**on_lead_received**](WebhookEventsApi.md#on_lead_received) | **POST** /lead.received | Lead received event
+[**on_managed_ads_account_budget_downsized**](WebhookEventsApi.md#on_managed_ads_account_budget_downsized) | **POST** /managed_ads.account.budget_downsized | Ad account Google daily budget downsized event
+[**on_managed_ads_account_closed**](WebhookEventsApi.md#on_managed_ads_account_closed) | **POST** /managed_ads.account.closed | Ad account closed event
+[**on_managed_ads_account_failed**](WebhookEventsApi.md#on_managed_ads_account_failed) | **POST** /managed_ads.account.failed | Ad account failed event
 [**on_managed_ads_account_opened**](WebhookEventsApi.md#on_managed_ads_account_opened) | **POST** /managed_ads.account.opened | Ad account opened event
 [**on_managed_ads_account_paused**](WebhookEventsApi.md#on_managed_ads_account_paused) | **POST** /managed_ads.account.paused | Ad account paused event
 [**on_managed_ads_account_ready**](WebhookEventsApi.md#on_managed_ads_account_ready) | **POST** /managed_ads.account.ready | Ad account ready event
 [**on_managed_ads_account_resumed**](WebhookEventsApi.md#on_managed_ads_account_resumed) | **POST** /managed_ads.account.resumed | Ad account resumed event
+[**on_managed_ads_account_settling**](WebhookEventsApi.md#on_managed_ads_account_settling) | **POST** /managed_ads.account.settling | Ad account settling event
+[**on_managed_ads_account_unused_warned**](WebhookEventsApi.md#on_managed_ads_account_unused_warned) | **POST** /managed_ads.account.unused_warned | Ad account unused warning event
 [**on_managed_ads_ad_review**](WebhookEventsApi.md#on_managed_ads_ad_review) | **POST** /managed_ads.ad.review | Ad review event
 [**on_managed_ads_application_approved**](WebhookEventsApi.md#on_managed_ads_application_approved) | **POST** /managed_ads.application.approved | Application approved event
 [**on_managed_ads_application_needs_info**](WebhookEventsApi.md#on_managed_ads_application_needs_info) | **POST** /managed_ads.application.needs_info | Application needs info event
@@ -123,6 +128,8 @@ Method | HTTP request | Description
 [**on_managed_ads_application_submitted**](WebhookEventsApi.md#on_managed_ads_application_submitted) | **POST** /managed_ads.application.submitted | Application submitted event
 [**on_managed_ads_balance_low**](WebhookEventsApi.md#on_managed_ads_balance_low) | **POST** /managed_ads.balance.low | Ads balance low event
 [**on_managed_ads_verification_action_needed**](WebhookEventsApi.md#on_managed_ads_verification_action_needed) | **POST** /managed_ads.verification.action_needed | Verification action needed event
+[**on_managed_ads_verification_failed**](WebhookEventsApi.md#on_managed_ads_verification_failed) | **POST** /managed_ads.verification.failed | Verification failed event
+[**on_managed_ads_verification_in_review**](WebhookEventsApi.md#on_managed_ads_verification_in_review) | **POST** /managed_ads.verification.in_review | Verification in review event
 [**on_managed_ads_verification_verified**](WebhookEventsApi.md#on_managed_ads_verification_verified) | **POST** /managed_ads.verification.verified | Verification verified event
 [**on_mention_received**](WebhookEventsApi.md#on_mention_received) | **POST** /mention.received | Mention received event
 [**on_message_deleted**](WebhookEventsApi.md#on_message_deleted) | **POST** /message.deleted | Message deleted event
@@ -3433,6 +3440,96 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## on_managed_ads_account_budget_downsized
+
+> on_managed_ads_account_budget_downsized(webhook_payload_managed_ads)
+Ad account Google daily budget downsized event
+
+Zernio lowered one or more live Google campaign daily budgets on the ad account so combined exposure fits the workspace ads balance. `dailyBudgetLimit.appliedCents` is the combined daily amount now active on Google against `dailyBudgetLimit.requestedCents`.  ### When it fires  When spend sync lowers a Google campaign budget on the account below its requested daily amount.  ### Deduplication  The event `id` follows the ad account and downsize episode (stable across retries within an episode; a new episode after budgets return to the requested amounts gets a fresh `id`). Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_account_closed
+
+> on_managed_ads_account_closed(webhook_payload_managed_ads)
+Ad account closed event
+
+An ad account by Zernio closed (`status: closed`). For accounts that opened at the network, `settled` is `true` and `finalSpendCents` and `finalFeeCents` carry the final settled totals in US cents. For unopened requests closed directly, `settled` is `false` and totals are `0`.  ### When it fires  Once per ad account when it transitions to `closed`.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_account_failed
+
+> on_managed_ads_account_failed(webhook_payload_managed_ads)
+Ad account failed event
+
+An ad account by Zernio could not be created at the network (`status: failed`). `failureReason` carries the customer-safe reason code (`provisioning_failed`).  ### When it fires  Once per ad account, when provisioning marks the account failed.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## on_managed_ads_account_opened
 
 > on_managed_ads_account_opened(webhook_payload_managed_ads)
@@ -3529,6 +3626,66 @@ Name | Type | Description  | Required | Notes
 Ad account resumed event
 
 A paused ad account by Zernio delivers again. `resumedFrom` is the reason it was paused for.  ### When it fires  When the account leaves a paused status for `active`. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account and the moment it resumed. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_account_settling
+
+> on_managed_ads_account_settling(webhook_payload_managed_ads)
+Ad account settling event
+
+An ad account by Zernio began closing (`status: settling`). Running campaigns are paused while late-reported spend settles before final close.  ### When it fires  Once per ad account when it enters `settling` (customer close or unused close).  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_account_unused_warned
+
+> on_managed_ads_account_unused_warned(webhook_payload_managed_ads)
+Ad account unused warning event
+
+An ad account by Zernio has had no campaigns and no spend for 60 days and is scheduled to close on `closesUnusedAt` (7 days later) unless a campaign launches or `POST /v1/ads/accounts/{accountId}/keep` is called.  ### When it fires  Once when the 60-day idle warning is recorded on the account.  ### Deduplication  The event `id` follows the ad account and warning timestamp. Deduplicate on it. 
 
 ### Parameters
 
@@ -3739,6 +3896,66 @@ Name | Type | Description  | Required | Notes
 Verification action needed event
 
 Google needs something from the end business to verify the advertiser of an ad account by Zernio. `verification.action` is `verify_with_google` (open `verification.actionUrl` and follow Google's steps) or `upload_documents` (upload `verification.documents` in the Zernio dashboard at `actionUrl`). Google pauses the account if it is not done by `verification.deadline`.  ### When it fires  When Zernio shares Google's verification link or asks for documents. A new link or a new request fires again; the same one does not. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account and the link or request. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_verification_failed
+
+> on_managed_ads_verification_failed(webhook_payload_managed_ads)
+Verification failed event
+
+Google did not accept the advertiser verification submission for an ad account by Zernio (`verification.state: failed`).  ### When it fires  When Zernio observes Google's verification state move to `failed`.  ### Deduplication  The event `id` follows the ad account and the read timestamp. Deduplicate on it. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## on_managed_ads_verification_in_review
+
+> on_managed_ads_verification_in_review(webhook_payload_managed_ads)
+Verification in review event
+
+Google received the advertiser verification submission for an ad account by Zernio and is reviewing it.  ### When it fires  When Zernio observes Google's verification state move to `in_review`.  ### Deduplication  The event `id` follows the ad account and the read timestamp. Deduplicate on it. 
 
 ### Parameters
 
