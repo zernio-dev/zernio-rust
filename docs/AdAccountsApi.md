@@ -2367,7 +2367,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_managed_ad_reviews
 
-> models::ListManagedAdReviews200Response list_managed_ad_reviews(account_id, enrollment_id, status, limit, cursor)
+> models::ListManagedAdReviews200Response list_managed_ad_reviews(ad_id, account_id, enrollment_id, status, limit, cursor)
 List the Zernio check of ads
 
 The Zernio check of each ad on the workspace's ad accounts by Zernio, newest first: where it stands (`stage`), the sentence to show (`message`) and, for an edit of a live ad, the edit's own check (`pendingChange`).  An ad that did not pass or was paused does not deliver and spends nothing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
@@ -2377,6 +2377,7 @@ The Zernio check of each ad on the workspace's ad accounts by Zernio, newest fir
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**ad_id** | Option<**String**> | Only the review for this ad (adId). |  |
 **account_id** | Option<**String**> | Only reviews for this account (matches managedAdAccountId or the connected ads accountId). |  |
 **enrollment_id** | Option<**String**> | Only reviews for accounts belonging to this business (enrollmentId). |  |
 **status** | Option<**String**> | Only reviews with this status. |  |

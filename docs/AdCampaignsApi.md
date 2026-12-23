@@ -830,7 +830,7 @@ Name | Type | Description  | Required | Notes
 > models::GetAdCampaignDetails200Response get_ad_campaign_details(campaign_id, account_id, fields)
 Get live campaign details
 
-Shows a Meta campaign's current settings straight from Meta, such as its objective, budget, bid strategy, schedule and delivery issues.  It reads one campaign live from Meta, returned verbatim, so a caller that knows a campaign id no longer has to page `GET /v1/ads/campaigns` to find it.  The default projection covers name, status, objective, buying type, bid strategy, budgets, spend cap, schedule and `issues_info`.  ### Fields and errors  - `fields` is a raw-passthrough override; unknown fields return Meta's 400 verbatim. - A campaign the resolved connection cannot see comes back as Meta's own 400, not a 404. 
+Shows a Meta campaign's current settings straight from Meta, such as its objective, budget, bid strategy, schedule and delivery issues.  It reads one campaign live from Meta, returned verbatim, so a caller that knows a campaign id no longer has to page `GET /v1/ads/campaigns` to find it.  The default projection covers name, status, objective, buying type, bid strategy, budgets, spend cap, schedule and `issues_info`.  ### Fields and errors  - `fields` is a raw-passthrough override; an unknown field returns Meta's 400 message, followed by what to change. - A campaign the resolved connection cannot see comes back as Meta's own 400, not a 404. 
 
 ### Parameters
 
@@ -893,7 +893,7 @@ Name | Type | Description  | Required | Notes
 > models::GetAdSetDetails200Response get_ad_set_details(ad_set_id, account_id, fields)
 Get live ad-set details
 
-Shows a Meta ad set's current settings straight from Meta, including its learning phase, budget, schedule and targeting.  The ad set is read live from Meta and returned verbatim. The default projection includes:  - `learning_stage_info`: learning-phase status, LEARNING / SUCCESS / FAIL / WAIVING. Meta omits its `status` key on paused ad sets. - delivery settings, budgets and schedule - dayparting (`adset_schedule`, `pacing_type`) - targeting  `fields` is a raw-passthrough override; unknown fields return Meta's 400 verbatim. 
+Shows a Meta ad set's current settings straight from Meta, including its learning phase, budget, schedule and targeting.  The ad set is read live from Meta and returned verbatim. The default projection includes:  - `learning_stage_info`: learning-phase status, LEARNING / SUCCESS / FAIL / WAIVING. Meta omits its `status` key on paused ad sets. - delivery settings, budgets and schedule - dayparting (`adset_schedule`, `pacing_type`) - targeting  `fields` is a raw-passthrough override; an unknown field returns Meta's 400 message, followed by what to change. 
 
 ### Parameters
 

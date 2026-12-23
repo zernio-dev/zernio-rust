@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **currency** | **String** | Account billing currency (`USD`, `EUR`, or `GBP`). | 
 **platform_ad_account_id** | Option<**String**> |  | 
 **status** | [**models::ManagedAdAccountStatus**](ManagedAdAccountStatus.md) |  | 
+**replacement_status** | Option<**ReplacementStatus**> | Progress of an automatic replacement for this account, when one was started. (enum: opening, migrating, cloning, live, blocked, failed, ) | [optional]
 **pause** | [**models::GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md) |  | 
 **monthly_cap_cents** | Option<**i32**> | Your own monthly cap on the account, in USD cents. Null when none. | 
 **spend_month_cents** | **i32** | The account's media spend charged this calendar month (UTC), in USD cents. | 
