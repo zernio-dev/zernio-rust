@@ -735,6 +735,7 @@ docs/CommentAutomationLog.md
 docs/CommentAutomationLogPlatformError.md
 docs/CommentAutomationQuickReply.md
 docs/CommentAutomationRepeatPolicy.md
+docs/CommentAutomationSendCheckoutAction.md
 docs/CommentAutomationStats.md
 docs/CommentAutomationTemplate.md
 docs/CommentAutomationTemplateElement.md
@@ -765,6 +766,10 @@ docs/CommerceMarket.md
 docs/CommerceMenu.md
 docs/CommerceMenuItem.md
 docs/CommerceMenuItemInput.md
+docs/CommerceMessageRef.md
+docs/CommerceMessageRefOneOf.md
+docs/CommerceMessageRefOneOf1.md
+docs/CommerceMessageRefOneOf2.md
 docs/CommerceMetafield.md
 docs/CommerceMetaobject.md
 docs/CommerceMetaobjectDefinition.md
@@ -1174,6 +1179,7 @@ docs/CreateManagedAdsDocumentUpload201Response.md
 docs/CreateManagedAdsDocumentUploadRequest.md
 docs/CreateManagedAdsEnrollment201Response.md
 docs/CreateManagedAdsEnrollment201ResponseBillingSwitch.md
+docs/CreateManagedAdsEnrollment201ResponseNextAction.md
 docs/CreateManagedAdsEnrollment201ResponseWarningsInner.md
 docs/CreateManagedAdsEnrollment202Response.md
 docs/CreateManagedAdsEnrollment202ResponseBillingSwitch.md
@@ -5515,6 +5521,7 @@ src/models/comment_automation_log.rs
 src/models/comment_automation_log_platform_error.rs
 src/models/comment_automation_quick_reply.rs
 src/models/comment_automation_repeat_policy.rs
+src/models/comment_automation_send_checkout_action.rs
 src/models/comment_automation_stats.rs
 src/models/comment_automation_template.rs
 src/models/comment_automation_template_element.rs
@@ -5542,6 +5549,10 @@ src/models/commerce_market.rs
 src/models/commerce_menu.rs
 src/models/commerce_menu_item.rs
 src/models/commerce_menu_item_input.rs
+src/models/commerce_message_ref.rs
+src/models/commerce_message_ref_one_of.rs
+src/models/commerce_message_ref_one_of_1.rs
+src/models/commerce_message_ref_one_of_2.rs
 src/models/commerce_metafield.rs
 src/models/commerce_metaobject.rs
 src/models/commerce_metaobject_definition.rs
@@ -5945,6 +5956,7 @@ src/models/create_managed_ads_document_upload_201_response.rs
 src/models/create_managed_ads_document_upload_request.rs
 src/models/create_managed_ads_enrollment_201_response.rs
 src/models/create_managed_ads_enrollment_201_response_billing_switch.rs
+src/models/create_managed_ads_enrollment_201_response_next_action.rs
 src/models/create_managed_ads_enrollment_201_response_warnings_inner.rs
 src/models/create_managed_ads_enrollment_202_response.rs
 src/models/create_managed_ads_enrollment_202_response_billing_switch.rs

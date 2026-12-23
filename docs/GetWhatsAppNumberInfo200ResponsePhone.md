@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **verified_name** | Option<**String**> |  | [optional]
 **name_status** | Option<**String**> | APPROVED, AVAILABLE_WITHOUT_REVIEW, PENDING_REVIEW, DECLINED, EXPIRED, NONE | [optional]
 **quality_rating** | Option<**String**> | GREEN, YELLOW, RED, UNKNOWN | [optional]
-**messaging_limit_tier** | Option<**String**> | e.g. TIER_250, TIER_1K, TIER_UNLIMITED | [optional]
+**messaging_limit_tier** | Option<**String**> | TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED, or the legacy TIER_1K | [optional]
 **throughput** | Option<[**models::GetWhatsAppNumberInfo200ResponsePhoneThroughput**](GetWhatsAppNumberInfo200ResponsePhoneThroughput.md)> |  | [optional]
 **status** | Option<**String**> | e.g. CONNECTED | [optional]
 **is_official_business_account** | Option<**bool**> |  | [optional]

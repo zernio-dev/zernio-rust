@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **analytics_supported** | Option<**bool**> | Whether analytics is in scope for this account at all (the platform offers analytics and it was requested at connect). False means canFetchAnalytics is not a problem to fix; true with canFetchAnalytics false means analytics needs a reconnect. | [optional]
 **scope_areas** | Option<**std::collections::HashMap<String, Inner>**> | Present when the account connected with `scopes` or through your own OAuth app: each permission area the platform splits, as granted, missing or not_requested. An area never requested does not make the account unhealthy. (enum: granted, missing, not_requested) | [optional]
 **token_valid** | Option<**bool**> |  | [optional]
-**token_expires_at** | Option<**String**> |  | [optional]
+**token_expires_at** | Option<**String**> | When the stored access token expires. Zernio renews most tokens itself, so a near or past date alone does not mean the account must be reconnected: read `needsReconnect`. | [optional]
 **needs_reconnect** | Option<**bool**> | True when the token is expired or revoked, permissions are missing, the account is inactive, or the platform rejected its stored credentials (the same flag the account listing reports as needsReconnection). | [optional]
 **issues** | Option<**Vec<String>**> |  | [optional]
 **owner_user_id** | Option<**String**> | User id of the profile owner, not necessarily the team member who connected the account. | [optional]
