@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **spend** | **f64** |  | 
 **impressions** | **f64** |  | 
-**reach** | **f64** | Deduplicated across days for Meta ads when the platform returns it. | 
+**reach** | **f64** | Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up. | 
 **clicks** | **f64** |  | 
 **engagement** | **f64** |  | 
 **ctr** | **f64** |  | 
