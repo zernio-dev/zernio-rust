@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **from** | Option<**String**> | Caller number (E.164). | [optional]
 **to** | Option<**String**> | Callee number (E.164). | [optional]
 **forward_to** | Option<**String**> | Destination the call was routed to (tel:/sip:/wss:), snapshotted at routing time. | [optional]
-**greeting** | Option<**String**> | Outbound PSTN only. Message spoken to the callee on answer, before the bridge. | [optional]
+**greeting** | Option<**String**> | Outbound PSTN only. Message spoken to the callee on answer. | [optional]
 **status** | Option<**Status**> |  (enum: ringing, answered, ended, failed) | [optional]
 **is_voicemail** | Option<**bool**> | True when an inbound call went to voicemail. | [optional]
 **amd** | Option<**bool**> | Outbound answering-machine detection was requested for this call. | [optional]

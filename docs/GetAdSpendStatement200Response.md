@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **owed_currency** | Option<**OwedCurrency**> | Only with `currency: usd`. (enum: usd) | [optional]
 **owed_cents** | Option<**i32**> | Only with `currency: usd`: what the balance is below zero now. | [optional]
 **owed_explanation** | Option<**String**> | Only with `currency: usd`: the sentence to show while something is owed. | [optional]
+**pagination** | Option<[**models::GetManagedAdsEnrollment200ResponsePagination**](GetManagedAdsEnrollment200ResponsePagination.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

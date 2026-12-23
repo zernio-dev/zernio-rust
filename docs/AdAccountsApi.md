@@ -480,7 +480,7 @@ Name | Type | Description  | Required | Notes
 > models::SetManagedAdAccountMonthlyCap200Response close_managed_ad_account(account_id)
 Close an ad account by Zernio
 
-Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (`state: settling`, `settlesAt`), then the account closes (`state: closed`) and leaves your profile. Works on a running, paused or suspended account.  Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+Closes an ad account by Zernio and stops ads immediately. Late network spend is charged during about 72 hours of settling; then the account closes and leaves your profile. An account that never spent and never held a campaign closes right away. Works on running, paused or suspended accounts.  Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
 
 ### Parameters
 
@@ -788,7 +788,7 @@ Name | Type | Description  | Required | Notes
 > models::CreateManagedAdsEnrollment201Response create_managed_ads_enrollment(create_managed_ads_enrollment_request)
 Apply for ad accounts by Zernio
 
-Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.  One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.  Unless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.  The contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.  - A business (`entityType: business`, the default) sends its tax id (`vatId`). It can attach its registration document (`registrationDocumentKey`, uploaded with `POST /v1/ads/managed/enrollment/document`) for Google's advertiser verification. - A person (`entityType: individual`, a sole trader for example) sends their full legal name as `legalName` and may leave `vatId` out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (`googleVerifications`).  ### Errors  - 400 `missing_required_field` on `vatId`: a business sends its VAT ID or EIN. - 400 `missing_required_field` on `clientNote`: `applyingFor: client` needs a sentence on how you work with that client. - 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB). - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so. - 409 `invalid_resource_state` (`details.reason: enrollment_exists`, with `details.enrollmentId`): the same business (same tax id, else same legal name and country) already applied or is approved. - 409 `invalid_resource_state` (`details.reason: application_not_approved`, with `details.enrollmentId`): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support. - 409 `usage_billing_required`: the workspace pays per seat and `switchBilling` was not sent. `details.pricing` compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.  One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.  Unless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.  The contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.  - A business (`entityType: business`, the default) sends its tax id (`vatId`). It can attach its registration document (`registrationDocumentKey`, uploaded with `POST /v1/ads/managed/enrollment/document`) for Google's advertiser verification. - A person (`entityType: individual`, a sole trader for example) sends their full legal name as `legalName` and may leave `vatId` out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (`googleVerifications`).  ### Errors  - 400 `missing_required_field` on `vatId`: a business sends its VAT ID or EIN. - 400 `missing_required_field` on `clientNote`: `applyingFor: client` needs a sentence on how you work with that client. - 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB). - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so. - 409 `invalid_resource_state` (`details.reason: enrollment_exists`, with `details.enrollmentId`): the same business (same tax id, else same legal name and country) already applied or is approved. - 409 `invalid_resource_state` (`details.reason: application_not_approved`, with `details.enrollmentId`): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support. - 409 `usage_billing_required`: the workspace has a conflicting subscription (for example an active per-seat or Shopify plan) and `switchBilling` was not sent. Workspaces without a conflicting subscription are switched to usage-based billing automatically. `details.action` explains the required next step and `details.pricing` compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Parameters
 
@@ -848,7 +848,7 @@ Name | Type | Description  | Required | Notes
 > models::OpenedManagedAdAccount create_zernio_managed_ad_account(platform, create_zernio_managed_ad_account_request, idempotency_key)
 Open an ad account by Zernio
 
-\"Create an ad account with Zernio\": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an `Idempotency-Key` to retry one safely.  Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.  - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints. - 202 `state: requested`: it opens on its own. `waitingFor` says why: `enrollment` (the business's application, `POST /v1/ads/managed/enrollment`, is not approved yet), `capacity` (the network has no room yet) or `provisioning` (being created, usually minutes). Follow it with `GET /v1/ads/budget` until its `state` is `open`.  On Meta, ads run as one of your Facebook Pages shared with Zernio's portfolio: `account.pageConnection` is that step (see `POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page`).  A workspace can hold many businesses (an agency, or a platform for its customers): each account opens for one of them (`enrollmentId`), under its legal name, and its ads are checked against its website. A business Zernio approved opens more accounts without applying again.  ### Errors  - 400 `missing_required_field` on `enrollmentId` (`details.reason: enrollment_required`): the workspace has several businesses and neither `enrollmentId` nor an exact `customerLegalName` names one. `details.enrollments` lists them. - 404 on `enrollmentId`: no such business in the workspace. - 409 `invalid_resource_state`: the business's application was rejected. - 404: the profile is not found, or the network is not offered. - 409 `usage_billing_required`: the workspace pays per seat; ad accounts by Zernio are paid from the usage balance. - 409: the profile has no workspace yet, or the workspace has no billing set up.  Answers 404 unless ad accounts by Zernio are enabled for the profile's workspace and the network (`platform`) is offered. Needs an owner or billing admin of the profile's workspace with access to every profile, through a full-access key or a signed-in session. 
+\"Create an ad account with Zernio\": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an `Idempotency-Key` to retry one safely.  Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.  - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints. - 202 `state: requested`: it opens on its own. `waitingFor` says why: `enrollment` (the business's application, `POST /v1/ads/managed/enrollment`, is not approved yet), `capacity` (the network has no room yet) or `provisioning` (being created, usually minutes). Follow it with `GET /v1/ads/budget` until its `state` is `open`.  On Meta, ads run as one of your Facebook Pages shared with Zernio's portfolio: `account.pageConnection` is that step (see `POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page`).  A workspace can hold many businesses (an agency, or a platform for its customers): each account opens for one of them (`enrollmentId`), under its legal name, and its ads are checked against its website. A business Zernio approved opens more accounts without applying again.  ### Errors  - 400 `missing_required_field` on `enrollmentId` (`details.reason: enrollment_required`): the workspace has several businesses and neither `enrollmentId` nor an exact `customerLegalName` names one. `details.enrollments` lists them. - 404 on `enrollmentId`: no such business in the workspace. - 409 `invalid_resource_state`: the business's application was rejected. - 404: the profile is not found, or the network is not offered. - 409 `usage_billing_required`: the workspace has a conflicting subscription (for example an active per-seat or Shopify plan); `details.action` explains the required next step. Workspaces without a conflicting subscription are switched automatically. - 402 `workspace_billing_required`: the workspace has no billing account yet and the owner's free tier is already used on another workspace (free-tier workspaces are auto-provisioned).  Answers 404 unless ad accounts by Zernio are enabled for the profile's workspace and the network (`platform`) is offered. Needs an owner or billing admin of the profile's workspace with access to every profile, through a full-access key or a signed-in session. 
 
 ### Parameters
 
@@ -1239,14 +1239,22 @@ Name | Type | Description  | Required | Notes
 
 ## get_ad_budget
 
-> models::GetAdBudget200Response get_ad_budget()
+> models::GetAdBudget200Response get_ad_budget(enrollment_id, account_id, profile_id, status, limit, cursor)
 Get the ad budget of ad accounts by Zernio
 
 Your balance seen from ads: what ad accounts by Zernio spent today and this month, the Zernio fee, the days of spend the balance still covers, and each account with where it stands.  This is how to follow an account you opened with `POST /v1/connect/{platform}/zernio-managed`: poll it until the account's `state` is `open` (its `accountId` is then set), reading `waitingFor` and `message` while it is `requested`.  `accounts` lists only accounts in profiles you can see; the totals are the workspace's. A workspace with no billing set up yet answers `state: not_enrolled` with no accounts.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace's owner, an admin or a billing admin. 
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**enrollment_id** | Option<**String**> | Only accounts belonging to this business (enrollmentId). |  |
+**account_id** | Option<**String**> | Only this account (matches managedAdAccountId or the connected ads accountId). |  |
+**profile_id** | Option<**String**> | Only accounts in this profile. |  |
+**status** | Option<[**ManagedAdAccountStatus**](ManagedAdAccountStatus.md)> | Only accounts with this lifecycle status. |  |
+**limit** | Option<**i32**> |  |  |[default to 50]
+**cursor** | Option<**String**> | Opaque cursor from the previous response's pagination.nextCursor. |  |
 
 ### Return type
 
@@ -1335,7 +1343,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_ad_spend_statement
 
-> models::GetAdSpendStatement200Response get_ad_spend_statement(from, to, currency)
+> models::GetAdSpendStatement200Response get_ad_spend_statement(from, to, currency, enrollment_id, account_id, limit, cursor)
 Get the ad spend statement
 
 What ad accounts by Zernio charged to your balance over `[from, to)`, media spend and the Zernio fee itemized apart, per account and per day.  A day is `final` once the networks' late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.  With `currency: usd`, `owedCents` and `owedExplanation` say what the balance owes now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 `feature_not_available` otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) of the workspace's owner, an admin or a billing admin. 
@@ -1348,6 +1356,10 @@ Name | Type | Description  | Required | Notes
 **from** | **String** | Start, included (ISO 8601). | [required] |
 **to** | **String** | End, excluded (ISO 8601). After `from`. | [required] |
 **currency** | Option<**String**> |  |  |[default to usd]
+**enrollment_id** | Option<**String**> | Only charges for accounts belonging to this business (enrollmentId). |  |
+**account_id** | Option<**String**> | Only charges for this account (matches managedAdAccountId or the connected ads accountId). |  |
+**limit** | Option<**i32**> |  |  |[default to 50]
+**cursor** | Option<**String**> | Opaque cursor from the previous response's pagination.nextCursor. |  |
 
 ### Return type
 
@@ -1555,14 +1567,22 @@ This endpoint does not need any parameter.
 
 ## get_managed_ads_enrollment
 
-> models::GetManagedAdsEnrollment200Response get_managed_ads_enrollment()
+> models::GetManagedAdsEnrollment200Response get_managed_ads_enrollment(enrollment_id, account_id, profile_id, status, limit, cursor)
 Get the application for ad accounts by Zernio
 
 The workspace's application for ad accounts by Zernio (Zernio-managed ad accounts, paid from your balance), what Google's advertiser verification still asks for on its Google accounts, and the billing address to suggest as the registered address.  - `enrollment`: the workspace's main business (the latest approved, else the one in review, else the latest). Null until the workspace applies (`POST /v1/ads/managed/enrollment`). - `enrollments`: every business of the workspace, newest first. - `googleVerifications`: one entry per Google ad account by Zernio. `display: documents_needed` lists the documents to upload (`needs`) before `deadline`; upload them with `POST /v1/ads/managed/enrollment/document`, then attach them with `PATCH /v1/ads/managed/enrollment`. `display: verify_with_google`: once Zernio shares Google's verification link (usually for an individual), verify at `link` before `deadline`.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace's owner, an admin or a billing admin. 
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**enrollment_id** | Option<**String**> | Only this business (enrollmentId). |  |
+**account_id** | Option<**String**> | Only the business owning this account (matches managedAdAccountId or the connected ads accountId). |  |
+**profile_id** | Option<**String**> | Only businesses linked to this profile. |  |
+**status** | Option<**String**> | Only businesses with this application status. |  |
+**limit** | Option<**i32**> |  |  |[default to 50]
+**cursor** | Option<**String**> | Opaque cursor from the previous response's pagination.nextCursor. |  |
 
 ### Return type
 
@@ -2347,7 +2367,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_managed_ad_reviews
 
-> models::ListManagedAdReviews200Response list_managed_ad_reviews(limit)
+> models::ListManagedAdReviews200Response list_managed_ad_reviews(account_id, enrollment_id, status, limit, cursor)
 List the Zernio check of ads
 
 The Zernio check of each ad on the workspace's ad accounts by Zernio, newest first: where it stands (`stage`), the sentence to show (`message`) and, for an edit of a live ad, the edit's own check (`pendingChange`).  An ad that did not pass or was paused does not deliver and spends nothing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
@@ -2357,7 +2377,11 @@ The Zernio check of each ad on the workspace's ad accounts by Zernio, newest fir
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**account_id** | Option<**String**> | Only reviews for this account (matches managedAdAccountId or the connected ads accountId). |  |
+**enrollment_id** | Option<**String**> | Only reviews for accounts belonging to this business (enrollmentId). |  |
+**status** | Option<**String**> | Only reviews with this status. |  |
 **limit** | Option<**i32**> |  |  |[default to 50]
+**cursor** | Option<**String**> | Opaque cursor from the previous response's pagination.nextCursor. |  |
 
 ### Return type
 
