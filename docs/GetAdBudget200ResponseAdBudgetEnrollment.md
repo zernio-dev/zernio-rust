@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | Option<**Status**> | `awaiting_email_verification` until the code emailed to the contact email is confirmed, as `GET /v1/ads/managed/enrollment` says. (enum: awaiting_email_verification, pending, approved, rejected) | [optional]
+**status** | Option<**Status**> | `approved` when the checks passed, `pending` while Zernio reviews it, or `rejected` with `reason`. `awaiting_email_verification` is a legacy status only; no email verification code is sent or required. (enum: awaiting_email_verification, pending, approved, rejected) | [optional]
 **reason** | Option<**String**> |  | [optional]
 **legal_name** | Option<**String**> |  | [optional]
 **fee_accepted_at** | Option<**String**> |  | [optional]
