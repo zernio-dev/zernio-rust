@@ -13,8 +13,10 @@ Name | Type | Description | Notes
 **name** | Option<**String**> | The ad's name. | 
 **platform** | **Platform** |  (enum: metaads, googleads) | 
 **managed_ad_account_id** | **String** |  | 
+**can_edit** | Option<**bool**> | Whether customer edits to reviewed fields are allowed on this ad. | [optional]
 **created_at** | **String** |  | 
 **decided_at** | Option<**String**> |  | 
+**disputed_at** | Option<**String**> | When the customer asked a person to review a rejection. Null otherwise. | [optional]
 **requested_status** | Option<**RequestedStatus**> | What the create asked for: `active` switches the ad on when the Zernio check passes; `paused` (\"Create as paused\") leaves it off. Null on older reviews. (enum: active, paused, ) | [optional]
 **pending_change** | [**models::ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange**](ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.md) |  | 
 
