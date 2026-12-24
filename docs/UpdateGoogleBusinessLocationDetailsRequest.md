@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **update_mask** | **String** | Required. Comma-separated fields to update (e.g. 'regularHours', 'specialHours', 'profile.description', 'categories', 'serviceItems'). Any valid Google Business Information API updateMask field is supported. | 
 **regular_hours** | Option<[**models::UpdateGoogleBusinessLocationDetailsRequestRegularHours**](UpdateGoogleBusinessLocationDetailsRequestRegularHours.md)> |  | [optional]
-**special_hours** | Option<[**models::GetGoogleBusinessLocationDetails200ResponseSpecialHours**](GetGoogleBusinessLocationDetails200ResponseSpecialHours.md)> |  | [optional]
+**special_hours** | Option<[**models::UpdateGoogleBusinessLocationDetailsRequestSpecialHours**](UpdateGoogleBusinessLocationDetailsRequestSpecialHours.md)> |  | [optional]
 **profile** | Option<[**models::UpdateGoogleBusinessLocationDetailsRequestProfile**](UpdateGoogleBusinessLocationDetailsRequestProfile.md)> |  | [optional]
 **website_uri** | Option<**String**> |  | [optional]
 **phone_numbers** | Option<[**models::GetGoogleBusinessLocationDetails200ResponsePhoneNumbers**](GetGoogleBusinessLocationDetails200ResponsePhoneNumbers.md)> |  | [optional]
