@@ -3055,6 +3055,7 @@ docs/ManagedAdAccountStatus.md
 docs/ManagedAdReview.md
 docs/ManagedAdReviewState.md
 docs/ManagedAdsEnrollment.md
+docs/ManagedAdsEnrollmentDnsProof.md
 docs/ManagedAdsEnrollmentInfoRequest.md
 docs/ManagedConversions.md
 docs/ManagedConversionsDestinationsInner.md
@@ -7825,6 +7826,7 @@ src/models/managed_ad_account_status.rs
 src/models/managed_ad_review.rs
 src/models/managed_ad_review_state.rs
 src/models/managed_ads_enrollment.rs
+src/models/managed_ads_enrollment_dns_proof.rs
 src/models/managed_ads_enrollment_info_request.rs
 src/models/managed_conversions.rs
 src/models/managed_conversions_destinations_inner.rs

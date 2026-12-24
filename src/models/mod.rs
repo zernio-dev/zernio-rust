@@ -5992,6 +5992,8 @@ pub mod managed_ad_review_state;
 pub use self::managed_ad_review_state::ManagedAdReviewState;
 pub mod managed_ads_enrollment;
 pub use self::managed_ads_enrollment::ManagedAdsEnrollment;
+pub mod managed_ads_enrollment_dns_proof;
+pub use self::managed_ads_enrollment_dns_proof::ManagedAdsEnrollmentDnsProof;
 pub mod managed_ads_enrollment_info_request;
 pub use self::managed_ads_enrollment_info_request::ManagedAdsEnrollmentInfoRequest;
 pub mod managed_conversions;
