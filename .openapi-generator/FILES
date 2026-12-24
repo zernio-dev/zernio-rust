@@ -2466,6 +2466,7 @@ docs/InitiateWhatsAppCallRequest.md
 docs/InlineObject.md
 docs/InlineObject1.md
 docs/InlineObject10.md
+docs/InlineObject11.md
 docs/InlineObject2.md
 docs/InlineObject3.md
 docs/InlineObject3Data.md
@@ -7241,6 +7242,7 @@ src/models/initiate_whats_app_call_request.rs
 src/models/inline_object.rs
 src/models/inline_object_1.rs
 src/models/inline_object_10.rs
+src/models/inline_object_11.rs
 src/models/inline_object_2.rs
 src/models/inline_object_3.rs
 src/models/inline_object_3_data.rs

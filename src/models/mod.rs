@@ -4826,6 +4826,8 @@ pub mod inline_object_1;
 pub use self::inline_object_1::InlineObject1;
 pub mod inline_object_10;
 pub use self::inline_object_10::InlineObject10;
+pub mod inline_object_11;
+pub use self::inline_object_11::InlineObject11;
 pub mod inline_object_2;
 pub use self::inline_object_2::InlineObject2;
 pub mod inline_object_3;
