@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | Option<**String**> | Trunk the limits were read from. Null when none was resolved and the defaults apply. | [optional]
 **limits_source** | Option<**LimitsSource**> |  (enum: trunk, default) | [optional]
-**max_destination_rate_usd** | Option<**f64**> | Route limit in USD per minute. Default 0.30, null for no cap. Check `rateCheck` for the result and `perMinuteUsd` for the price. | [optional]
+**max_destination_rate_usd** | Option<**f64**> | Your route limit in USD per minute. Null for no cap. Check rateCheck for the result. | [optional]
 **destination_whitelisted** | Option<**bool**> | Whether destinationCountry is on the trunk's whitelist. The default whitelist is every country Zernio sells numbers in. | [optional]
 **rate_check** | Option<**RateCheck**> | `partial` means some of the destination's networks are above the cap and calls to them are refused. (enum: under, partial, over) | [optional]
 **outbound_enabled** | Option<**bool**> | False while outbound is paused for an unfunded balance. Null with default limits. | [optional]
