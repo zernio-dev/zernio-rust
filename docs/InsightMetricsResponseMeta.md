@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **units** | [**std::collections::HashMap<String, models::InsightMetricsResponseMetaUnitsValue>**](InsightMetricsResponseMetaUnitsValue.md) | Monetary metrics: the unit and currency the platform reports them in. Demographic metrics: count, share (0 to 1) or percent (0 to 100). | 
 **data_delay** | Option<**String**> | How late the platform reports these metrics, in words. Search Console: the rows cover final days only. | 
 **provisional_since** | Option<**String**> | First day the platform may still revise or have missing. Post insights only; null on account insights and when every day is final. | 
-**stale** | **bool** | True when the platform refused the refresh and the answer is the last stored copy. | 
+**stale** | **bool** | True when the platform refused the refresh and the answer is the last stored copy, or when Zernio reused a recent copy of a YouTube demographics or video retention report from an overlapping window. Repeating the same window on YouTube can reuse its saved report with stale false. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
