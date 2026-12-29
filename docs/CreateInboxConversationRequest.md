@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **account_id** | **String** | The account ID to send from | 
-**participant_id** | Option<**String**> | Recipient identifier. Provide either this or participantUsername.  - X: the numeric user ID. - WhatsApp and SMS: the recipient phone number in international format (digits, country code included). - Slack: the workspace member id (e.g. U01ABCDEF). - iMessage: a phone number in international format with the leading +, or an iMessage email.  | [optional]
+**participant_id** | Option<**String**> | Recipient identifier. Provide either this or participantUsername.  - X: the numeric user ID. - WhatsApp and SMS: the recipient phone number in international format (digits, country code included). - Slack: the workspace member id (e.g. U01ABCDEF). - Google Chat: the person's email address, or their Google Chat user (users/123). - iMessage: a phone number in international format with the leading +, or an iMessage email.  | [optional]
 **participant_username** | Option<**String**> | Recipient handle/username, an X or Bluesky handle (with or without @) or a Reddit username (with or without u/). Resolved via lookup. Provide either this or participantId. | [optional]
 **message** | Option<**String**> | Text content of the message. At least one of message, attachment, or (for WhatsApp) templateName is required. Required when category is set (a Direct Send utility message is a text message). Required on email accounts. | [optional]
 **subject** | Option<**String**> | Email accounts only (Google / Microsoft). Subject of the new thread. | [optional]
