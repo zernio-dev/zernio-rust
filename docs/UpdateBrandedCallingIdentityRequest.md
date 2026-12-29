@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**resubmit** | Option<**bool**> | Send only `true`, with no other fields, to resubmit an expired identity without edits. | [optional]
 **display_name** | Option<**String**> | Shown on the callee's screen. No emoji. | [optional]
 **call_reasons** | Option<**Vec<String>**> | 1 to 10 reasons you call, each up to 64 characters. Pick from GET /v1/branded-calling/call-reasons to skip manual vetting. | [optional]
 **logo_url** | Option<**String**> | HTTPS URL of a PNG, JPEG, WebP or SVG logo. Zernio converts it to the 256x256 BMP the carriers require and hosts it. | [optional]
