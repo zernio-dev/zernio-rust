@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **state** | **State** | `requested` while it opens (see `waitingFor`), `open` once ads can run, `failed` when it could not be opened, `paused` while you paused it, `suspended` while the network disabled it, `settling` from a close until its final charge, `closed` after. (enum: requested, open, failed, paused, suspended, settling, closed) | 
-**waiting_for** | Option<**WaitingFor**> | While `requested`: `enrollment` (the workspace's application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise. (enum: enrollment, capacity, provisioning, funding, ) | 
+**waiting_for** | Option<**WaitingFor**> | While `requested`: `enrollment` (the workspace's application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (queued, nothing needed now) or `provisioning` (being created, usually minutes). Null otherwise.  Without enough balance, `capacity` can change to `funding` when its turn comes. (enum: enrollment, capacity, provisioning, funding, ) | 
 **reason** | Option<**String**> | The sentence to show. Null while open with nothing to say. | 
 **message** | Option<**String**> | Same as `reason`. | 
 **taking_longer** | **bool** | True when opening takes longer than usual; `message` says so. | 
