@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **name** | Option<**String**> | The ad's name. | 
 **platform** | **Platform** |  (enum: metaads, googleads) | 
 **managed_ad_account_id** | **String** |  | 
+**pause_reason** | Option<**PauseReason**> | Set when a vehicle ad is paused for something you fix in Merchant Center: `merchant_link_gone`, `vehicle_store_changed`, `vehicle_store_unreadable` or `vehicle_store_empty`. Null for any other pause and stage. (enum: merchant_link_gone, vehicle_store_changed, vehicle_store_unreadable, vehicle_store_empty, ) | [optional]
 **can_edit** | Option<**bool**> | Whether customer edits to reviewed fields are allowed on this ad. | [optional]
 **created_at** | **String** |  | 
 **decided_at** | Option<**String**> |  | 
