@@ -4,6 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**pin_metric** | Option<**PinMetric**> | Pinterest counting unit. Unknown counts zero until Pinterest confirms the type. (enum: views, impressions, unknown, ) | [optional]
+**impressions** | Option<[**models::CampaignSubmissionImpressions**](CampaignSubmissionImpressions.md)> |  | [optional]
 **id** | **String** |  | 
 **campaign_id** | **String** |  | 
 **participant_id** | **String** |  | 

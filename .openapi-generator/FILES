@@ -667,6 +667,7 @@ docs/CampaignSubmissionCounts.md
 docs/CampaignSubmissionDetail.md
 docs/CampaignSubmissionDetailAllOfSamples.md
 docs/CampaignSubmissionFlag.md
+docs/CampaignSubmissionImpressions.md
 docs/CampaignSubmissionPost.md
 docs/CampaignSubmissionWindow.md
 docs/CancelBroadcast200Response.md
@@ -5472,6 +5473,7 @@ src/models/campaign_submission_counts.rs
 src/models/campaign_submission_detail.rs
 src/models/campaign_submission_detail_all_of_samples.rs
 src/models/campaign_submission_flag.rs
+src/models/campaign_submission_impressions.rs
 src/models/campaign_submission_post.rs
 src/models/campaign_submission_window.rs
 src/models/cancel_broadcast_200_response.rs

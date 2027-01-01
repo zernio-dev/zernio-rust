@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**count_pin_impressions** | Option<**bool**> | Count image and carousel pin impressions at the video view rate. Applies to view CPM, post bonuses and pool shares. Defaults to false. | [optional]
 **r#type** | **Type** |  (enum: cpm) | 
 **metric** | Option<**Metric**> | What the rate pays on. `engagements` counts the `engagementTypes` as each platform reports them, and `minViewsToEarn` then applies to engagements. Fixed once the campaign leaves draft. (enum: views, engagements) | [optional][default to Views]
 **engagement_types** | Option<**Vec<EngagementTypes>**> | With `metric: engagements`, the engagements that count. Missing means all four, and sending it on a views campaign answers 400. YouTube reports likes and comments only, Facebook and Threads have no saves, and Pinterest reports saves only. (enum: likes, comments, shares, saves) | [optional]

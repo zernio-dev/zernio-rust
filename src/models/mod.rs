@@ -1284,6 +1284,8 @@ pub mod campaign_submission_detail_all_of_samples;
 pub use self::campaign_submission_detail_all_of_samples::CampaignSubmissionDetailAllOfSamples;
 pub mod campaign_submission_flag;
 pub use self::campaign_submission_flag::CampaignSubmissionFlag;
+pub mod campaign_submission_impressions;
+pub use self::campaign_submission_impressions::CampaignSubmissionImpressions;
 pub mod campaign_submission_post;
 pub use self::campaign_submission_post::CampaignSubmissionPost;
 pub mod campaign_submission_window;
