@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **resumed_at** | Option<**String**> | When Zernio last switched the account's campaigns back on after a pause. | 
 **daily_budget_limit** | Option<[**models::GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.md)> |  | [optional]
 **created_at** | **String** | When the account was asked for. | 
+**opened_at** | Option<**String**> | When the ad network opened the account. Null until then. | [optional]
 **conversions** | Option<[**models::ManagedConversions**](ManagedConversions.md)> |  | 
 **transition** | Option<**Transition**> | Zernio is switching the account back on (`switching_on`: paused for the balance, now above `resumesAboveCents`) or off (`switching_off`: while its pause call runs). Set until the network confirms, a minute at most; read the budget again until it is null. (enum: switching_on, switching_off, ) | 
 
