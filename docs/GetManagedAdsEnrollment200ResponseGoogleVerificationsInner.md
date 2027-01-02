@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **missing_details** | Option<**Vec<MissingDetails>**> | With `handled`: what the application still lacks for Google to verify the business. Send it with `PATCH /v1/ads/managed/enrollment`, as `registeredAddress` and `registrationDocumentKey`. Absent when nothing is missing. (enum: registered_address, registration_document) | [optional]
 **link** | Option<**String**> | With `verify_with_google`: Google's verification page. | [optional]
 **needs** | Option<**Vec<Needs>**> | With `documents_needed`: the documents still missing. (enum: representative_id, registration_document) | [optional]
-**deadline** | Option<**String**> | With `documents_needed` or `verify_with_google`: Google's deadline. | [optional]
+**deadline** | Option<**String**> | Google's deadline while the verification is not finished. Null when there is none. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
